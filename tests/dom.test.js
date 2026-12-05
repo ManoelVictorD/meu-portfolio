@@ -1,0 +1,529 @@
+/* ============================================================
+   Testes DOM — meu-portfolio (jsdom)
+   Recriado em 2026-12-05 (os originais em /tmp foram perdidos
+   quando a VM foi substituída). Cobre o que o AUDIT-FIX-REPORT
+   §6.4/§8.2 descreve: caminho ao vivo (API do GitHub simulada)
+   e caminho de fallback (API indisponível), DOM, busca + filtro,
+   menu, spotlight e terminal.
+
+   33 testes: 32 originais + 1 nova checagem explícita (F-10) de
+   que o próprio `meu-portfolio` não aparece na lista ao vivo.
+
+   Uso: npm test
+   ============================================================ */
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const { JSDOM, VirtualConsole } = require('jsdom');
+
+const RAIZ = path.resolve(__dirname, '..');
+const html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
+const scriptJs = fs.readFileSync(path.join(RAIZ, 'script.js'), 'utf8');
+const projectsJsonTexto = fs.readFileSync(path.join(RAIZ, 'projects.json'), 'utf8');
+const projetosEsperados = JSON.parse(projectsJsonTexto).projetos;
+
+/* Mock da API pública do GitHub (GET /users/ManoelVictorD/repos).
+   Inclui os casos que o script.js deve filtrar: o repositório de
+   perfil (ManoelVictorD), o próprio portfólio (meu-portfolio) e
+   um fork. Depois do filtro sobram 2 repos: TalentPulseAI e
+   site-lafaiat — o segundo sem descrição, para testar o texto
+   padrão "Sem descrição no repositório.". */
+const MOCK_API_REPOS = [
+    {
+        name: 'TalentPulseAI',
+        description: 'Dashboard interativo com Web Scraping e IA para insights sobre vagas.',
+        language: 'Python',
+        stargazers_count: 3,
+        fork: false,
+        html_url: 'https://github.com/ManoelVictorD/TalentPulseAI',
+        updated_at: '2025-05-29T10:00:00Z'
+    },
+    {
+        name: 'site-lafaiat',
+        description: null,
+        language: 'HTML',
+        stargazers_count: 0,
+        fork: false,
+        html_url: 'https://github.com/ManoelVictorD/site-lafaiat',
+        updated_at: '2024-05-05T10:00:00Z'
+    },
+    {
+        name: 'meu-portfolio',
+        description: 'Portfólio pessoal.',
+        language: 'JavaScript',
+        stargazers_count: 1,
+        fork: false,
+        html_url: 'https://github.com/ManoelVictorD/meu-portfolio',
+        updated_at: '2023-02-03T10:00:00Z'
+    },
+    {
+        name: 'ManoelVictorD',
+        description: 'Repositório de perfil.',
+        language: null,
+        stargazers_count: 0,
+        fork: false,
+        html_url: 'https://github.com/ManoelVictorD/ManoelVictorD',
+        updated_at: '2026-01-01T10:00:00Z'
+    },
+    {
+        name: 'repo-forkado',
+        description: 'Um fork qualquer.',
+        language: 'Python',
+        stargazers_count: 0,
+        fork: true,
+        html_url: 'https://github.com/ManoelVictorD/repo-forkado',
+        updated_at: '2026-06-01T10:00:00Z'
+    }
+];
+
+/* Monta um DOM novo com o index.html + script.js reais e um fetch
+   simulado. falhaApi=true simula a API do GitHub indisponível
+   (o projects.json continua carregando). */
+function montar({ falhaApi = false } = {}) {
+    const erros = [];
+    const virtualConsole = new VirtualConsole();
+    virtualConsole.on('jsdomError', (erro) => erros.push(erro));
+    virtualConsole.on('error', (erro) => erros.push(erro));
+
+    const dom = new JSDOM(html, {
+        url: 'http://localhost:8000/',
+        runScripts: 'dangerously',
+        pretendToBeVisual: true,
+        virtualConsole,
+        beforeParse(window) {
+            /* matchMedia: ponteiro fino (spotlight ativo) e sem
+               prefers-reduced-motion, para exercitar o caminho
+               com movimento. */
+            window.matchMedia = (query) => ({
+                matches: String(query).includes('pointer: fine'),
+                media: String(query),
+                addEventListener() {},
+                removeEventListener() {},
+                addListener() {},
+                removeListener() {}
+            });
+            /* jsdom não implementa scrollTo/scrollIntoView — o
+               script só os usa em cliques; viram no-ops. */
+            window.scrollTo = () => {};
+            window.Element.prototype.scrollIntoView = function () {};
+            if (typeof window.requestAnimationFrame !== 'function') {
+                window.requestAnimationFrame = (cb) => setTimeout(() => cb(Date.now()), 16);
+            }
+            /* fetch simulado: projects.json real do disco + API
+               mockada (ou rejeitada, no caminho de fallback). */
+            window.fetch = (url) => {
+                const alvo = String(url);
+                if (alvo.includes('api.github.com')) {
+                    if (falhaApi) {
+                        return Promise.reject(new Error('GitHub API indisponível (simulada)'));
+                    }
+                    return Promise.resolve({
+                        ok: true,
+                        status: 200,
+                        json: async () => MOCK_API_REPOS
+                    });
+                }
+                if (alvo.includes('projects.json')) {
+                    return Promise.resolve({
+                        ok: true,
+                        status: 200,
+                        json: async () => JSON.parse(projectsJsonTexto)
+                    });
+                }
+                return Promise.reject(new Error('fetch não mockado: ' + alvo));
+            };
+        }
+    });
+
+    /* Injeta o script.js real no DOM (o <script src="script.js">
+       do HTML não é carregado pelo jsdom sem servidor). */
+    const scriptEl = dom.window.document.createElement('script');
+    scriptEl.textContent = scriptJs;
+    dom.window.document.body.appendChild(scriptEl);
+
+    return { dom, window: dom.window, document: dom.window.document, erros };
+}
+
+const esperar = (ms = 100) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function cardsVisiveis(document, seletorGrade) {
+    const grade = document.querySelector(seletorGrade);
+    if (!grade) return [];
+    return Array.from(grade.querySelectorAll('.projeto-card:not(.oculto)'));
+}
+
+function nomesCards(document, seletorGrade) {
+    const grade = document.querySelector(seletorGrade);
+    if (!grade) return [];
+    return Array.from(grade.querySelectorAll('.projeto-card h3')).map((h3) => h3.textContent);
+}
+
+function digitarNoTerminal(window, document, comando) {
+    const entrada = document.getElementById('terminal-entrada');
+    entrada.value = comando;
+    entrada.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+}
+
+function abrirTerminal(document) {
+    document.getElementById('terminal-abrir').click();
+}
+
+/* ---------- Mini-framework de testes ---------- */
+const testes = [];
+function teste(nome, fn) {
+    testes.push({ nome, fn });
+}
+function afirmar(condicao, mensagem) {
+    if (!condicao) {
+        throw new Error(mensagem || 'afirmação falhou');
+    }
+}
+
+/* ============================================================
+   CAMINHO AO VIVO (API simulada + projects.json real)
+   ============================================================ */
+
+teste('destaques: 5 cards renderizados a partir de projects.json', async () => {
+    const { document } = montar();
+    await esperar();
+    const cards = document.querySelectorAll('#grade-destaque .projeto-card');
+    afirmar(cards.length === 5, `esperava 5 cards em destaque, achei ${cards.length}`);
+});
+
+teste('destaques: primeiro card tem título, categoria e link do JSON', async () => {
+    const { document } = montar();
+    await esperar();
+    const card = document.querySelector('#grade-destaque .projeto-card');
+    afirmar(card.querySelector('h3').textContent === 'Bot de Trading LSTM', 'título do primeiro card errado');
+    afirmar(card.querySelector('.projeto-categoria').textContent === 'IA & Dados', 'categoria do primeiro card errada');
+    const link = card.querySelector('.projeto-link');
+    afirmar(link.getAttribute('href') === projetosEsperados[0].url, 'link do card não é o do JSON');
+    afirmar(link.getAttribute('target') === '_blank' && link.getAttribute('rel') === 'noopener', 'link sem target _blank + rel noopener');
+});
+
+teste('ao vivo: 2 repos após o filtro (TalentPulseAI, site-lafaiat)', async () => {
+    const { document } = montar();
+    await esperar();
+    const nomes = nomesCards(document, '#grade-todos');
+    afirmar(nomes.length === 2, `esperava 2 cards ao vivo, achei ${nomes.length}: ${nomes.join(', ')}`);
+    afirmar(nomes.includes('TalentPulseAI') && nomes.includes('site-lafaiat'), `nomes inesperados: ${nomes.join(', ')}`);
+});
+
+teste('ao vivo: repositório de perfil (ManoelVictorD) é filtrado', async () => {
+    const { document } = montar();
+    await esperar();
+    afirmar(!nomesCards(document, '#grade-todos').includes('ManoelVictorD'), 'repo de perfil apareceu na lista ao vivo');
+});
+
+teste('ao vivo: fork é filtrado', async () => {
+    const { document } = montar();
+    await esperar();
+    afirmar(!nomesCards(document, '#grade-todos').includes('repo-forkado'), 'fork apareceu na lista ao vivo');
+});
+
+teste('ao vivo: ordenado por updated_at decrescente (TalentPulseAI antes de site-lafaiat)', async () => {
+    const { document } = montar();
+    await esperar();
+    const nomes = nomesCards(document, '#grade-todos');
+    afirmar(nomes[0] === 'TalentPulseAI' && nomes[1] === 'site-lafaiat', `ordem errada: ${nomes.join(' > ')}`);
+});
+
+teste('ao vivo: descrição ausente vira "Sem descrição no repositório."', async () => {
+    const { document } = montar();
+    await esperar();
+    const cards = document.querySelectorAll('#grade-todos .projeto-card');
+    afirmar(cards[1].textContent.includes('Sem descrição no repositório.'), 'texto padrão de descrição ausente não apareceu');
+});
+
+teste('ao vivo: linha de última atividade visível com a data mais recente', async () => {
+    const { document } = montar();
+    await esperar();
+    const linha = document.getElementById('ultima-atividade');
+    afirmar(!linha.hidden, 'linha de última atividade continua oculta');
+    afirmar(linha.textContent.includes('Última atividade no GitHub'), 'texto da linha de última atividade errado');
+    afirmar(/2025/.test(linha.textContent), `data da última atividade errada: ${linha.textContent}`);
+});
+
+teste('ao vivo: ponto de linguagem com cor do linguist e estrelas só quando > 0', async () => {
+    const { document } = montar();
+    await esperar();
+    const cards = document.querySelectorAll('#grade-todos .projeto-card');
+    const ponto = cards[0].querySelector('.ponto-linguagem');
+    afirmar(!!ponto, 'ponto de linguagem ausente no card com linguagem');
+    afirmar(ponto.style.backgroundColor === 'rgb(53, 114, 165)', `cor do ponto Python errada: ${ponto.style.backgroundColor}`);
+    const estrelas = cards[0].querySelector('.projeto-estrelas');
+    afirmar(!!estrelas && estrelas.textContent.trim() === '3', 'estrelas do TalentPulseAI (3) não apareceram');
+    afirmar(!cards[1].querySelector('.projeto-estrelas'), 'card com 0 estrelas não deveria mostrar estrelas');
+    afirmar(cards[1].textContent.includes('Atualizado em'), 'data de atualização ausente no card');
+});
+
+teste('ao vivo: links dos cards são https com target _blank + rel noopener', async () => {
+    const { document } = montar();
+    await esperar();
+    const links = document.querySelectorAll('#grade-todos .projeto-link');
+    afirmar(links.length === 2, 'esperava 2 links ao vivo');
+    links.forEach((link) => {
+        afirmar(link.getAttribute('href').startsWith('https://github.com/ManoelVictorD/'), `href inseguro: ${link.getAttribute('href')}`);
+        afirmar(link.getAttribute('target') === '_blank', 'link sem target _blank');
+        afirmar(link.getAttribute('rel') === 'noopener', 'link sem rel noopener');
+    });
+});
+
+teste('busca "python": 3 destaques visíveis', async () => {
+    const { window, document } = montar();
+    await esperar();
+    const busca = document.getElementById('busca-projetos');
+    busca.value = 'python';
+    busca.dispatchEvent(new window.Event('input', { bubbles: true }));
+    const visiveis = cardsVisiveis(document, '#grade-destaque');
+    afirmar(visiveis.length === 3, `esperava 3 destaques com "python", achei ${visiveis.length}`);
+});
+
+teste('busca filtra também a grade ao vivo ("lafaiat" → 1 repo)', async () => {
+    const { window, document } = montar();
+    await esperar();
+    const busca = document.getElementById('busca-projetos');
+    busca.value = 'lafaiat';
+    busca.dispatchEvent(new window.Event('input', { bubbles: true }));
+    afirmar(cardsVisiveis(document, '#grade-todos').length === 1, 'busca não filtrou a grade ao vivo');
+    afirmar(cardsVisiveis(document, '#grade-destaque').length === 1, 'busca não filtrou os destaques');
+});
+
+teste('filtro "ia-dados": 3 destaques visíveis', async () => {
+    const { document } = montar();
+    await esperar();
+    document.querySelector('.filtro-btn[data-filter="ia-dados"]').click();
+    afirmar(cardsVisiveis(document, '#grade-destaque').length === 3, 'filtro ia-dados não deixou 3 cards visíveis');
+});
+
+teste('filtro "web": 1 destaque visível', async () => {
+    const { document } = montar();
+    await esperar();
+    document.querySelector('.filtro-btn[data-filter="web"]').click();
+    const visiveis = cardsVisiveis(document, '#grade-destaque');
+    afirmar(visiveis.length === 1 && visiveis[0].querySelector('h3').textContent === 'Site Lafaiat', 'filtro web errado');
+});
+
+teste('filtro "publicacoes": 1 destaque visível (o e-book)', async () => {
+    const { document } = montar();
+    await esperar();
+    document.querySelector('.filtro-btn[data-filter="publicacoes"]').click();
+    const visiveis = cardsVisiveis(document, '#grade-destaque');
+    afirmar(visiveis.length === 1 && visiveis[0].querySelector('h3').textContent.includes('Futuro é Agora'), 'filtro publicacoes errado');
+});
+
+teste('chip "Python" filtra os projetos e preenche a busca', async () => {
+    const { document } = montar();
+    await esperar();
+    const chip = Array.from(document.querySelectorAll('.stack-chips li'))
+        .find((li) => li.textContent.trim() === 'Python');
+    afirmar(!!chip, 'chip Python não encontrado');
+    chip.click();
+    afirmar(document.getElementById('busca-projetos').value === 'Python', 'chip não preencheu o campo de busca');
+    afirmar(cardsVisiveis(document, '#grade-destaque').length === 3, 'chip Python não filtrou para 3 destaques');
+});
+
+teste('menu mobile: abre e fecha, com aria-expanded correto', async () => {
+    const { document } = montar();
+    await esperar();
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.getElementById('menu-principal');
+    toggle.click();
+    afirmar(nav.classList.contains('aberto'), 'menu não abriu no clique');
+    afirmar(toggle.getAttribute('aria-expanded') === 'true', 'aria-expanded não virou true');
+    toggle.click();
+    afirmar(!nav.classList.contains('aberto'), 'menu não fechou no segundo clique');
+    afirmar(toggle.getAttribute('aria-expanded') === 'false', 'aria-expanded não voltou a false');
+});
+
+teste('menu mobile: Escape fecha o menu', async () => {
+    const { window, document } = montar();
+    await esperar();
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.getElementById('menu-principal');
+    toggle.click();
+    afirmar(nav.classList.contains('aberto'), 'menu não abriu antes do Escape');
+    document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    afirmar(!nav.classList.contains('aberto'), 'Escape não fechou o menu');
+});
+
+teste('rodapé: ano dinâmico é o ano atual', async () => {
+    const { document } = montar();
+    await esperar();
+    afirmar(
+        document.getElementById('ano-atual').textContent === String(new Date().getFullYear()),
+        'ano do rodapé não é o ano atual'
+    );
+});
+
+teste('terminal: abre pelo botão do rodapé e mostra boas-vindas', async () => {
+    const { document } = montar();
+    await esperar();
+    abrirTerminal(document);
+    const terminal = document.getElementById('terminal');
+    afirmar(!terminal.hidden, 'terminal não abriu');
+    afirmar(document.getElementById('terminal-saida').textContent.includes('Bem-vindo ao terminal'), 'mensagem de boas-vindas ausente');
+});
+
+teste('terminal: help lista os comandos', async () => {
+    const { window, document } = montar();
+    await esperar();
+    abrirTerminal(document);
+    digitarNoTerminal(window, document, 'help');
+    const saida = document.getElementById('terminal-saida').textContent;
+    ['projetos', 'sobre', 'servicos', 'contato', 'github', 'linkedin', 'clear', 'sair'].forEach((cmd) => {
+        afirmar(saida.includes(cmd), `help não lista o comando ${cmd}`);
+    });
+});
+
+teste('terminal: projetos lista os 5 destaques do projects.json', async () => {
+    const { window, document } = montar();
+    await esperar();
+    abrirTerminal(document);
+    digitarNoTerminal(window, document, 'projetos');
+    const saida = document.getElementById('terminal-saida').textContent;
+    projetosEsperados.forEach((proj) => {
+        afirmar(saida.includes(proj.titulo), `terminal projetos não lista "${proj.titulo}"`);
+    });
+});
+
+teste('terminal: sobre e servicos imprimem o conteúdo certo', async () => {
+    const { window, document } = montar();
+    await esperar();
+    abrirTerminal(document);
+    digitarNoTerminal(window, document, 'sobre');
+    afirmar(document.getElementById('terminal-saida').textContent.includes('Fundador da Armadaine'), 'sobre não menciona a Armadaine');
+    digitarNoTerminal(window, document, 'servicos');
+    const saida = document.getElementById('terminal-saida').textContent;
+    afirmar(saida.includes('Diagnóstico LGPD + Shadow AI'), 'servicos não lista o Diagnóstico LGPD');
+    afirmar(saida.includes('DPO as a Service'), 'servicos não lista o DPO as a Service');
+});
+
+teste('terminal: contato imprime link mailto com o e-mail público', async () => {
+    const { window, document } = montar();
+    await esperar();
+    abrirTerminal(document);
+    digitarNoTerminal(window, document, 'contato');
+    const saida = document.getElementById('terminal-saida');
+    const link = saida.querySelector('a[href^="mailto:"]');
+    afirmar(!!link, 'contato não imprimiu link mailto');
+    afirmar(link.getAttribute('href') === 'mailto:victorduarterabelo@live.com', `mailto errado: ${link.getAttribute('href')}`);
+});
+
+teste('terminal: github e linkedin imprimem links clicáveis (não "Abrindo…")', async () => {
+    const { window, document } = montar();
+    await esperar();
+    abrirTerminal(document);
+    digitarNoTerminal(window, document, 'github');
+    digitarNoTerminal(window, document, 'linkedin');
+    const saida = document.getElementById('terminal-saida');
+    afirmar(!saida.textContent.includes('Abrindo o GitHub'), 'texto enganoso "Abrindo o GitHub" ainda existe');
+    const links = Array.from(saida.querySelectorAll('a'));
+    afirmar(links.some((a) => a.getAttribute('href') === 'https://github.com/ManoelVictorD'), 'link do GitHub ausente');
+    afirmar(links.some((a) => a.getAttribute('href') === 'https://www.linkedin.com/in/manoelvictorduarte/'), 'link do LinkedIn ausente');
+    afirmar(saida.textContent.includes('(clique para abrir)'), 'texto "(clique para abrir)" ausente');
+});
+
+teste('terminal: comando desconhecido avisa e sugere help', async () => {
+    const { window, document } = montar();
+    await esperar();
+    abrirTerminal(document);
+    digitarNoTerminal(window, document, 'comando-inexistente');
+    afirmar(
+        document.getElementById('terminal-saida').textContent.includes('Comando não reconhecido'),
+        'comando desconhecido não avisou'
+    );
+});
+
+teste('terminal: clear limpa a saída', async () => {
+    const { window, document } = montar();
+    await esperar();
+    abrirTerminal(document);
+    digitarNoTerminal(window, document, 'sobre');
+    afirmar(document.getElementById('terminal-saida').textContent.length > 0, 'saída vazia antes do clear');
+    digitarNoTerminal(window, document, 'clear');
+    afirmar(document.getElementById('terminal-saida').textContent === '', 'clear não limpou a saída');
+});
+
+teste('terminal: sair fecha o terminal', async () => {
+    const { window, document } = montar();
+    await esperar();
+    abrirTerminal(document);
+    digitarNoTerminal(window, document, 'sair');
+    afirmar(document.getElementById('terminal').hidden, 'sair não fechou o terminal');
+});
+
+teste('terminal: crase (`) abre e fecha (atalho ABNT2 via e.code)', async () => {
+    const { window, document } = montar();
+    await esperar();
+    const terminal = document.getElementById('terminal');
+    const entrada = document.getElementById('terminal-entrada');
+    document.dispatchEvent(new window.KeyboardEvent('keydown', { key: '`', code: 'Backquote', bubbles: true }));
+    afirmar(!terminal.hidden, 'crase não abriu o terminal');
+    entrada.blur();
+    document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Dead', code: 'Backquote', bubbles: true }));
+    afirmar(terminal.hidden, 'crase (tecla morta ABNT2) não fechou o terminal');
+});
+
+teste('spotlight: mousemove define --mx/--my no elemento', async () => {
+    const { window, document } = montar();
+    await esperar();
+    const spotlight = document.querySelector('.spotlight');
+    document.dispatchEvent(new window.MouseEvent('mousemove', { clientX: 120, clientY: 240, bubbles: true }));
+    await esperar(150);
+    afirmar(spotlight.style.getPropertyValue('--mx') === '120px', `--mx errado: ${spotlight.style.getPropertyValue('--mx')}`);
+    afirmar(spotlight.style.getPropertyValue('--my') === '240px', `--my errado: ${spotlight.style.getPropertyValue('--my')}`);
+});
+
+teste('ao vivo: nenhum erro de JS durante o carregamento', async () => {
+    const { erros } = montar();
+    await esperar();
+    afirmar(erros.length === 0, `erros de JS capturados: ${erros.map((e) => e.message || e).join(' | ')}`);
+});
+
+/* ============================================================
+   CAMINHO DE FALLBACK (API do GitHub indisponível)
+   ============================================================ */
+
+teste('fallback: API falha → nota honesta visível, 0 cards ao vivo, destaques intactos', async () => {
+    const { document } = montar({ falhaApi: true });
+    await esperar();
+    afirmar(document.querySelectorAll('#grade-destaque .projeto-card').length === 5, 'destaques não ficaram intactos no fallback');
+    afirmar(document.querySelectorAll('#grade-todos .projeto-card').length === 0, 'cards ao vivo apareceram mesmo com a API fora');
+    const estado = document.getElementById('estado-todos');
+    afirmar(!estado.hidden, 'nota honesta do fallback continua oculta');
+    afirmar(estado.textContent.includes('Não foi possível carregar a lista ao vivo'), `texto da nota honesta errado: ${estado.textContent}`);
+    const linha = document.getElementById('ultima-atividade');
+    afirmar(linha.hidden, 'linha de última atividade não deveria aparecer no fallback');
+});
+
+/* F-10 (correção pós-revisão): o próprio portfólio não pode
+   aparecer na lista ao vivo como card "Sem descrição". */
+teste('ao vivo: o próprio meu-portfolio NÃO aparece na lista (F-10)', async () => {
+    const { document } = montar();
+    await esperar();
+    const nomes = nomesCards(document, '#grade-todos');
+    afirmar(!nomes.includes('meu-portfolio'), `meu-portfolio apareceu na lista ao vivo: ${nomes.join(', ')}`);
+});
+
+/* ---------- Execução ---------- */
+(async () => {
+    let passaram = 0;
+    const falhas = [];
+    for (const { nome, fn } of testes) {
+        try {
+            await fn();
+            passaram += 1;
+            console.log(`PASS  ${nome}`);
+        } catch (erro) {
+            falhas.push({ nome, erro });
+            console.log(`FAIL  ${nome}\n      ${erro.message}`);
+        }
+    }
+    console.log(`\n${passaram}/${testes.length} testes passaram.`);
+    if (falhas.length > 0) {
+        console.log(`${falhas.length} falha(s).`);
+        process.exit(1);
+    }
+})();

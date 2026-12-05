@@ -1,0 +1,79 @@
+# CI — meu-portfolio
+# Site estático: testes jsdom, checagem de links, CodeQL e gitleaks.
+# Não há build nem deploy aqui — o GitHub Pages publica o `main` direto.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  test:
+    name: Testes jsdom + sintaxe
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:nojs
+      - run: node --check script.js
+
+  validate:
+    name: Checagem de links (lychee)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Exclusões (verificadas localmente com lychee 0.24.2 — sem elas
+      # o job falha por motivos que não são links quebrados):
+      # - linkedin.com: retorna 999 (anti-bot) para qualquer verificador.
+      # - manoelvictord.github.io/meu-portfolio/*: 404 até o GitHub Pages
+      #   ser ativado (Settings → Pages). REMOVER esta exclusão depois
+      #   de ativar o Pages — aí a URL passa a responder 200.
+      # Demais links (GitHub, Instagram, Facebook, wa.me, Hotmart, CDNs,
+      # armadaine.online) retornam 200 e são verificados de verdade.
+      - name: Link check
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --exclude 'https://www.linkedin.com/*'
+            --exclude 'https://manoelvictord.github.io/meu-portfolio/*'
+            index.html style.css README.md docs/ SECURITY.md
+          fail: true
+      # NOTA: validação de HTML (html-validate) NÃO está neste workflow.
+      # Testado localmente em 2026-12-05 com `npx html-validate`: o único
+      # erro é `long-title` — a regra conta o `&amp;` do título como 5
+      # caracteres (72 no total), mas o título visível tem 68 caracteres
+      # (limite: 70). Encurtar o título é decisão de conteúdo do Manoel,
+      # não desta fundação. Para reativar depois: `npx html-validate
+      # index.html` e, se o título continuar acima de 70 na contagem da
+      # regra, avaliar a redação com ele.
+
+  codeql:
+    name: CodeQL (JavaScript)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript
+          build-mode: none
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+
+  gitleaks:
+    name: Varredura de segredos (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2

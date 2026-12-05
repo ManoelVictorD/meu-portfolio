@@ -1,0 +1,14 @@
+{
+  "description": "Portfólio de Manoel Victor Duarte — site estático (HTML, CSS e JavaScript), com lista viva de projetos via projects.json e API pública do GitHub.",
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  },
+  "name": "meu-portfolio",
+  "private": true,
+  "scripts": {
+    "test": "node tests/dom.test.js",
+    "test:all": "node tests/dom.test.js && node tests/nojs.test.js",
+    "test:nojs": "node tests/nojs.test.js"
+  },
+  "version": "1.0.0"
+}

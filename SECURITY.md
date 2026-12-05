@@ -1,0 +1,69 @@
+# Security Policy
+
+## Supported Versions
+
+| Version | Supported |
+| ------- | --------- |
+| `main` (versão atual do site) | ✅ |
+| Commits anteriores | ❌ |
+
+O site é estático e publicado direto da branch `main` via GitHub Pages.
+Não há versões numeradas nem releases — a versão suportada é sempre o
+estado atual de `main`.
+
+## Reporting a Vulnerability
+
+**Não abra uma issue pública para reportar uma vulnerabilidade.**
+
+Reporte de forma privada, por um destes canais:
+
+1. **GitHub Security Advisories** (preferido): na página do repositório,
+   **Security → Report a vulnerability**.
+2. **E-mail:** victorduarterabelo@live.com, com o assunto
+   `[SECURITY] meu-portfolio — <resumo curto>`.
+
+O que incluir no reporte: o que você encontrou, onde (arquivo/linha ou URL),
+como reproduzir, e o impacto que você avalia. Prints ou um PoC mínimo ajudam.
+
+**Prazos:** confirmação de recebimento em até **72 horas**; avaliação e
+plano de correção informados na sequência. Correções de vulnerabilidades
+confirmadas são publicadas direto na `main` (o site vai ao ar no push) e o
+reporte é reconhecido publicamente, se o reporter quiser.
+
+## Scope
+
+O que este repositório **é**:
+
+- Um site **100% estático** (HTML, CSS e JavaScript puro), sem build.
+- Hospedado no **GitHub Pages**, a partir da branch `main`.
+- Sem backend, sem banco de dados, sem autenticação, sem formulário e sem
+  coleta de dados de visitantes. O site não envia nada para lugar nenhum.
+- A única requisição de dados é client-side, para a **API pública do GitHub**
+  (`GET https://api.github.com/users/ManoelVictorD/repos`), **sem
+  autenticação e sem token** — repositórios públicos, 1 requisição por
+  visita, dentro do limite de **60 req/h** sem autenticação.
+- **Sem segredos no repositório.** Não há `.env`, token, chave de API ou
+  credencial de nenhum tipo — e nunca deve haver. O CI roda gitleaks em
+  todo push e pull request para garantir isso.
+
+O que este repositório **não é** (fora de escopo para reportes aqui):
+
+- A conta pessoal do GitHub, o LinkedIn, o Instagram, o WhatsApp, o site
+  `armadaine.online` e a Hotmart — são serviços de terceiros, com seus
+  próprios canais de reporte de segurança.
+- Vulnerabilidades nas dependências de CDN (Font Awesome, Typed.js, Google
+  Fonts) devem ser reportadas aos respectivos projetos; aqui, o que cabe é
+  atualizar o pin da versão (o Dependabot cobre npm e GitHub Actions; os
+  CDNs são versionados manualmente no `index.html`/`style.css`).
+
+## Boas práticas já aplicadas no código
+
+- Dados da API do GitHub e de `projects.json` são renderizados só via
+  `createElement`/`textContent` — nenhum `innerHTML` com dados, nenhum
+  `eval`, nenhum handler inline.
+- `urlSegura()` só aceita URLs `https://`.
+- Todo `target="_blank"` tem `rel="noopener"`.
+- Recursos externos por HTTPS, com SRI (Subresource Integrity) onde o CDN
+  fornece (Typed.js, Font Awesome).
+- Dependências de desenvolvimento (jsdom, só para os testes) são mantidas
+  pelo Dependabot; `node_modules/` nunca é commitado.
