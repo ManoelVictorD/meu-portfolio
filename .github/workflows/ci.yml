@@ -19,7 +19,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # Node 22 (LTS): o jsdom instalado (undici) quebra no Node 20 com
+          # "TypeError: Cannot read properties of undefined (reading 'bind')"
+          # em undici/lib/interceptor/decompress.js (primeira execução do
+          # CI, 2026-12-05). Localmente os testes passam no Node 24.
+          node-version: 22
       - run: npm ci
       - run: npm test
       - run: npm run test:nojs
@@ -30,21 +34,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # Exclusões (verificadas localmente com lychee 0.24.2 — sem elas
-      # o job falha por motivos que não são links quebrados):
+      # Exclusões (verificadas com lychee 0.24.2 — sem elas o job falha
+      # por motivos que não são links quebrados):
       # - linkedin.com: retorna 999 (anti-bot) para qualquer verificador.
-      # - manoelvictord.github.io/meu-portfolio/*: 404 até o GitHub Pages
-      #   ser ativado (Settings → Pages). REMOVER esta exclusão depois
-      #   de ativar o Pages — aí a URL passa a responder 200.
-      # Demais links (GitHub, Instagram, Facebook, wa.me, Hotmart, CDNs,
-      # armadaine.online) retornam 200 e são verificados de verdade.
+      # - instagram.com: retorna 429 (anti-bot) a partir dos runners do
+      #   GitHub (primeira execução do CI, 2026-12-05).
+      # - armadaine.online: o site ainda não existe (domínio sem servidor
+      #   TLS) — o handshake TLS falha. REATIVAR quando o site da
+      #   Armadaine for ao ar.
+      # - manoelvictord.github.io/meu-portfolio/*: era 404 até o GitHub
+      #   Pages ser ativado; ativado em 2026-12-05, exclusão removida.
+      # Demais links (GitHub, Facebook, wa.me, Hotmart, CDNs) retornam
+      # 200 e são verificados de verdade.
       - name: Link check
         uses: lycheeverse/lychee-action@v2
         with:
           args: >-
             --no-progress
             --exclude 'https://www.linkedin.com/*'
-            --exclude 'https://manoelvictord.github.io/meu-portfolio/*'
+            --exclude 'https://www.instagram.com/*'
+            --exclude 'https://armadaine.online/*'
             index.html style.css README.md docs/ SECURITY.md
           fail: true
       # NOTA: validação de HTML (html-validate) NÃO está neste workflow.
