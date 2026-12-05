@@ -1,0 +1,5 @@
+# robots.txt — meu-portfolio (P1, 2026-12-05)
+User-agent: *
+Allow: /
+
+Sitemap: https://manoelvictord.github.io/meu-portfolio/sitemap.xml

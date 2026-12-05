@@ -1,0 +1,26 @@
+/* ============================================================
+   Design tokens — meu-portfolio
+   Fonte única de verdade das decisões visuais do site.
+   Identidade travada (não mudar sem decisão do Manoel):
+   navy #0A1628 · teal #00D4B8 · amber #FFB020.
+   P1 (2026-12-05, arsenal): extraído do :root do style.css —
+   nenhum valor mudou, só o lugar onde vive.
+   ============================================================ */
+
+:root {
+    --navy: #0A1628;
+    --navy-2: #0E1E33;
+    --navy-3: #132A45;
+    --teal: #00D4B8;
+    --teal-dark: #00A896;
+    --amber: #FFB020;
+    --text: #E8EEF5;
+    --text-muted: #A9B8C9;
+    --border: rgba(0, 212, 184, 0.25);
+    --radius: 14px;
+    --header-height: 72px;
+    --font-head: "Montserrat", "Inter", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}

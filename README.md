@@ -81,15 +81,16 @@ Tudo em CSS/JS puro, sem engine 3D, sem build e sem custo. O movimento é decora
 - **Fonte da lista ao vivo:** `GET https://api.github.com/users/ManoelVictorD/repos?per_page=100&sort=updated` (API pública, sem autenticação, 1 requisição por visita). Filtrados o repositório de perfil, o próprio portfólio (`meu-portfolio`) e forks; ordenados por `updated_at` decrescente.
 - **Resiliência:** se o `projects.json` ou a API falharem (offline, limite de requisições do GitHub), a seção mostra uma nota honesta com link para o GitHub — nunca uma seção quebrada ou erro técnico. O restante do site não depende dessas requisições.
 - **Busca + filtro:** a busca filtra as duas grades por nome, descrição e tecnologia/linguagem; o filtro por categoria aplica-se só aos destaques (a lista ao vivo não tem categoria).
-- **Sem build, sem backend, sem custo:** site 100% estático; as únicas dependências externas são CDNs gratuitos (Font Awesome, Typed.js, Google Fonts), todos por HTTPS e com hash de integridade (SRI) onde o CDN fornece.
+- **Sem build, sem backend, sem custo:** site 100% estático; a única dependência externa em runtime é o CDN do Typed.js (gratuito, HTTPS, com hash de integridade SRI). Fontes (Montserrat + Inter) são auto-hospedadas em `fonts/` e os ícones (Lucide + Simple Icons) são SVG embutidos — nenhum outro CDN.
 
 ## Tecnologias
 
 - HTML5 semântico + CSS3 (variáveis, Flexbox, Grid, responsivo)
 - JavaScript puro (ES6, sem framework)
 - [Typed.js 2.0.12](https://github.com/mattboldt/typed.js) — efeito de digitação (CDN, com fallback se o CDN falhar)
-- [Font Awesome 6.1.0](https://fontawesome.com) — ícones (CDN)
-- Google Fonts: Montserrat (títulos) e Inter (texto)
+- [Lucide](https://lucide.dev) (ISC) — ícones de interface, SVG embutidos no HTML/JS
+- [Simple Icons](https://simpleicons.org) (CC0) — logotipos de marca (GitHub, LinkedIn, Instagram, Facebook, WhatsApp), SVG embutidos
+- Montserrat (títulos) e Inter (texto) — auto-hospedadas em `fonts/` (woff2, OFL), sem Google Fonts em runtime
 
 ## Como visualizar localmente
 

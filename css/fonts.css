@@ -1,0 +1,68 @@
+/* ============================================================
+   Fontes auto-hospedadas — meu-portfolio
+   P1 (2026-12-05, arsenal): Montserrat (700/800/900) e Inter
+   (400/500/600/700) servidas de fonts/, sem nenhuma requisição
+   ao Google Fonts em runtime (também é um ângulo LGPD: nenhuma
+   chamada a terceiro só para carregar a tipografia).
+   Arquivos: woff2, subconjunto latin (cobre pt-BR), baixados de
+   fonts.gstatic.com via API do Google Fonts em 2026-12-05.
+   Licença: SIL Open Font License 1.1 (Montserrat e Inter).
+   font-display: swap — o texto nunca fica invisível esperando
+   a fonte; a fonte do sistema aparece primeiro.
+   ============================================================ */
+
+@font-face {
+    font-family: "Montserrat";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../fonts/montserrat-700.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Montserrat";
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url("../fonts/montserrat-800.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Montserrat";
+    font-style: normal;
+    font-weight: 900;
+    font-display: swap;
+    src: url("../fonts/montserrat-900.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/inter-400.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("../fonts/inter-500.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("../fonts/inter-600.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../fonts/inter-700.woff2") format("woff2");
+}

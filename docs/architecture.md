@@ -110,9 +110,10 @@ dessas requisições. Nenhum erro técnico é exibido ao visitante.
 - **Barra de progresso de rolagem**, **botões magnéticos**, **animação de
   entrada** por `IntersectionObserver` (`.revelar` → `.visivel`).
 - **Ano dinâmico** no rodapé.
-- **Fallback sem Font Awesome** — se a fonte não carregar, `document.fonts`
-  detecta e `html.sem-icones` exibe os rótulos de texto que já existem no
-  HTML.
+- **Ícones inline (Lucide + Simple Icons)** — SVG embutido no HTML/JS,
+  sem CDN nem fonte de ícones; nada para falhar e nada para detectar.
+  O botão do menu tem os dois SVGs (menu e X) e alterna o atributo
+  `hidden` entre eles.
 - **Sem JavaScript** — `<noscript><style>` no `<head>` anula o
   `.revelar { opacity: 0 }`, então o conteúdo continua legível; as grades de
   projetos mostram a mensagem "Ative o JavaScript para ver…" (correção
@@ -131,10 +132,11 @@ dessas requisições. Nenhum erro técnico é exibido ao visitante.
   nada para lugar nenhum. A API do GitHub é chamada sem token (só o header
   `Accept: application/vnd.github+json`). Ver `SECURITY.md`.
 - **Dependências externas** (todas HTTPS; SRI onde o CDN fornece):
-  Font Awesome 6.1.0, Typed.js 2.0.12, Google Fonts (Montserrat + Inter).
-  Nada disso é código do site — se um CDN cair, o site degrada com
-  elegância (texto padrão no hero, rótulos de texto no lugar dos ícones,
-  fontes do sistema).
+  Typed.js 2.0.12 (único CDN em runtime). Fontes (Montserrat + Inter)
+  são auto-hospedadas em `fonts/` e os ícones são SVG embutidos
+  (Lucide + Simple Icons) — nada disso depende de terceiro em runtime.
+  Se o CDN do Typed.js cair, o site degrada com elegância (texto
+  padrão no hero, fontes do sistema se as woff2 falharem).
 
 ## Design tokens
 
@@ -148,8 +150,10 @@ Identidade visual travada (não mudar sem decisão do Manoel):
 | `--font-head` | Montserrat (700/800/900) | Títulos, em caixa alta onde indicado |
 | `--font-body` | Inter (400/500/600/700) | Texto |
 
-Fontes via `@import` do Google Fonts em `style.css` (com fallback para
-fontes do sistema). Física de movimento: `cubic-bezier(0.34, 1.56, 0.64, 1)`
+Fontes auto-hospedadas em `fonts/` (`@font-face` em `css/fonts.css`,
+com `font-display: swap` e fallback para fontes do sistema). Tokens
+de design em `css/tokens.css` (fonte única de verdade dos valores
+visuais). Física de movimento: `cubic-bezier(0.34, 1.56, 0.64, 1)`
 (mola) em hovers, cards e botões. Breakpoints: 900px, 768px, 480px.
 
 ## Hospedagem

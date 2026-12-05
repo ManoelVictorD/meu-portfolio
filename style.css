@@ -1,28 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap');
+@import url("css/tokens.css");
+@import url("css/fonts.css");
 
 /* ============================================================
    Portfólio — Manoel Victor Duarte
    Identidade: navy #0A1628 · teal #00D4B8 · amber #FFB020
    Tipografia: Montserrat (títulos) · Inter (texto)
+   Tokens em css/tokens.css · fontes auto-hospedadas em css/fonts.css
    ============================================================ */
-
-:root {
-    --navy: #0A1628;
-    --navy-2: #0E1E33;
-    --navy-3: #132A45;
-    --teal: #00D4B8;
-    --teal-dark: #00A896;
-    --amber: #FFB020;
-    --text: #E8EEF5;
-    --text-muted: #A9B8C9;
-    --border: rgba(0, 212, 184, 0.25);
-    --radius: 14px;
-    --header-height: 72px;
-    --font-head: "Montserrat", "Inter", system-ui, sans-serif;
-    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-    --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-}
 
 * {
     margin: 0;
@@ -50,6 +34,16 @@ img {
     display: block;
 }
 
+/* ---------- Ícones inline (Lucide + Simple Icons) ----------
+   SVG embutido no HTML/JS, sem CDN nem fonte de ícones: herda a
+   cor do contexto (currentColor) e o tamanho via 1em, então o
+   font-size do elemento pai continua mandando no tamanho. */
+.icone {
+    width: 1em;
+    height: 1em;
+    flex: 0 0 auto;
+}
+
 a {
     color: var(--teal);
     text-decoration: none;
@@ -57,6 +51,16 @@ a {
 
 a:hover {
     text-decoration: underline;
+}
+
+/* Links no meio de texto precisam ser reconhecíveis sem depender
+   só da cor (WCAG 1.4.1 — a11yproject): teal vs. texto do corpo
+   tem só 1,62:1, abaixo dos 3:1 que dispensariam outro sinal.
+   Sublinhado permanente só dentro de parágrafo; botões, nav e
+   cards são elementos de UI distintos e não precisam dele. */
+p a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
 ul {
@@ -218,41 +222,6 @@ button {
     font-size: 1.15rem;
     padding: 8px 12px;
     line-height: 1;
-}
-
-/* ---------- Fallback sem Font Awesome ----------
-   Se o CDN falhar, o JS adiciona .sem-icones ao <html> e os
-   rótulos de texto aparecem no lugar dos ícones (o hambúrguer
-   vira "Menu" e os ícones sociais viram texto). Escondidos por
-   padrão para não mudar o visual quando os ícones carregam. */
-.menu-toggle-texto,
-.icone-texto {
-    display: none;
-}
-
-html.sem-icones .menu-toggle-texto,
-html.sem-icones .icone-texto {
-    display: inline;
-}
-
-html.sem-icones .menu-toggle {
-    gap: 8px;
-}
-
-html.sem-icones .redes-sociais a {
-    width: auto;
-    min-width: 46px;
-    padding: 0 14px;
-    border-radius: 23px;
-    font-size: 0.85rem;
-}
-
-html.sem-icones .voltar-topo {
-    width: auto;
-    min-width: 48px;
-    padding: 0 16px;
-    border-radius: 24px;
-    font-size: 0.85rem;
 }
 
 .nav-principal {
@@ -712,7 +681,7 @@ html.sem-icones .voltar-topo {
     text-decoration: none;
 }
 
-.contato-lista i {
+.contato-lista .contato-icone {
     grid-row: 1 / 3;
     width: 48px;
     height: 48px;
@@ -883,7 +852,7 @@ html.sem-icones .voltar-topo {
     margin-bottom: 32px;
 }
 
-.busca-projetos > i {
+.busca-projetos > .icone {
     position: absolute;
     left: 18px;
     top: 50%;

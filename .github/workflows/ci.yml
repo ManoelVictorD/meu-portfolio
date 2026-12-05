@@ -1,6 +1,7 @@
 # CI — meu-portfolio
-# Site estático: testes jsdom, checagem de links, CodeQL e gitleaks.
-# Não há build nem deploy aqui — o GitHub Pages publica o `main` direto.
+# Site estático: testes jsdom, validação de HTML, checagem de
+# links, CodeQL e gitleaks. Não há build nem deploy aqui — o
+# GitHub Pages publica o `main` direto.
 name: CI
 
 on:
@@ -29,6 +30,21 @@ jobs:
       - run: npm run test:nojs
       - run: node --check script.js
 
+  html-validate:
+    name: Validação de HTML (html-validate)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      # .htmlvalidate.cjs desliga `long-title` (P0, 2026-12-05): a
+      # regra conta o `&amp;` do título como 5 caracteres (72 no
+      # total), mas o título visível tem 68 (limite: 70). Encurtar o
+      # título é decisão de conteúdo do Manoel.
+      - run: npx html-validate index.html
+
   validate:
     name: Checagem de links (lychee)
     runs-on: ubuntu-latest
@@ -46,6 +62,12 @@ jobs:
       #   Pages ser ativado; ativado em 2026-12-05, exclusão removida.
       # Demais links (GitHub, Facebook, wa.me, Hotmart, CDNs) retornam
       # 200 e são verificados de verdade.
+      # sitemap.xml e robots.txt NÃO entram nesta lista: eles contêm a
+      # URL canônica do site, que só passa a existir no Pages DEPOIS
+      # que o push que os cria é publicado — o job correria antes do
+      # deploy e falharia com 404 transitório. O conteúdo dos dois
+      # arquivos é verificado localmente pela suíte P1
+      # (tests/p1.test.js) e a URL é conferida após o deploy.
       - name: Link check
         uses: lycheeverse/lychee-action@v2
         with:
@@ -54,16 +76,8 @@ jobs:
             --exclude 'https://www.linkedin.com/*'
             --exclude 'https://www.instagram.com/*'
             --exclude 'https://armadaine.online/*'
-            index.html style.css README.md docs/ SECURITY.md
+            index.html style.css css/ README.md docs/ SECURITY.md
           fail: true
-      # NOTA: validação de HTML (html-validate) NÃO está neste workflow.
-      # Testado localmente em 2026-12-05 com `npx html-validate`: o único
-      # erro é `long-title` — a regra conta o `&amp;` do título como 5
-      # caracteres (72 no total), mas o título visível tem 68 caracteres
-      # (limite: 70). Encurtar o título é decisão de conteúdo do Manoel,
-      # não desta fundação. Para reativar depois: `npx html-validate
-      # index.html` e, se o título continuar acima de 70 na contagem da
-      # regra, avaliar a redação com ele.
 
   codeql:
     name: CodeQL (JavaScript)

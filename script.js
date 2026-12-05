@@ -47,10 +47,30 @@
         nav.classList.remove('aberto');
         menuToggle.setAttribute('aria-expanded', 'false');
         menuToggle.setAttribute('aria-label', 'Abrir menu');
-        var icone = menuToggle.querySelector('i');
-        if (icone) {
-            icone.classList.add('fa-bars');
-            icone.classList.remove('fa-xmark');
+        alternarIconeMenu(false);
+    }
+
+    /* O botão tem os dois ícones Lucide embutidos (menu e X); só
+       alterna qual está visível — sem trocar classe de fonte.
+       `hidden` vai por atributo (set/removeAttribute): SVG não tem
+       a propriedade IDL `hidden` do HTMLElement, então `el.hidden`
+       criaria só uma propriedade solta sem efeito visual. */
+    function alternarIconeMenu(aberto) {
+        var iconeMenu = menuToggle.querySelector('.icone-menu');
+        var iconeFechar = menuToggle.querySelector('.icone-fechar');
+        if (iconeMenu) {
+            if (aberto) {
+                iconeMenu.setAttribute('hidden', '');
+            } else {
+                iconeMenu.removeAttribute('hidden');
+            }
+        }
+        if (iconeFechar) {
+            if (aberto) {
+                iconeFechar.removeAttribute('hidden');
+            } else {
+                iconeFechar.setAttribute('hidden', '');
+            }
         }
     }
 
@@ -59,11 +79,7 @@
             var aberto = nav.classList.toggle('aberto');
             menuToggle.setAttribute('aria-expanded', String(aberto));
             menuToggle.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
-            var icone = menuToggle.querySelector('i');
-            if (icone) {
-                icone.classList.toggle('fa-bars', !aberto);
-                icone.classList.toggle('fa-xmark', aberto);
-            }
+            alternarIconeMenu(aberto);
         });
 
         nav.querySelectorAll('a').forEach(function (link) {
@@ -253,6 +269,36 @@
         return el;
     }
 
+    /* ---------- Ícones Lucide criados no JS ----------
+       Só os ícones que o JS precisa criar (seta dos links de
+       projeto, estrela de repositório). Caminhos (`d`) copiados
+       dos SVGs do lucide-icons/lucide (ISC) — strings estáticas,
+       nunca dados externos; o SVG é montado via createElementNS,
+       sem innerHTML, como o resto do DOM do script. */
+    var SVG_NS = 'http://www.w3.org/2000/svg';
+    var ICONES_LUCIDE = {
+        'arrow-up-right': ['M7 7h10v10', 'M7 17 17 7'],
+        'star': ['M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z']
+    };
+
+    function criarIcone(nome) {
+        var svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('class', 'icone');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        (ICONES_LUCIDE[nome] || []).forEach(function (d) {
+            var caminho = document.createElementNS(SVG_NS, 'path');
+            caminho.setAttribute('d', d);
+            svg.appendChild(caminho);
+        });
+        return svg;
+    }
+
     function limparGrade(grade) {
         while (grade.firstChild) {
             grade.removeChild(grade.firstChild);
@@ -274,9 +320,7 @@
         link.setAttribute('target', '_blank');
         link.setAttribute('rel', 'noopener');
         link.appendChild(document.createTextNode(rotulo + ' '));
-        var icone = criarEl('i', 'fa-solid fa-arrow-up-right-from-square');
-        icone.setAttribute('aria-hidden', 'true');
-        link.appendChild(icone);
+        link.appendChild(criarIcone('arrow-up-right'));
         if (descricaoAcessivel) {
             var sr = criarEl('span', 'sr-only', ' — ' + descricaoAcessivel);
             link.appendChild(sr);
@@ -336,9 +380,7 @@
         }
         if (repo.stargazers_count && repo.stargazers_count > 0) {
             var estrelas = criarEl('span', 'projeto-estrelas');
-            var iconeEstrela = criarEl('i', 'fa-solid fa-star');
-            iconeEstrela.setAttribute('aria-hidden', 'true');
-            estrelas.appendChild(iconeEstrela);
+            estrelas.appendChild(criarIcone('star'));
             estrelas.appendChild(document.createTextNode(' ' + String(repo.stargazers_count)));
             meta.appendChild(estrelas);
         }
@@ -763,33 +805,6 @@
                 terminalFecharJanela();
             }
         });
-    }
-
-    /* ---------- Fallback se o Font Awesome falhar ----------
-       Sem o CDN, os ícones somem (o hambúrguer vira uma caixa vazia
-       e os ícones sociais, círculos vazios). Se a fonte não carregou,
-       adiciona .sem-icones ao <html> e os rótulos de texto no HTML
-       aparecem no lugar dos ícones. Os links já tinham aria-label;
-       o texto visível é o fallback para quem enxerga. */
-    function verificarIcones() {
-        if (!document.fonts || typeof document.fonts.check !== 'function') {
-            return;
-        }
-        var carregada = false;
-        try {
-            carregada = document.fonts.check('900 16px "Font Awesome 6 Free"') ||
-                document.fonts.check('400 16px "Font Awesome 6 Brands"');
-        } catch (e) {
-            carregada = true;
-        }
-        if (!carregada) {
-            document.documentElement.classList.add('sem-icones');
-        }
-    }
-    if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(verificarIcones);
-    } else {
-        verificarIcones();
     }
 
     /* ---------- Iniciar carregamento dos projetos ---------- */
