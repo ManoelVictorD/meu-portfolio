@@ -1,62 +1,304 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Portfólio de Manoel Victor Duarte — Software Engineer & AI Specialist, Fundador da Armadaine. IA Aplicada, Dados, Cloud, Cybersecurity, LGPD e Governança de IA.">
+    <meta name="author" content="Manoel Victor Duarte">
+    <meta name="theme-color" content="#0A1628">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Manoel Victor Duarte — Portfólio">
+    <meta property="og:description" content="Software Engineer & AI Specialist, Fundador da Armadaine. IA Aplicada, Dados, Cloud, Cybersecurity, LGPD e Governança de IA.">
+    <meta property="og:url" content="https://manoelvictord.github.io/meu-portfolio/">
+    <meta property="og:image" content="https://manoelvictord.github.io/meu-portfolio/img/background.jpg">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.0/css/all.min.css" integrity="sha512-10/jx2EXwxxWqCLX/hHth/vu2KY3jCF70dCQB8TSgNjbCVAC/8vai53GfMDrO2Emgwccf2pJqxct9ehpzG+MTw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <title>layout</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.0/css/all.min.css" integrity="sha512-10/jx2EXwxxWqCLX/hHth/vu2KY3jCF70dCQB8TSgNjbCVAC/8vai53GfMDrO2Emgwccf2pJqxct9ehpzG+MTw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <!-- Sem JavaScript o site precisa continuar legível: .revelar tem
+         opacity: 0 por padrão e só o JS adiciona .visivel. -->
+    <noscript><style>.revelar{opacity:1!important;transform:none!important}</style></noscript>
+    <title>Manoel Victor Duarte — Portfólio | Software Engineer &amp; AI Specialist</title>
 </head>
 <body>
+    <div class="spotlight" aria-hidden="true"></div>
+    <div class="progresso-scroll" aria-hidden="true"><span id="progresso-preenchimento"></span></div>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <div class="background">
-        <header>
-            <div class="logo">
-                <i class="fa-solid fa-m"></i>
-            </div><!--logo-->
+    <header class="site-header" id="topo">
+        <div class="header-inner">
+            <a class="logo" href="#home" aria-label="Manoel Victor Duarte — voltar ao início">
+                <span class="logo-mark" aria-hidden="true"><i class="fa-solid fa-m"></i></span>
+                <span class="logo-text">Manoel Victor</span>
+            </a>
 
-            <div class="cabeçalho-link">
-                <li>
-                    <a href="file:///C:/Users/Manoel/OneDrive/Desktop/Portfolio-2022-main/Projeto%20para%20o%20YouTube/index.html#">Home</a>
-                </li>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                <span class="menu-toggle-texto" aria-hidden="true">Menu</span>
+            </button>
 
-                <li>
-                    <a href="sobre">Sobre</a>
-                </li>
+            <nav class="nav-principal" id="menu-principal" aria-label="Navegação principal">
+                <ul class="nav-links">
+                    <li><a class="nav-link ativo" href="#home">Início</a></li>
+                    <li><a class="nav-link" href="#sobre">Sobre</a></li>
+                    <li><a class="nav-link" href="#projetos">Projetos</a></li>
+                    <li><a class="nav-link" href="#servicos">Serviços</a></li>
+                    <li><a class="nav-link" href="#contato">Contato</a></li>
+                </ul>
+                <a class="btn btn-contato" href="https://wa.me/5511941321467" target="_blank" rel="noopener">Fale Comigo</a>
+            </nav>
+        </div>
+    </header>
 
-                <li>
-                    <a href="serviços">Serviços</a>
-                </li>
+    <main id="conteudo">
+        <!-- HERO -->
+        <section class="hero" id="home" aria-labelledby="titulo-hero">
+            <div class="hero-orbe orbe-teal" aria-hidden="true"></div>
+            <div class="hero-orbe orbe-amber" aria-hidden="true"></div>
+            <div class="hero-marca" aria-hidden="true">MANOEL</div>
+            <div class="hero-inner revelar">
+                <p class="hero-eyebrow">Portfólio</p>
+                <h1 id="titulo-hero"><span class="palavra">Olá,</span> <span class="palavra">eu</span> <span class="palavra">sou</span> <span class="palavra destaque">Manoel</span> <span class="palavra destaque">Victor</span> <span class="palavra destaque">Duarte</span></h1>
+                <p class="hero-role"><span id="typed">Software Engineer &amp; AI Specialist</span></p>
+                <p class="hero-desc">Fundador da Armadaine. Trabalho no ecossistema completo: IA Aplicada, Dados &amp; BI, Engenharia de Software, Cloud (AWS) e Cybersecurity — com LGPD e Governança de IA como base. Ajudo pessoas e empresas a usar IA com segurança, sem complicar.</p>
+                <div class="hero-acoes">
+                    <a class="btn btn-primario" href="#projetos">Ver Projetos</a>
+                    <a class="btn btn-secundario" href="#sobre">Sobre Mim</a>
+                </div>
+                <ul class="redes-sociais" aria-label="Redes sociais">
+                    <li><a href="https://github.com/ManoelVictorD" target="_blank" rel="noopener" aria-label="GitHub de Manoel Victor Duarte"><i class="fa-brands fa-github" aria-hidden="true"></i><span class="icone-texto" aria-hidden="true">GitHub</span></a></li>
+                    <li><a href="https://www.linkedin.com/in/manoelvictorduarte/" target="_blank" rel="noopener" aria-label="LinkedIn de Manoel Victor Duarte"><i class="fa-brands fa-linkedin" aria-hidden="true"></i><span class="icone-texto" aria-hidden="true">LinkedIn</span></a></li>
+                    <li><a href="https://www.instagram.com/dmanoelvictor/" target="_blank" rel="noopener" aria-label="Instagram pessoal — @dmanoelvictor"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span class="icone-texto" aria-hidden="true">Instagram</span></a></li>
+                    <li><a href="https://www.facebook.com/manoelvictorduarterabelo.bp/" target="_blank" rel="noopener" aria-label="Facebook de Manoel Victor Duarte"><i class="fa-brands fa-facebook" aria-hidden="true"></i><span class="icone-texto" aria-hidden="true">Facebook</span></a></li>
+                    <li><a href="https://wa.me/5511941321467" target="_blank" rel="noopener" aria-label="WhatsApp da Armadaine"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="icone-texto" aria-hidden="true">WhatsApp</span></a></li>
+                </ul>
+            </div>
+            <a class="scroll-indicator" href="#sobre" aria-label="Rolar para a seção Sobre"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
+        </section>
 
-                <li>
-                    <a href="trabalho">Trabalho</a>
-                </li>
-                <button>Meu Contato</button>
-            </div><!--cabeçalho-link-->
-        </header>
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-trilha">
+                <span>IA Aplicada</span><span class="marquee-sep">•</span><span>Dados</span><span class="marquee-sep">•</span><span>Cloud</span><span class="marquee-sep">•</span><span>Cybersecurity</span><span class="marquee-sep">•</span><span>LGPD</span><span class="marquee-sep">•</span><span>Engenharia de Software</span><span class="marquee-sep">•</span><span>DevOps</span><span class="marquee-sep">•</span><span>Governança de IA</span><span class="marquee-sep">•</span>
+                <span>IA Aplicada</span><span class="marquee-sep">•</span><span>Dados</span><span class="marquee-sep">•</span><span>Cloud</span><span class="marquee-sep">•</span><span>Cybersecurity</span><span class="marquee-sep">•</span><span>LGPD</span><span class="marquee-sep">•</span><span>Engenharia de Software</span><span class="marquee-sep">•</span><span>DevOps</span><span class="marquee-sep">•</span><span>Governança de IA</span><span class="marquee-sep">•</span>
+            </div>
+        </div>
 
-        <div class="container-text">  
-            <div class="text">
-                <h3>Ola, Pessoal</h3>
-                <h1>Eu sou <span>Manoel Victor</span></h1>
-                <p>Acadêmico de Ciência da Computação e<br>Desenvolvedor Front End</p>
-                <div class="redes-social">
-                    <a href="https://www.facebook.com/manoelvictorduarterabelo.bp/"><i class="fa-brands fa-facebook"></i></a>
-                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
-                    <a href="https://www.instagram.com/dmanoelvictor/"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#"><i class="fa-brands fa-dribbble"></i></a>
-                    <a href="#"><i class="fa-brands fa-behance"></i></a>
-                </div><!--redes-social-->
-                <button class="btn">Sobre Mim</button>
-            </div><!--text-->
-        </div><!--container-text-->
-    </div><!--background-->
+        <!-- SOBRE -->
+        <section class="secao sobre" id="sobre" aria-labelledby="titulo-sobre">
+            <div class="secao-inner revelar">
+                <p class="secao-rotulo"><span class="rotulo-numero">01</span> Sobre</p>
+                <h2 id="titulo-sobre">Sobre Mim</h2>
+                <div class="sobre-grid">
+                    <figure class="sobre-foto">
+                        <img src="img/background.jpg" alt="Foto de Manoel Victor Duarte" width="728" height="794" loading="lazy">
+                    </figure>
+                    <div class="sobre-texto">
+                        <p>Sou <strong>Manoel Victor Duarte</strong>, Software Engineer &amp; AI Specialist e <strong>Fundador da Armadaine</strong>, consultoria em IA, LGPD e Cybersecurity. Minha trajetória é não linear — passei por operações, tecnologia, dados e IA — e é justamente essa combinação que me permite conectar o rigor de ambientes regulatórios complexos à agilidade do desenvolvimento de software moderno.</p>
+                        <p>Hoje trabalho com IA Aplicada e Generativa, Dados &amp; BI, Decision Intelligence, Engenharia de Software, Cloud (AWS), DevOps, Cibersegurança, LGPD e Governança de IA.</p>
+                        <dl class="sobre-info">
+                            <div>
+                                <dt>Nome</dt>
+                                <dd>Manoel Victor Duarte</dd>
+                            </div>
+                            <div>
+                                <dt>Localização</dt>
+                                <dd>Belo Horizonte, MG — Brasil</dd>
+                            </div>
+                            <div>
+                                <dt>Formação</dt>
+                                <dd>Ciência da Computação — UNIP (2022–2024)</dd>
+                            </div>
+                            <div>
+                                <dt>Formação</dt>
+                                <dd>Análise e Desenvolvimento de Sistemas — Anhanguera (2025–atual)</dd>
+                            </div>
+                            <div>
+                                <dt>Empresa</dt>
+                                <dd>Armadaine — Fundador</dd>
+                            </div>
+                        </dl>
+                        <h3>Stack Principal</h3>
+                        <ul class="stack-chips" aria-label="Principais tecnologias">
+                            <li>Python</li>
+                            <li>JavaScript</li>
+                            <li>TypeScript</li>
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                            <li>React</li>
+                            <li>Flask</li>
+                            <li>TensorFlow</li>
+                            <li>PyTorch</li>
+                            <li>Pandas</li>
+                            <li>AWS</li>
+                            <li>Docker</li>
+                            <li>Git</li>
+                            <li>Linux</li>
+                            <li>Power BI</li>
+                            <li>PostgreSQL</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
 
+        <!-- PROJETOS -->
+        <section class="secao projetos" id="projetos" aria-labelledby="titulo-projetos">
+            <div class="secao-inner revelar">
+                <p class="secao-rotulo"><span class="rotulo-numero">02</span> Projetos</p>
+                <h2 id="titulo-projetos">Projetos</h2>
+                <p class="secao-desc">Projetos públicos no GitHub e publicações — código aberto, com as tecnologias que uso no dia a dia.</p>
 
+                <div class="filtros" role="group" aria-label="Filtrar projetos por categoria">
+                    <button type="button" class="filtro-btn ativo" data-filter="todos" aria-pressed="true">Todos</button>
+                    <button type="button" class="filtro-btn" data-filter="ia-dados" aria-pressed="false">IA &amp; Dados</button>
+                    <button type="button" class="filtro-btn" data-filter="web" aria-pressed="false">Web</button>
+                    <button type="button" class="filtro-btn" data-filter="publicacoes" aria-pressed="false">Publicações</button>
+                </div>
 
-    <script type="script.js"></script>    
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+                <div class="busca-projetos">
+                    <label class="sr-only" for="busca-projetos">Buscar projetos</label>
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <input type="search" id="busca-projetos" placeholder="Buscar por nome, tecnologia ou descrição…" autocomplete="off">
+                </div>
 
+                <div class="projetos-grid" id="grade-destaque" aria-live="polite">
+                    <p class="estado-projetos">Carregando projetos em destaque…</p>
+                    <noscript><p class="estado-projetos">Ative o JavaScript para ver os projetos em destaque.</p></noscript>
+                </div>
+                <p class="estado-projetos" id="vazio-destaque" hidden>Nenhum projeto em destaque corresponde a essa busca.</p>
+            </div>
+        </section>
+
+        <!-- TODOS OS PROJETOS (AO VIVO — GITHUB) -->
+        <section class="secao todos-projetos" id="todos-projetos" aria-labelledby="titulo-todos-projetos">
+            <div class="secao-inner revelar">
+                <p class="secao-rotulo"><span class="rotulo-numero">03</span> Todos os Projetos</p>
+                <h2 id="titulo-todos-projetos">Todos os Projetos</h2>
+                <p class="secao-desc">Lista ao vivo dos repositórios públicos no GitHub — todo projeto novo que eu publicar aparece aqui sozinho, sem precisar editar o site.</p>
+                <p class="ultima-atividade" id="ultima-atividade" hidden></p>
+                <p class="estado-projetos" id="estado-todos" hidden></p>
+                <div class="projetos-grid" id="grade-todos" aria-live="polite">
+                    <p class="estado-projetos">Carregando repositórios do GitHub…</p>
+                    <noscript><p class="estado-projetos">Ative o JavaScript para ver a lista ao vivo dos repositórios.</p></noscript>
+                </div>
+                <p class="estado-projetos" id="vazio-todos" hidden>Nenhum repositório corresponde a essa busca.</p>
+                <p class="todos-link"><a href="https://github.com/ManoelVictorD?tab=repositories" target="_blank" rel="noopener">Ver todos os repositórios no GitHub <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+            </div>
+        </section>
+
+        <!-- SERVIÇOS -->
+        <section class="secao servicos" id="servicos" aria-labelledby="titulo-servicos">
+            <div class="secao-inner revelar">
+                <p class="secao-rotulo"><span class="rotulo-numero">04</span> Serviços</p>
+                <h2 id="titulo-servicos">Serviços</h2>
+                <p class="secao-desc">Consultoria em IA, LGPD e Cybersecurity — pela Armadaine, empresa que fundei.</p>
+                <div class="servicos-grid">
+                    <article class="servico-card">
+                        <h3>Diagnóstico LGPD + Shadow AI</h3>
+                        <p>Mapeamento de dados, inventário de ferramentas de IA, pontos críticos da LGPD e um relatório de riscos priorizado com plano de ação e sessão de devolutiva.</p>
+                        <a class="btn btn-secundario" href="https://wa.me/5511941321467" target="_blank" rel="noopener">Solicitar proposta</a>
+                    </article>
+                    <article class="servico-card">
+                        <h3>Adequação LGPD + Governança de IA Aplicada</h3>
+                        <p>Plano de adequação, documentos essenciais, correção de processos, governança de IA e treinamento da equipe.</p>
+                        <a class="btn btn-secundario" href="https://wa.me/5511941321467" target="_blank" rel="noopener">Solicitar proposta</a>
+                    </article>
+                    <article class="servico-card">
+                        <h3>DPO as a Service + Governança Contínua</h3>
+                        <p>DPO externo, atendimento a titulares, monitoramento mensal de Shadow AI, relatório mensal e suporte a incidentes.</p>
+                        <a class="btn btn-secundario" href="https://wa.me/5511941321467" target="_blank" rel="noopener">Solicitar proposta</a>
+                    </article>
+                </div>
+                <p class="servicos-nota">Valores e prazos sob consulta — <a href="https://armadaine.online" target="_blank" rel="noopener">armadaine.online</a></p>
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section class="secao contato" id="contato" aria-labelledby="titulo-contato">
+            <div class="secao-inner revelar">
+                <p class="secao-rotulo"><span class="rotulo-numero">05</span> Contato</p>
+                <h2 id="titulo-contato">Vamos Conversar?</h2>
+                <p class="secao-desc">Quer falar sobre um projeto, uma consultoria ou uma parceria? Me chama por um destes canais.</p>
+                <ul class="contato-lista">
+                    <li>
+                        <a href="mailto:victorduarterabelo@live.com">
+                            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                            <span>E-mail</span>
+                            <strong>victorduarterabelo@live.com</strong>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://wa.me/5511941321467" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                            <span>WhatsApp — Armadaine</span>
+                            <strong>+55 11 94132-1467</strong>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.linkedin.com/in/manoelvictorduarte/" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                            <span>LinkedIn</span>
+                            <strong>/in/manoelvictorduarte</strong>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ManoelVictorD" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                            <span>GitHub</span>
+                            <strong>@ManoelVictorD</strong>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/dmanoelvictor/" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                            <span>Instagram pessoal</span>
+                            <strong>@dmanoelvictor</strong>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/armadaine/" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                            <span>Instagram da consultoria</span>
+                            <strong>@armadaine</strong>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>© <span id="ano-atual">2026</span> Manoel Victor Duarte — Belo Horizonte, MG, Brasil</p>
+            <p>Feito com HTML, CSS e JavaScript · <a href="https://armadaine.online" target="_blank" rel="noopener">armadaine.online</a></p>
+            <button class="terminal-abrir" type="button" id="terminal-abrir"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Abrir terminal</button>
+        </div>
+    </footer>
+
+    <button class="voltar-topo" type="button" aria-label="Voltar ao topo" hidden>
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+        <span class="icone-texto" aria-hidden="true">Topo</span>
+    </button>
+
+    <div class="terminal" id="terminal" hidden role="dialog" aria-modal="true" aria-label="Terminal do portfólio">
+        <div class="terminal-janela">
+            <div class="terminal-barra">
+                <span class="terminal-ponto terminal-ponto-vermelho" aria-hidden="true"></span>
+                <span class="terminal-ponto terminal-ponto-amarelo" aria-hidden="true"></span>
+                <span class="terminal-ponto terminal-ponto-verde" aria-hidden="true"></span>
+                <span class="terminal-titulo">manoel@portfolio: ~</span>
+                <button class="terminal-fechar" type="button" id="terminal-fechar" aria-label="Fechar terminal">×</button>
+            </div>
+            <div class="terminal-saida" id="terminal-saida" aria-live="polite"></div>
+            <div class="terminal-entrada-linha">
+                <label for="terminal-entrada" class="terminal-prompt" aria-hidden="true">$</label>
+                <input type="text" id="terminal-entrada" autocomplete="off" spellcheck="false" aria-label="Digite um comando. Digite help para ver os comandos.">
+            </div>
+            <p class="terminal-dica">Dica: pressione ` para abrir/fechar · digite <strong>help</strong> para ver os comandos</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12/lib/typed.min.js" integrity="sha384-NMn9+T8zIKnDUstqb5le7vdLNSyAgSU9DtEPT/b7ks9NJQpPk4Dc9b1tI8oyzimc" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
 </body>
 </html>

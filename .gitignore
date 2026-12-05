@@ -1,0 +1,18 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+
+# Dependências e build (caso o projeto cresça)
+node_modules/
+dist/
+build/
+
+# Editores
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
