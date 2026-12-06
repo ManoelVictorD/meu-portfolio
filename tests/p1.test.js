@@ -201,10 +201,10 @@ teste('fontes: 7 @font-face com swap e arquivos woff2 presentes', () => {
 });
 
 teste('fontes: nenhuma dependência de fonte em runtime externo', () => {
-    afirmar(!/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(html), 'index.html referencia Google Fonts');
+    afirmar(!html.includes('fonts.googleapis.com') && !html.includes('fonts.gstatic.com'), 'index.html referencia Google Fonts');
     afirmar(!/@import\s+url\(['"]?https?:/.test(css), 'style.css tem @import externo');
-    afirmar(!/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(css), 'style.css referencia Google Fonts');
-    afirmar(!/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(tokensCss), 'tokens.css referencia Google Fonts');
+    afirmar(!css.includes('fonts.googleapis.com') && !css.includes('fonts.gstatic.com'), 'style.css referencia Google Fonts');
+    afirmar(!tokensCss.includes('fonts.googleapis.com') && !tokensCss.includes('fonts.gstatic.com'), 'tokens.css referencia Google Fonts');
 });
 
 /* ============================================================

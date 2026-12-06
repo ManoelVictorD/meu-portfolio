@@ -85,3 +85,8 @@ O que este repositório **não é** (fora de escopo para reportes aqui):
   (com a tag em comentário) e os jobs rodam com permissões mínimas
   (`contents: read` no workflow; `security-events: write` só no job
   codeql, que precisa enviar o SARIF).
+- Branch `main` protegida (2026-12-06): force-push e deleção bloqueados;
+  PRs só entram com os 7 jobs do CI verdes (status checks obrigatórios,
+  `strict`). Não há exigência de PR para push direto: o mantenedor
+  (admin) continua podendo pushar direto, e o fluxo de push via API
+  segue funcionando — verificado por push após a ativação.

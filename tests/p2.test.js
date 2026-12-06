@@ -224,7 +224,7 @@ teste('analytics: index.html carrega o carregador e docs/analytics.md documenta 
         'docs/analytics.md sem o link do guia de self-hosting do Plausible');
     afirmar(contemUrl(docsAnalytics, 'docs.umami.is', '/docs'),
         'docs/analytics.md sem o link da documentação do Umami');
-    afirmar(!/analytics\.exemplo\.com/.test(docsAnalytics),
+    afirmar(!docsAnalytics.includes('analytics.exemplo.com'),
         'docs/analytics.md aponta para um endpoint de exemplo como se existisse');
 });
 
