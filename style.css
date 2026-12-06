@@ -546,8 +546,11 @@ button {
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     padding-bottom: 12px;
-    scrollbar-width: thin;
-    scrollbar-color: var(--teal) transparent;
+    scrollbar-width: none;
+}
+
+.carrossel-viewport::-webkit-scrollbar {
+    display: none;
 }
 
 .carrossel-viewport .projeto-card {
