@@ -530,6 +530,88 @@ button {
     gap: 24px;
 }
 
+/* ---------- Carrossel de destaques ----------
+   Os destaques são todos os repositórios públicos (lista dinâmica
+   da API do GitHub) + o e-book, e rolam sozinhos. O trilho é uma
+   linha flexível com rolagem horizontal e snap por card; as setas,
+   os pontos e o avanço automático vivem no script.js. */
+.carrossel-destaque {
+    margin-top: 8px;
+}
+
+.carrossel-viewport {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-bottom: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--teal) transparent;
+}
+
+.carrossel-viewport .projeto-card {
+    flex: 0 0 min(320px, 86%);
+    scroll-snap-align: start;
+}
+
+.carrossel-controles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.carrossel-seta {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--navy-2);
+    color: var(--teal);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.25s var(--spring);
+}
+
+.carrossel-seta:hover,
+.carrossel-seta:focus-visible {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--navy);
+    outline: none;
+}
+
+.carrossel-pontos {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.carrossel-ponto {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--border);
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.carrossel-ponto.ativo {
+    background: var(--teal);
+    transform: scale(1.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carrossel-viewport {
+        scroll-behavior: auto;
+    }
+}
+
 .projeto-card {
     background: var(--navy-2);
     border: 1px solid var(--border);

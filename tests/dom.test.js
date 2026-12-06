@@ -6,9 +6,11 @@
    e caminho de fallback (API indisponível), DOM, busca + filtro,
    menu, spotlight e terminal.
 
-   36 testes: 32 originais + 1 nova checagem explícita (F-10) de
+   38 testes: 32 originais + 1 nova checagem explícita (F-10) de
    que o próprio `meu-portfolio` não aparece na lista ao vivo +
-   3 do cache da API do GitHub (P3-11, 2026-12-06).
+   3 do cache da API do GitHub (P3-11, 2026-12-06) + 2 do carrossel
+   de destaques dinâmico (2026-12-06): os destaques agora vêm da
+   API do GitHub (não mais do projects.json) e rolam sozinhos.
 
    Uso: npm test
    ============================================================ */
@@ -21,8 +23,11 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 const RAIZ = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
 const scriptJs = fs.readFileSync(path.join(RAIZ, 'script.js'), 'utf8');
-const projectsJsonTexto = fs.readFileSync(path.join(RAIZ, 'projects.json'), 'utf8');
-const projetosEsperados = JSON.parse(projectsJsonTexto).projetos;
+
+/* Títulos esperados nos destaques (mock da API + e-book fixo):
+   os destaques são os repos filtrados da API, ordenados por
+   updated_at, com o e-book fechando a vitrine. */
+const DESTAQUES_ESPERADOS = ['TalentPulseAI', 'site-lafaiat', 'IA — O Futuro é Agora'];
 
 /* Mock da API pública do GitHub (GET /users/ManoelVictorD/repos).
    Inclui os casos que o script.js deve filtrar: o repositório de
@@ -80,8 +85,8 @@ const MOCK_API_REPOS = [
 
 /* Monta um DOM novo com o index.html + script.js reais e um fetch
    simulado. falhaApi=true simula a API do GitHub indisponível
-   (o projects.json continua carregando). cacheRepos (string) semeia
-   o localStorage ANTES do script.js rodar — é o cache da P3-11.
+   (destaques e lista ao vivo caem no fallback). cacheRepos (string)
+   semeia o localStorage ANTES do script.js rodar — é o cache da P3-11.
    chamadasFetch registra as URLs buscadas, para provar que o cache
    fresco evita a requisição. */
 function montar({ falhaApi = false, cacheRepos } = {}) {
@@ -109,14 +114,16 @@ function montar({ falhaApi = false, cacheRepos } = {}) {
                 removeListener() {}
             });
             /* jsdom não implementa scrollTo/scrollIntoView — o
-               script só os usa em cliques; viram no-ops. */
+               script só os usa em cliques; viram no-ops. O scrollTo
+               do elemento é usado pelo carrossel de destaques. */
             window.scrollTo = () => {};
+            window.Element.prototype.scrollTo = function () {};
             window.Element.prototype.scrollIntoView = function () {};
             if (typeof window.requestAnimationFrame !== 'function') {
                 window.requestAnimationFrame = (cb) => setTimeout(() => cb(Date.now()), 16);
             }
-            /* fetch simulado: projects.json real do disco + API
-               mockada (ou rejeitada, no caminho de fallback). */
+            /* fetch simulado: só a API do GitHub é chamada (os
+               destaques vêm dela, não mais do projects.json). */
             window.fetch = (url) => {
                 const alvo = String(url);
                 chamadasFetch.push(alvo);
@@ -128,13 +135,6 @@ function montar({ falhaApi = false, cacheRepos } = {}) {
                         ok: true,
                         status: 200,
                         json: async () => MOCK_API_REPOS
-                    });
-                }
-                if (alvo.includes('projects.json')) {
-                    return Promise.resolve({
-                        ok: true,
-                        status: 200,
-                        json: async () => JSON.parse(projectsJsonTexto)
                     });
                 }
                 return Promise.reject(new Error('fetch não mockado: ' + alvo));
@@ -194,22 +194,52 @@ function afirmar(condicao, mensagem) {
    CAMINHO AO VIVO (API simulada + projects.json real)
    ============================================================ */
 
-teste('destaques: 5 cards renderizados a partir de projects.json', async () => {
+teste('destaques: 3 cards — 2 repos da API + e-book', async () => {
     const { document } = montar();
     await esperar();
     const cards = document.querySelectorAll('#grade-destaque .projeto-card');
-    afirmar(cards.length === 5, `esperava 5 cards em destaque, achei ${cards.length}`);
+    afirmar(cards.length === 3, `esperava 3 cards em destaque, achei ${cards.length}`);
+    afirmar(
+        nomesCards(document, '#grade-destaque').join(' | ') === DESTAQUES_ESPERADOS.join(' | '),
+        `destaques inesperados: ${nomesCards(document, '#grade-destaque').join(', ')}`
+    );
 });
 
-teste('destaques: primeiro card tem título, categoria e link do JSON', async () => {
+teste('destaques: primeiro card é o repo mais recente, com categoria derivada da linguagem', async () => {
     const { document } = montar();
     await esperar();
     const card = document.querySelector('#grade-destaque .projeto-card');
-    afirmar(card.querySelector('h3').textContent === 'Bot de Trading LSTM', 'título do primeiro card errado');
+    afirmar(card.querySelector('h3').textContent === 'TalentPulseAI', 'título do primeiro card errado');
     afirmar(card.querySelector('.projeto-categoria').textContent === 'IA & Dados', 'categoria do primeiro card errada');
+    afirmar(card.getAttribute('data-category') === 'ia-dados', 'data-category do primeiro card errada');
     const link = card.querySelector('.projeto-link');
-    afirmar(link.getAttribute('href') === projetosEsperados[0].url, 'link do card não é o do JSON');
+    afirmar(link.getAttribute('href') === 'https://github.com/ManoelVictorD/TalentPulseAI', 'link do card não é o do repo');
     afirmar(link.getAttribute('target') === '_blank' && link.getAttribute('rel') === 'noopener', 'link sem target _blank + rel noopener');
+});
+
+teste('destaques: ordenados por updated_at (TalentPulseAI antes de site-lafaiat) e e-book por último', async () => {
+    const { document } = montar();
+    await esperar();
+    const nomes = nomesCards(document, '#grade-destaque');
+    afirmar(nomes[0] === 'TalentPulseAI' && nomes[1] === 'site-lafaiat', `ordem dos repos errada: ${nomes.join(' > ')}`);
+    afirmar(nomes[2].includes('Futuro é Agora'), 'e-book não fecha os destaques');
+    const cards = document.querySelectorAll('#grade-destaque .projeto-card');
+    afirmar(cards[1].getAttribute('data-category') === 'web', 'site-lafaiat deveria ser categoria web');
+    afirmar(cards[2].getAttribute('data-category') === 'publicacoes', 'e-book deveria ser categoria publicacoes');
+});
+
+teste('carrossel: controles (setas + pontos) existem no DOM', async () => {
+    const { document } = montar();
+    await esperar();
+    afirmar(!!document.getElementById('destaque-anterior'), 'seta anterior ausente');
+    afirmar(!!document.getElementById('destaque-proximo'), 'seta próximo ausente');
+    afirmar(!!document.getElementById('pontos-destaque'), 'container de pontos ausente');
+    /* Sem layout real (jsdom: clientWidth 0) há 1 página — 1 ponto.
+       O avanço automático não começa aqui (é o que mantém o
+       processo dos testes vivo se começasse). */
+    const pontos = document.querySelectorAll('#pontos-destaque .carrossel-ponto');
+    afirmar(pontos.length === 1, `esperava 1 ponto sem layout, achei ${pontos.length}`);
+    afirmar(pontos[0].classList.contains('ativo'), 'primeiro ponto deveria estar ativo');
 });
 
 teste('ao vivo: 2 repos após o filtro (TalentPulseAI, site-lafaiat)', async () => {
@@ -280,14 +310,15 @@ teste('ao vivo: links dos cards são https com target _blank + rel noopener', as
     });
 });
 
-teste('busca "python": 3 destaques visíveis', async () => {
+teste('busca "python": 1 destaque visível (só o repo Python)', async () => {
     const { window, document } = montar();
     await esperar();
     const busca = document.getElementById('busca-projetos');
     busca.value = 'python';
     busca.dispatchEvent(new window.Event('input', { bubbles: true }));
     const visiveis = cardsVisiveis(document, '#grade-destaque');
-    afirmar(visiveis.length === 3, `esperava 3 destaques com "python", achei ${visiveis.length}`);
+    afirmar(visiveis.length === 1, `esperava 1 destaque com "python", achei ${visiveis.length}`);
+    afirmar(visiveis[0].querySelector('h3').textContent === 'TalentPulseAI', 'destaque com "python" não é o TalentPulseAI');
 });
 
 teste('busca filtra também a grade ao vivo ("lafaiat" → 1 repo)', async () => {
@@ -300,11 +331,13 @@ teste('busca filtra também a grade ao vivo ("lafaiat" → 1 repo)', async () =>
     afirmar(cardsVisiveis(document, '#grade-destaque').length === 1, 'busca não filtrou os destaques');
 });
 
-teste('filtro "ia-dados": 3 destaques visíveis', async () => {
+teste('filtro "ia-dados": 1 destaque visível (só o repo Python)', async () => {
     const { document } = montar();
     await esperar();
     document.querySelector('.filtro-btn[data-filter="ia-dados"]').click();
-    afirmar(cardsVisiveis(document, '#grade-destaque').length === 3, 'filtro ia-dados não deixou 3 cards visíveis');
+    const visiveis = cardsVisiveis(document, '#grade-destaque');
+    afirmar(visiveis.length === 1, 'filtro ia-dados não deixou 1 card visível');
+    afirmar(visiveis[0].querySelector('h3').textContent === 'TalentPulseAI', 'filtro ia-dados não mostrou o TalentPulseAI');
 });
 
 teste('filtro "web": 1 destaque visível', async () => {
@@ -312,7 +345,7 @@ teste('filtro "web": 1 destaque visível', async () => {
     await esperar();
     document.querySelector('.filtro-btn[data-filter="web"]').click();
     const visiveis = cardsVisiveis(document, '#grade-destaque');
-    afirmar(visiveis.length === 1 && visiveis[0].querySelector('h3').textContent === 'Site Lafaiat', 'filtro web errado');
+    afirmar(visiveis.length === 1 && visiveis[0].querySelector('h3').textContent === 'site-lafaiat', 'filtro web errado');
 });
 
 teste('filtro "publicacoes": 1 destaque visível (o e-book)', async () => {
@@ -331,7 +364,7 @@ teste('chip "Python" filtra os projetos e preenche a busca', async () => {
     afirmar(!!chip, 'chip Python não encontrado');
     chip.click();
     afirmar(document.getElementById('busca-projetos').value === 'Python', 'chip não preencheu o campo de busca');
-    afirmar(cardsVisiveis(document, '#grade-destaque').length === 3, 'chip Python não filtrou para 3 destaques');
+    afirmar(cardsVisiveis(document, '#grade-destaque').length === 1, 'chip Python não filtrou para 1 destaque');
 });
 
 teste('menu mobile: abre e fecha, com aria-expanded correto', async () => {
@@ -387,14 +420,14 @@ teste('terminal: help lista os comandos', async () => {
     });
 });
 
-teste('terminal: projetos lista os 5 destaques do projects.json', async () => {
+teste('terminal: projetos lista os destaques dinâmicos (repos + e-book)', async () => {
     const { window, document } = montar();
     await esperar();
     abrirTerminal(document);
     digitarNoTerminal(window, document, 'projetos');
     const saida = document.getElementById('terminal-saida').textContent;
-    projetosEsperados.forEach((proj) => {
-        afirmar(saida.includes(proj.titulo), `terminal projetos não lista "${proj.titulo}"`);
+    DESTAQUES_ESPERADOS.forEach((titulo) => {
+        afirmar(saida.includes(titulo), `terminal projetos não lista "${titulo}"`);
     });
 });
 
@@ -496,10 +529,14 @@ teste('ao vivo: nenhum erro de JS durante o carregamento', async () => {
    CAMINHO DE FALLBACK (API do GitHub indisponível)
    ============================================================ */
 
-teste('fallback: API falha → nota honesta visível, 0 cards ao vivo, destaques intactos', async () => {
+teste('fallback: API falha → nota honesta visível, 0 cards ao vivo, só o e-book em destaque', async () => {
     const { document } = montar({ falhaApi: true });
     await esperar();
-    afirmar(document.querySelectorAll('#grade-destaque .projeto-card').length === 5, 'destaques não ficaram intactos no fallback');
+    /* Os destaques agora vêm da API: sem ela e sem cache, só o
+       e-book (dado fixo) permanece — a vitrine nunca fica vazia. */
+    const cardsDestaque = document.querySelectorAll('#grade-destaque .projeto-card');
+    afirmar(cardsDestaque.length === 1, `esperava só o e-book em destaque no fallback, achei ${cardsDestaque.length}`);
+    afirmar(cardsDestaque[0].querySelector('h3').textContent.includes('Futuro é Agora'), 'o card do fallback não é o e-book');
     afirmar(document.querySelectorAll('#grade-todos .projeto-card').length === 0, 'cards ao vivo apareceram mesmo com a API fora');
     const estado = document.getElementById('estado-todos');
     afirmar(!estado.hidden, 'nota honesta do fallback continua oculta');

@@ -3,8 +3,10 @@
    Interações: menu mobile, efeito de digitação (Typed.js),
    link ativo na rolagem, filtro + busca de projetos,
    voltar ao topo, animação de entrada e ano dinâmico.
-   Projetos: destaques carregados de projects.json e lista ao
-   vivo da API pública do GitHub (sem chave, sem custo).
+   Projetos: destaques DINÂMICOS — todos os repositórios públicos
+   da API do GitHub (com paginação) + o e-book — em carrossel que
+   rola sozinho; e lista ao vivo da API pública do GitHub (sem
+   chave, sem custo).
    Segurança: todo dado externo é renderizado via DOM
    (textContent / createElement) — nunca innerHTML com dados.
    ============================================================ */
@@ -178,8 +180,9 @@
 
     /* ============================================================
        PROJETOS — portfólio vivo
-       - Destaques: lidos de projects.json (editar o JSON = editar
-         os cards; nunca reescrever o HTML).
+       - Destaques: todos os repositórios públicos da API do
+         GitHub (com paginação) + o e-book, em carrossel que rola
+         sozinho. Repo novo entra sem editar o site.
        - Todos os projetos: API pública do GitHub, sem chave e sem
          custo. Um repositório público novo aparece sozinho. A busca
          é paginada (todas as páginas), então nenhum repo some
@@ -187,10 +190,25 @@
        - Se qualquer carregamento falhar, a seção mostra uma nota
          honesta em vez de quebrar ou exibir erro técnico.
        ============================================================ */
-    var URL_PROJETOS_JSON = 'projects.json';
     var URL_API_REPOS = 'https://api.github.com/users/ManoelVictorD/repos?per_page=100&sort=updated';
     var REPO_PERFIL = 'ManoelVictorD';
     var REPO_PORTFOLIO = 'meu-portfolio';
+
+    /* O e-book é a única publicação em destaque que não é um
+       repositório — por isso não vem da API do GitHub. Fica aqui
+       como dado fixo (mesmo conteúdo do projects.json, que segue
+       no repositório) para nada ser removido dos destaques. */
+    var EBOOK_DESTAQUE = {
+        id: 'ebook-ia-futuro-agora',
+        titulo: 'IA — O Futuro é Agora',
+        categoria: 'publicacoes',
+        categoriaRotulo: 'Publicações',
+        descricao: 'Livro sobre Prompt Engineering e UX aplicada à IA Generativa. E-book · 64 páginas.',
+        tecnologias: ['E-book', 'IA Generativa', 'Prompt Engineering'],
+        url: 'https://hotm.art/S5UQdwQR',
+        rotuloLink: 'Comprar o e-book',
+        tipo: 'publicacao'
+    };
 
     /* fetch com timeout: sem ele, uma conexão travada deixa
        "Carregando…" para sempre e o fallback nunca dispara.
@@ -398,39 +416,216 @@
 
     /* ---------- Carregar destaques (projects.json) ---------- */
     var gradeDestaque = document.getElementById('grade-destaque');
+    var carrosselDestaque = document.getElementById('carrossel-destaque');
+    var controlesDestaque = document.querySelector('.carrossel-controles');
+    var pontosDestaque = document.getElementById('pontos-destaque');
+    var btnDestaqueAnterior = document.getElementById('destaque-anterior');
+    var btnDestaqueProximo = document.getElementById('destaque-proximo');
     /* Lista de destaques já carregada — o terminal `projetos` lê
-       daqui, para não fixar os projetos em código (ficaria
-       desatualizado quando o projects.json mudar). */
+       daqui (título + tecnologias de cada item). */
     var projetosDestaque = [];
+    var INTERVALO_CARROSSEL_MS = 4500;
+    var temporizadorCarrossel = null;
+    var carrosselPausado = false;
+    var carrosselIniciado = false;
+
+    /* Categoria do card de destaque para um repositório: o filtro
+       por categoria só existe nos destaques, e os repositórios não
+       trazem categoria da API. Regra simples e documentada:
+       linguagens de dados/IA (Python, Jupyter, R) → "IA & Dados";
+       o resto (web, apps, desktop, IoT) → "Web". */
+    var LINGUAGENS_IA_DADOS = ['Python', 'Jupyter Notebook', 'R'];
+    function categoriaParaRepo(repo) {
+        if (repo && LINGUAGENS_IA_DADOS.indexOf(repo.language) !== -1) {
+            return { categoria: 'ia-dados', rotulo: 'IA & Dados' };
+        }
+        return { categoria: 'web', rotulo: 'Web' };
+    }
+
+    /* ---------- Carrossel de destaques ----------
+       Uma "página" é a largura do trilho: os pontos contam
+       ceil(largura total / largura visível), então se adaptam a
+       telas de qualquer tamanho e ao filtro (cards ocultos não
+       contam para a largura total). */
+    function totalPaginasCarrossel() {
+        if (!gradeDestaque || !gradeDestaque.clientWidth) {
+            return 1;
+        }
+        return Math.max(1, Math.ceil(gradeDestaque.scrollWidth / gradeDestaque.clientWidth));
+    }
+
+    function paginaAtualCarrossel() {
+        if (!gradeDestaque || !gradeDestaque.clientWidth) {
+            return 0;
+        }
+        return Math.min(
+            totalPaginasCarrossel() - 1,
+            Math.round(gradeDestaque.scrollLeft / gradeDestaque.clientWidth)
+        );
+    }
+
+    function atualizarPontosCarrossel(ativa) {
+        if (!pontosDestaque) {
+            return;
+        }
+        var total = totalPaginasCarrossel();
+        var existentes = pontosDestaque.querySelectorAll('.carrossel-ponto');
+        if (existentes.length !== total) {
+            limparGrade(pontosDestaque);
+            for (var i = 0; i < total; i++) {
+                (function (pagina) {
+                    var ponto = criarEl('button', 'carrossel-ponto');
+                    ponto.setAttribute('type', 'button');
+                    ponto.setAttribute('aria-label', 'Ir para a página ' + (pagina + 1) + ' dos projetos em destaque');
+                    ponto.addEventListener('click', function () {
+                        irParaPaginaCarrossel(pagina);
+                    });
+                    pontosDestaque.appendChild(ponto);
+                })(i);
+            }
+        }
+        if (controlesDestaque) {
+            /* Sem mais de uma página, os controles não servem para
+               nada — ficam ocultos (caso do fallback com só o
+               e-book, ou de uma tela muito larga). */
+            controlesDestaque.hidden = total <= 1;
+        }
+        var pontos = pontosDestaque.querySelectorAll('.carrossel-ponto');
+        var indiceAtivo = typeof ativa === 'number' ? ativa : paginaAtualCarrossel();
+        pontos.forEach(function (ponto, i) {
+            ponto.classList.toggle('ativo', i === indiceAtivo);
+            if (i === indiceAtivo) {
+                ponto.setAttribute('aria-current', 'true');
+            } else {
+                ponto.removeAttribute('aria-current');
+            }
+        });
+    }
+
+    function pararTemporizadorCarrossel() {
+        if (temporizadorCarrossel !== null) {
+            clearInterval(temporizadorCarrossel);
+            temporizadorCarrossel = null;
+        }
+    }
+
+    function reiniciarTemporizadorCarrossel() {
+        pararTemporizadorCarrossel();
+        /* Sem movimento (prefers-reduced-motion) ou sem layout real
+           (jsdom: clientWidth 0) o avanço automático não começa —
+           no segundo caso, o temporizador manteria o processo dos
+           testes vivo para sempre. */
+        if (movimentoReduzido || carrosselPausado || !gradeDestaque || !gradeDestaque.clientWidth) {
+            return;
+        }
+        temporizadorCarrossel = setInterval(function () {
+            if (document.hidden) {
+                return;
+            }
+            irParaPaginaCarrossel(paginaAtualCarrossel() + 1);
+        }, INTERVALO_CARROSSEL_MS);
+    }
+
+    function irParaPaginaCarrossel(pagina) {
+        if (!gradeDestaque) {
+            return;
+        }
+        var total = totalPaginasCarrossel();
+        var destino = ((pagina % total) + total) % total; /* volta ao início no fim */
+        gradeDestaque.scrollTo({
+            left: destino * gradeDestaque.clientWidth,
+            behavior: movimentoReduzido ? 'auto' : 'smooth'
+        });
+        atualizarPontosCarrossel(destino);
+        reiniciarTemporizadorCarrossel();
+    }
+
+    function iniciarCarrosselDestaque() {
+        if (!gradeDestaque || !carrosselDestaque || carrosselIniciado) {
+            return;
+        }
+        carrosselIniciado = true;
+        atualizarPontosCarrossel(0);
+        gradeDestaque.addEventListener('scroll', function () {
+            atualizarPontosCarrossel();
+        }, { passive: true });
+        if (btnDestaqueAnterior) {
+            btnDestaqueAnterior.addEventListener('click', function () {
+                irParaPaginaCarrossel(paginaAtualCarrossel() - 1);
+            });
+        }
+        if (btnDestaqueProximo) {
+            btnDestaqueProximo.addEventListener('click', function () {
+                irParaPaginaCarrossel(paginaAtualCarrossel() + 1);
+            });
+        }
+        /* Passar o mouse pausa o avanço; ao sair, ele recomeça. */
+        carrosselDestaque.addEventListener('mouseenter', function () {
+            carrosselPausado = true;
+            pararTemporizadorCarrossel();
+        });
+        carrosselDestaque.addEventListener('mouseleave', function () {
+            carrosselPausado = false;
+            reiniciarTemporizadorCarrossel();
+        });
+        window.addEventListener('resize', function () {
+            atualizarPontosCarrossel();
+        });
+        reiniciarTemporizadorCarrossel();
+    }
+
+    /* ---------- Carregar destaques (API do GitHub + e-book) ----------
+       Mesma fonte e mesmo filtro da lista ao vivo: todos os
+       repositórios públicos, sem forks, sem o repo do perfil e sem
+       o próprio portfólio — ordenados por atualização. O e-book
+       fecha a vitrine (é o único item que não é repositório). */
+    function renderizarDestaque(repos) {
+        var lista = (Array.isArray(repos) ? repos : [])
+            .filter(function (repo) {
+                return repo && !repo.fork && repo.name !== REPO_PERFIL && repo.name !== REPO_PORTFOLIO;
+            })
+            .sort(function (a, b) {
+                return new Date(b.updated_at) - new Date(a.updated_at);
+            });
+        limparGrade(gradeDestaque);
+        projetosDestaque = [];
+        lista.forEach(function (repo, i) {
+            var card = criarCardRepo(repo, i);
+            var cat = categoriaParaRepo(repo);
+            card.setAttribute('data-category', cat.categoria);
+            var rotulo = card.querySelector('.projeto-categoria');
+            if (rotulo) {
+                rotulo.textContent = cat.rotulo;
+            }
+            gradeDestaque.appendChild(card);
+            projetosDestaque.push({
+                titulo: repo.name || 'Repositório',
+                tecnologias: repo.language ? [repo.language] : []
+            });
+        });
+        gradeDestaque.appendChild(criarCardProjeto(EBOOK_DESTAQUE, lista.length));
+        projetosDestaque.push({ titulo: EBOOK_DESTAQUE.titulo, tecnologias: EBOOK_DESTAQUE.tecnologias });
+        prepararRevelacao();
+        aplicarFiltros();
+        iniciarCarrosselDestaque();
+    }
 
     function carregarDestaque() {
         if (!gradeDestaque) {
             return;
         }
-        fetchComTimeout(URL_PROJETOS_JSON, { headers: { 'Accept': 'application/json' } })
-            .then(function (resposta) {
-                if (!resposta.ok) {
-                    throw new Error('projects.json indisponível (' + resposta.status + ')');
-                }
-                return resposta.json();
-            })
-            .then(function (dados) {
-                var lista = dados && Array.isArray(dados.projetos) ? dados.projetos : [];
-                projetosDestaque = lista;
-                limparGrade(gradeDestaque);
-                if (lista.length === 0) {
-                    gradeDestaque.appendChild(criarEl('p', 'estado-projetos', 'Nenhum projeto em destaque no momento.'));
-                    return;
-                }
-                lista.forEach(function (proj, i) {
-                    gradeDestaque.appendChild(criarCardProjeto(proj, i));
-                });
-                prepararRevelacao();
-                aplicarFiltros();
+        obterRepos()
+            .then(function (repos) {
+                renderizarDestaque(repos);
             })
             .catch(function () {
+                /* API fora e sem cache: os destaques não podem vir
+                   da API, mas o e-book (dado fixo) continua visível
+                   — a vitrine nunca fica vazia. */
                 limparGrade(gradeDestaque);
-                var nota = criarEl('p', 'estado-projetos', 'Os projetos em destaque não puderam ser carregados agora. ');
+                gradeDestaque.appendChild(criarCardProjeto(EBOOK_DESTAQUE, 0));
+                projetosDestaque = [{ titulo: EBOOK_DESTAQUE.titulo, tecnologias: EBOOK_DESTAQUE.tecnologias }];
+                var nota = criarEl('p', 'estado-projetos', 'Os repositórios não puderam ser carregados agora (GitHub indisponível ou limite de requisições). ');
                 var link = criarEl('a');
                 link.setAttribute('href', 'https://github.com/ManoelVictorD?tab=repositories');
                 link.setAttribute('target', '_blank');
@@ -438,6 +633,9 @@
                 link.textContent = 'Veja todos os projetos no GitHub.';
                 nota.appendChild(link);
                 gradeDestaque.appendChild(nota);
+                prepararRevelacao();
+                aplicarFiltros();
+                iniciarCarrosselDestaque();
             });
     }
 
@@ -533,6 +731,40 @@
         aplicarFiltros();
     }
 
+    /* ---------- Fonte única de repositórios (API + cache) ----------
+       Destaques e lista ao vivo usam a MESMA busca, para não gastar
+       o limite da API duas vezes por visita. Uma única promessa é
+       compartilhada: quem chamar primeiro dispara a busca (ou lê o
+       cache fresco); os demais reutilizam o resultado. Se a API
+       falhar e houver cache (mesmo expirado), a cópia é usada e o
+       carregarTodos avisa; sem cache, a promessa rejeita. */
+    var promessaRepos = null;
+    var cacheExpiradoRepos = null;
+
+    function obterRepos() {
+        if (promessaRepos) {
+            return promessaRepos;
+        }
+        var cache = lerCacheRepos();
+        if (cache && cache.fresco) {
+            promessaRepos = Promise.resolve(cache.repos);
+            return promessaRepos;
+        }
+        promessaRepos = buscarTodosRepos()
+            .then(function (repos) {
+                salvarCacheRepos(repos);
+                return repos;
+            })
+            .catch(function (erro) {
+                if (cache) {
+                    cacheExpiradoRepos = cache;
+                    return cache.repos;
+                }
+                throw erro;
+            });
+        return promessaRepos;
+    }
+
     /* Busca TODOS os repositórios públicos, página por página.
        A API devolve no máximo 100 por página; sem paginação, acima
        de 100 repos os mais antigos sumiam da grade. Percorre as
@@ -567,22 +799,14 @@
         if (!gradeTodos) {
             return;
         }
-        var cache = lerCacheRepos();
-        if (cache && cache.fresco) {
-            renderizarRepos(cache.repos);
-            return;
-        }
-        buscarTodosRepos()
+        obterRepos()
             .then(function (repos) {
-                salvarCacheRepos(repos);
                 renderizarRepos(repos);
+                if (cacheExpiradoRepos) {
+                    mostrarEstadoTodos('A lista abaixo é uma cópia em cache de ' + formatarData(new Date(cacheExpiradoRepos.salvoEm).toISOString()) + ' — não foi possível atualizar agora (GitHub indisponível ou limite de requisições).');
+                }
             })
             .catch(function () {
-                if (cache) {
-                    renderizarRepos(cache.repos);
-                    mostrarEstadoTodos('A lista abaixo é uma cópia em cache de ' + formatarData(new Date(cache.salvoEm).toISOString()) + ' — não foi possível atualizar agora (GitHub indisponível ou limite de requisições).');
-                    return;
-                }
                 limparGrade(gradeTodos);
                 mostrarEstadoTodos('Não foi possível carregar a lista ao vivo agora (GitHub indisponível ou limite de requisições). Os projetos em destaque acima continuam disponíveis.');
             });
@@ -626,6 +850,10 @@
         if (vazioTodos) {
             vazioTodos.hidden = !(gradeTodos && gradeTodos.querySelectorAll('.projeto-card').length > 0 && contarVisiveis(gradeTodos) === 0);
         }
+        /* O filtro muda quantos cards ficam visíveis — os pontos do
+           carrossel precisam acompanhar (uma página a menos, por
+           exemplo). Sem efeito antes do carrossel existir. */
+        atualizarPontosCarrossel();
     }
 
     botoesFiltro.forEach(function (botao) {

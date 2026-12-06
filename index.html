@@ -170,7 +170,7 @@
             <div class="secao-inner revelar">
                 <p class="secao-rotulo"><span class="rotulo-numero">02</span> Projetos</p>
                 <h2 id="titulo-projetos">Projetos</h2>
-                <p class="secao-desc">Projetos públicos no GitHub e publicações — código aberto, com as tecnologias que uso no dia a dia.</p>
+                <p class="secao-desc">Todos os projetos públicos no GitHub e publicações — o carrossel passa por todos sozinho, sem deixar nenhum de fora.</p>
 
                 <div class="filtros" role="group" aria-label="Filtrar projetos por categoria">
                     <button type="button" class="filtro-btn ativo" data-filter="todos" aria-pressed="true">Todos</button>
@@ -185,9 +185,16 @@
                     <input type="search" id="busca-projetos" placeholder="Buscar por nome, tecnologia ou descrição…" autocomplete="off">
                 </div>
 
-                <div class="projetos-grid" id="grade-destaque" aria-live="polite">
-                    <p class="estado-projetos">Carregando projetos em destaque…</p>
-                    <noscript><p class="estado-projetos">Ative o JavaScript para ver os projetos em destaque.</p></noscript>
+                <div class="carrossel-destaque" id="carrossel-destaque">
+                    <div class="carrossel-viewport" id="grade-destaque" aria-live="polite">
+                        <p class="estado-projetos">Carregando projetos em destaque…</p>
+                        <noscript><p class="estado-projetos">Ative o JavaScript para ver os projetos em destaque.</p></noscript>
+                    </div>
+                    <div class="carrossel-controles" hidden>
+                        <button type="button" class="carrossel-seta" id="destaque-anterior" aria-label="Ver projetos em destaque anteriores">‹</button>
+                        <div class="carrossel-pontos" id="pontos-destaque" role="group" aria-label="Páginas de projetos em destaque"></div>
+                        <button type="button" class="carrossel-seta" id="destaque-proximo" aria-label="Ver próximos projetos em destaque">›</button>
+                    </div>
                 </div>
                 <p class="estado-projetos" id="vazio-destaque" hidden>Nenhum projeto em destaque corresponde a essa busca.</p>
             </div>
