@@ -62,8 +62,26 @@ O que este repositório **não é** (fora de escopo para reportes aqui):
   `createElement`/`textContent` — nenhum `innerHTML` com dados, nenhum
   `eval`, nenhum handler inline.
 - `urlSegura()` só aceita URLs `https://`.
-- Todo `target="_blank"` tem `rel="noopener"`.
+- Todo `target="_blank"` tem `rel="noopener"` (no HTML e nos links criados
+  por `script.js`).
 - Recursos externos por HTTPS, com SRI (Subresource Integrity) onde o CDN
   fornece (Typed.js, Font Awesome).
+- Content-Security-Policy via `<meta>` no `index.html` (2026-12-06 — o
+  GitHub Pages não permite headers customizados): `script-src` restrito
+  (sem `unsafe-inline`/`unsafe-eval`; `style-src` mantém `unsafe-inline`
+  só pelo `<noscript><style>` de fallback), `object-src 'none'`,
+  `base-uri 'self'`, `connect-src` só para a API pública do GitHub.
+  `Referrer-Policy: strict-origin-when-cross-origin` via `<meta>`.
+  Limitação: `X-Content-Type-Options`, `Permissions-Policy`,
+  `Strict-Transport-Security` e `frame-ancestors`/`X-Frame-Options` NÃO
+  podem ser definidos via `<meta>` — só por header HTTP real, que o Pages
+  não oferece. Mitigação: o site não tem login, formulário nem ação
+  sensível, então o risco de framing/MIME-sniffing aqui é mínimo.
 - Dependências de desenvolvimento (jsdom, só para os testes) são mantidas
   pelo Dependabot; `node_modules/` nunca é commitado.
+- CodeQL com queries `security-extended` (2026-12-06); job de
+  `dependency-review` no CI falha o PR que introduzir dependência
+  vulnerável; todas as Actions do CI estão pinadas por hash de commit
+  (com a tag em comentário) e os jobs rodam com permissões mínimas
+  (`contents: read` no workflow; `security-events: write` só no job
+  codeql, que precisa enviar o SARIF).

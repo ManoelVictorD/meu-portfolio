@@ -4,6 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- Camadas adicionais de segurança (2026-12-06): Content-Security-Policy
+         via <meta> (GitHub Pages não permite headers customizados) +
+         Referrer-Policy. A política é a mais restritiva que não quebra o
+         site: script-src sem 'unsafe-inline'/'unsafe-eval' (não há script
+         inline executável — só o bloco JSON-LD, que é dado, não código — e
+         os scripts locais + typed.js via jsDelivr com SRI); style-src
+         mantém 'unsafe-inline' SOMENTE por causa do <noscript><style> de
+         fallback sem-JS (sem ele, o conteúdo .revelar ficaria invisível
+         com JS desligado). img-src 'self' (todas as imagens são locais);
+         connect-src inclui api.github.com (lista viva de repositórios).
+         Limitação conhecida: X-Content-Type-Options, Permissions-Policy,
+         Strict-Transport-Security e frame-ancestors/X-Frame-Options NÃO
+         podem ser definidos via <meta> — só via header HTTP real, que o
+         Pages não oferece (ver SECURITY.md). -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="Portfólio de Manoel Victor Duarte — Software Engineer & AI Specialist, Fundador da Armadaine. IA Aplicada, Dados, Cloud, Cybersecurity, LGPD e Governança de IA.">
     <meta name="author" content="Manoel Victor Duarte">
     <meta name="theme-color" content="#0A1628">

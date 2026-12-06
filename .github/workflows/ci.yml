@@ -8,17 +8,18 @@ on:
   push:
   pull_request:
 
+# Permissões mínimas no nível do workflow (2026-12-06): só leitura.
+# O job codeql declara o próprio security-events: write (só ele precisa).
 permissions:
   contents: read
-  security-events: write
 
 jobs:
   test:
     name: Testes jsdom + sintaxe
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           # Node 22 (LTS): o jsdom instalado (undici) quebra no Node 20 com
           # "TypeError: Cannot read properties of undefined (reading 'bind')"
@@ -35,8 +36,8 @@ jobs:
     name: Auditoria de dependências (npm audit)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
       - run: npm ci
@@ -53,8 +54,8 @@ jobs:
     name: Validação de HTML (html-validate)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
       - run: npm ci
@@ -68,7 +69,7 @@ jobs:
     name: Checagem de links (lychee)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       # Exclusões (verificadas com lychee 0.24.2 — sem elas o job falha
       # por motivos que não são links quebrados):
       # - linkedin.com: retorna 999 (anti-bot) para qualquer verificador.
@@ -88,7 +89,7 @@ jobs:
       # arquivos é verificado localmente pela suíte P1
       # (tests/p1.test.js) e a URL é conferida após o deploy.
       - name: Link check
-        uses: lycheeverse/lychee-action@v2
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
           args: >-
             --no-progress
@@ -101,32 +102,53 @@ jobs:
   codeql:
     name: CodeQL (JavaScript)
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v3
+        uses: github/codeql-action/init@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3
         with:
           languages: javascript
+          # Queries estendidas (2026-12-06): security-extended cobre mais
+          # regras de segurança que o pack padrão. Findings não quebram o
+          # job (o CodeQL só envia o SARIF); o portão continua sendo o
+          # conjunto de jobs do CI.
+          queries: security-extended
           build-mode: none
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v3
+        uses: github/codeql-action/analyze@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3
 
   gitleaks:
     name: Varredura de segredos (gitleaks)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@v3
+      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  dependency-review:
+    name: Revisão de dependências (dependency review)
+    # Só existe em PR: o dependency-review-action compara o PR com a base
+    # e falha se ele introduzir dependência com vulnerabilidade conhecida
+    # ou licença restrita. Em push direto não há o que comparar.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4
 
   lighthouse:
     name: Lighthouse
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       # O Lighthouse audita o código deste push, não o site no ar
       # (o deploy do Pages pode ainda não ter terminado quando o job
       # roda). python3 existe no runner; o servidor fica em segundo
@@ -141,7 +163,7 @@ jobs:
         # consistente, aí sim vale endurecer para "error". O Chrome
         # roda dentro da Action (treosh/lighthouse-ci-action); não
         # precisa de Chrome instalado no runner nem localmente.
-        uses: treosh/lighthouse-ci-action@v12
+        uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # v12
         with:
           urls: |
             http://localhost:8080/
