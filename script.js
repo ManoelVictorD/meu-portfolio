@@ -181,7 +181,9 @@
        - Destaques: lidos de projects.json (editar o JSON = editar
          os cards; nunca reescrever o HTML).
        - Todos os projetos: API pública do GitHub, sem chave e sem
-         custo. Um repositório público novo aparece sozinho.
+         custo. Um repositório público novo aparece sozinho. A busca
+         é paginada (todas as páginas), então nenhum repo some
+         quando o total passar de 100.
        - Se qualquer carregamento falhar, a seção mostra uma nota
          honesta em vez de quebrar ou exibir erro técnico.
        ============================================================ */
@@ -531,6 +533,36 @@
         aplicarFiltros();
     }
 
+    /* Busca TODOS os repositórios públicos, página por página.
+       A API devolve no máximo 100 por página; sem paginação, acima
+       de 100 repos os mais antigos sumiam da grade. Percorre as
+       páginas (page=1, 2, ...) até uma página trazer menos de 100
+       itens e concatena tudo — a ordenação global por `updated` é
+       preservada, porque a API ordena o conjunto inteiro antes de
+       paginar. Teto de segurança: 50 páginas (5.000 repos). */
+    function buscarTodosRepos() {
+        var todos = [];
+        var pagina = 1;
+        function buscarPagina() {
+            return fetchComTimeout(URL_API_REPOS + '&page=' + pagina, { headers: { 'Accept': 'application/vnd.github+json' } })
+                .then(function (resposta) {
+                    if (!resposta.ok) {
+                        throw new Error('GitHub API indisponível (' + resposta.status + ')');
+                    }
+                    return resposta.json();
+                })
+                .then(function (repos) {
+                    todos = todos.concat(repos);
+                    if (repos.length === 100 && pagina < 50) {
+                        pagina += 1;
+                        return buscarPagina();
+                    }
+                    return todos;
+                });
+        }
+        return buscarPagina();
+    }
+
     function carregarTodos() {
         if (!gradeTodos) {
             return;
@@ -540,13 +572,7 @@
             renderizarRepos(cache.repos);
             return;
         }
-        fetchComTimeout(URL_API_REPOS, { headers: { 'Accept': 'application/vnd.github+json' } })
-            .then(function (resposta) {
-                if (!resposta.ok) {
-                    throw new Error('GitHub API indisponível (' + resposta.status + ')');
-                }
-                return resposta.json();
-            })
+        buscarTodosRepos()
             .then(function (repos) {
                 salvarCacheRepos(repos);
                 renderizarRepos(repos);
