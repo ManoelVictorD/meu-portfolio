@@ -1,0 +1,37 @@
+# Monitoramento de uptime (baseline A28, 2026-12-06, pente fino final).
+# Verifica o site no ar a cada 6h; se não responder HTTP 200, abre uma
+# issue no repositório (o dono é notificado) — sem duplicar se já houver
+# uma aberta. Não altera o site nem o conteúdo.
+name: Monitoramento de uptime
+
+on:
+  schedule:
+    - cron: '0 */6 * * *' # a cada 6h
+  workflow_dispatch: # teste manual
+
+permissions:
+  contents: read
+  issues: write # para abrir a issue de alerta
+
+jobs:
+  uptime:
+    name: Verificar site no ar
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar HTTP 200
+        id: check
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 https://manoelvictord.github.io/meu-portfolio/ || true)
+          echo "http_code=$code" >> "$GITHUB_OUTPUT"
+          test "$code" = "200"
+
+      - name: Abrir issue se fora do ar
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh issue list --state open --search "[monitoramento] site fora do ar" --json title --jq '.[].title' | grep -q "site fora do ar"; then
+            echo "Issue de monitoramento já aberta; nada a fazer."
+          else
+            gh issue create --title "[monitoramento] site fora do ar (HTTP ${{ steps.check.outputs.http_code }})" --body "O check de uptime falhou em $(date -u +%Y-%m-%dT%H:%M:%SZ): o site não respondeu HTTP 200. Verificar o GitHub Pages e o domínio."
+          fi

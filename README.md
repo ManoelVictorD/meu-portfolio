@@ -120,3 +120,14 @@ python3 -m http.server 8000
 ## Licença
 
 MIT — veja [LICENSE](LICENSE).
+
+## Próximos passos
+
+- Reativar a exclusão de `armadaine.online` no job de checagem de links
+  (lychee) quando o site da Armadaine for ao ar (hoje a URL é excluída
+  porque o domínio ainda não tem servidor TLS).
+- Endurecer as assertions do Lighthouse para `error` se algum score cair
+  de forma consistente (hoje estão em `warn` para não quebrar o CI por
+  flutuação de runner compartilhado).
+- Manter as dependências atualizadas via Dependabot (revisão semanal) e o
+  Scorecard acompanhado (workflow `scorecard.yml`).

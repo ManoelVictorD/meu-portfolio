@@ -90,3 +90,19 @@ O que este repositório **não é** (fora de escopo para reportes aqui):
   `strict`). Não há exigência de PR para push direto: o mantenedor
   (admin) continua podendo pushar direto, e o fluxo de push via API
   segue funcionando — verificado por push após a ativação.
+
+## Resposta a incidente
+
+Se uma vulnerabilidade ou incidente for encontrado neste repositório:
+
+1. **Quem age:** Manoel Victor Duarte (mantenedor) — ou quem ele designar.
+2. **Conter:** revogar o segredo/credencial afetado imediatamente (se houver);
+   reverter o commit problemático; se o site estiver afetado, corrigir na
+   `main` (o Pages republica no push).
+3. **Prazo:** vulnerabilidade confirmada de severidade alta/crítica — correção
+   em até **24h**; confirmação de recebimento do reporte em até **72h**
+   (ver "Reporting a Vulnerability" acima).
+4. **Comunicar:** avisar quem reportou e, se houver visitante afetado,
+   comunicar pelo canal do reporte; registrar a correção no CHANGELOG.md.
+5. **Registrar:** post-mortem curto no CHANGELOG.md (o que aconteceu, causa,
+   correção, como evitar de novo).
