@@ -42,6 +42,21 @@ const MOCK_API_REPOS = [
     }
 ];
 
+/* Host de uma URL, ou null quando ela é relativa/inválida.
+   Segurança (CodeQL js/incomplete-url-substring-sanitization,
+   2026-12-06): checar o host por substring ('api.github.com'
+   em qualquer lugar da string) aceita hosts arbitrários antes
+   ou depois dele; o certo é parsear a URL e comparar o
+   hostname exato. URL relativa (ex.: 'projects.json') não tem
+   host — new URL() lança e o try/catch devolve null. */
+function hostDe(url) {
+    try {
+        return new URL(String(url)).hostname;
+    } catch {
+        return null;
+    }
+}
+
 function montar() {
     const erros = [];
     const virtualConsole = new VirtualConsole();
@@ -69,7 +84,7 @@ function montar() {
             }
             window.fetch = (url) => {
                 const alvo = String(url);
-                if (alvo.includes('api.github.com')) {
+                if (hostDe(alvo) === 'api.github.com') {
                     return Promise.resolve({
                         ok: true,
                         status: 200,
@@ -113,7 +128,14 @@ function afirmar(condicao, mensagem) {
 
 teste('seo: sitemap.xml existe e lista a URL canônica', () => {
     const sitemap = fs.readFileSync(path.join(RAIZ, 'sitemap.xml'), 'utf8');
-    afirmar(sitemap.includes('https://manoelvictord.github.io/meu-portfolio/'), 'URL canônica ausente no sitemap');
+    /* O sitemap tem um único <loc>: valida host + caminho da URL
+       parseada, em vez de substring sobre o XML inteiro. */
+    const loc = sitemap.match(/<loc>([^<]+)<\/loc>/);
+    afirmar(loc, 'sitemap sem <loc>');
+    const urlCanonica = new URL(loc[1].trim());
+    afirmar(urlCanonica.hostname === 'manoelvictord.github.io'
+        && urlCanonica.pathname === '/meu-portfolio/',
+        `URL canônica errada no sitemap: ${loc[1].trim()}`);
     afirmar(sitemap.includes('<urlset'), 'sitemap sem <urlset>');
     afirmar(sitemap.trimStart().startsWith('<?xml'), 'sitemap não começa com declaração XML');
 });
@@ -132,8 +154,13 @@ teste('seo: JSON-LD Person válido no <head>', () => {
     afirmar(dados['@type'] === 'Person', '@type não é Person');
     afirmar(dados.name === 'Manoel Victor Duarte', 'nome errado no JSON-LD');
     afirmar(dados.url === 'https://manoelvictord.github.io/meu-portfolio/', 'url errada no JSON-LD');
-    afirmar(Array.isArray(dados.sameAs) && dados.sameAs.includes('https://github.com/ManoelVictorD'), 'sameAs sem GitHub');
-    afirmar(dados.sameAs.includes('https://www.linkedin.com/in/manoelvictorduarte/'), 'sameAs sem LinkedIn');
+    /* sameAs: host + caminho do usuário, URL por URL parseada —
+       substring sobre a lista inteira aceitaria o host em
+       qualquer posição da string. */
+    afirmar(Array.isArray(dados.sameAs), 'sameAs ausente ou não é lista');
+    const urlsSameAs = dados.sameAs.map((u) => new URL(u));
+    afirmar(urlsSameAs.some((u) => u.hostname === 'github.com' && u.pathname === '/ManoelVictorD'), 'sameAs sem GitHub');
+    afirmar(urlsSameAs.some((u) => u.hostname === 'www.linkedin.com' && u.pathname === '/in/manoelvictorduarte/'), 'sameAs sem LinkedIn');
 });
 
 /* ============================================================

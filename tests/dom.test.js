@@ -89,6 +89,21 @@ const MOCK_API_REPOS = [
    semeia o localStorage ANTES do script.js rodar — é o cache da P3-11.
    chamadasFetch registra as URLs buscadas, para provar que o cache
    fresco evita a requisição. */
+/* Host de uma URL, ou null quando ela é relativa/inválida.
+   Segurança (CodeQL js/incomplete-url-substring-sanitization,
+   2026-12-06): checar o host por substring ('api.github.com'
+   em qualquer lugar da string) aceita hosts arbitrários antes
+   ou depois dele; o certo é parsear a URL e comparar o
+   hostname exato. URL relativa (ex.: 'projects.json') não tem
+   host — new URL() lança e o try/catch devolve null. */
+function hostDe(url) {
+    try {
+        return new URL(String(url)).hostname;
+    } catch {
+        return null;
+    }
+}
+
 function montar({ falhaApi = false, cacheRepos } = {}) {
     const erros = [];
     const chamadasFetch = [];
@@ -127,7 +142,7 @@ function montar({ falhaApi = false, cacheRepos } = {}) {
             window.fetch = (url) => {
                 const alvo = String(url);
                 chamadasFetch.push(alvo);
-                if (alvo.includes('api.github.com')) {
+                if (hostDe(alvo) === 'api.github.com') {
                     if (falhaApi) {
                         return Promise.reject(new Error('GitHub API indisponível (simulada)'));
                     }
@@ -570,7 +585,7 @@ teste('cache: lista ao vivo vem do cache fresco sem chamar a API', async () => {
     const nomes = nomesCards(document, '#grade-todos');
     afirmar(nomes.includes('TalentPulseAI'), `TalentPulseAI não veio do cache: ${nomes.join(', ')}`);
     afirmar(nomes.includes('site-lafaiat'), `site-lafaiat não veio do cache: ${nomes.join(', ')}`);
-    afirmar(!chamadasFetch.some((u) => u.includes('api.github.com')),
+    afirmar(!chamadasFetch.some((u) => hostDe(u) === 'api.github.com'),
         `cache fresco chamou a API: ${chamadasFetch.join(', ')}`);
     const estado = document.getElementById('estado-todos');
     afirmar(estado.hidden, 'nota de estado apareceu com cache fresco');

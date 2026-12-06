@@ -32,6 +32,26 @@ function afirmar(condicao, mensagem) {
     }
 }
 
+/* URLs presentes num texto, parseadas (host + caminho exatos).
+   Segurança (CodeQL js/incomplete-url-substring-sanitization,
+   2026-12-06): afirmar que o texto "contém" a URL por substring
+   aceita o host em qualquer posição da string; o certo é extrair
+   as URLs do texto e comparar hostname + pathname de cada uma. */
+function urlsDe(texto) {
+    return [...String(texto).matchAll(/https?:\/\/[^\s<>\])}]+/g)]
+        .map((m) => {
+            try {
+                return new URL(m[0]);
+            } catch {
+                return null;
+            }
+        })
+        .filter(Boolean);
+}
+function contemUrl(texto, host, caminho) {
+    return urlsDe(texto).some((u) => u.hostname === host && u.pathname === caminho);
+}
+
 /* ============================================================
    tokens.css compartilhado (P2, item 1)
    ============================================================ */
@@ -200,9 +220,9 @@ teste('analytics: index.html carrega o carregador e docs/analytics.md documenta 
     afirmar(docsAnalytics.includes('Plausible') && docsAnalytics.includes('Umami'),
         'docs/analytics.md não cobre Plausible e Umami');
     afirmar(docsAnalytics.includes('Uptime Kuma'), 'docs/analytics.md não cobre o monitoramento de uptime');
-    afirmar(docsAnalytics.includes('https://plausible.io/self-hosted-web-analytics'),
+    afirmar(contemUrl(docsAnalytics, 'plausible.io', '/self-hosted-web-analytics'),
         'docs/analytics.md sem o link do guia de self-hosting do Plausible');
-    afirmar(docsAnalytics.includes('https://docs.umami.is/docs'),
+    afirmar(contemUrl(docsAnalytics, 'docs.umami.is', '/docs'),
         'docs/analytics.md sem o link da documentação do Umami');
     afirmar(!/analytics\.exemplo\.com/.test(docsAnalytics),
         'docs/analytics.md aponta para um endpoint de exemplo como se existisse');

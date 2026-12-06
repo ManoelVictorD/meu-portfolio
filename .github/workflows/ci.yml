@@ -1,6 +1,6 @@
 # CI — meu-portfolio
 # Site estático: testes jsdom, validação de HTML, checagem de
-# links, Lighthouse, CodeQL e gitleaks. Não há build nem deploy
+# links, Lighthouse, CodeQL, gitleaks e npm audit. Não há build nem deploy
 # aqui — o GitHub Pages publica o `main` direto.
 name: CI
 
@@ -30,6 +30,24 @@ jobs:
       - run: npm run test:nojs
       - run: node --check script.js
       - run: node --check js/analytics.js
+
+  audit:
+    name: Auditoria de dependências (npm audit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      # Bloqueante para high/critical (P1, 2026-12-06): falha o CI
+      # se qualquer vulnerabilidade high ou critical existir nas
+      # dependências. O npm audit NÃO roda no sandbox local (o
+      # proxy bloqueia o endpoint do registry com 403
+      # policy_denied) — o oráculo pré-push são os alertas do
+      # Dependabot via API do GitHub, e a confirmação final é
+      # este job no CI.
+      - run: npm audit --audit-level=high
 
   html-validate:
     name: Validação de HTML (html-validate)
