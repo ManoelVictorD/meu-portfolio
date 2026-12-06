@@ -186,7 +186,7 @@ teste('fontes: nenhuma dependência de fonte em runtime externo', () => {
 
 teste('tokens: css/tokens.css tem :root com os tokens travados', () => {
     afirmar(tokensCss.includes(':root'), 'tokens.css sem :root');
-    for (const token of ['--navy: #0A1628', '--teal: #00D4B8', '--amber: #FFB020', '--font-head', '--font-body', '--radius: 14px']) {
+    for (const token of ['--navy: #0A1628', '--teal: #00D4B8', '--amber: #FFB020', '--font-head', '--font-body', '--radius-lg: 14px']) { // P2: --radius virou escala (md 10px / lg 14px); o valor 14px continua travado
         afirmar(tokensCss.includes(token), `token ausente em tokens.css: ${token}`);
     }
     afirmar(!css.includes(':root'), 'style.css ainda define :root (tokens devem viver em css/tokens.css)');

@@ -29,6 +29,7 @@ jobs:
       - run: npm test
       - run: npm run test:nojs
       - run: node --check script.js
+      - run: node --check js/analytics.js
 
   html-validate:
     name: Validação de HTML (html-validate)

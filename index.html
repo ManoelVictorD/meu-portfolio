@@ -57,7 +57,7 @@
             </a>
 
             <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
-                <svg class="icone icone-menu" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg>
+                <svg class="icone icone-menu" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></svg>
                 <svg class="icone icone-fechar" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
             </button>
 
@@ -181,7 +181,7 @@
 
                 <div class="busca-projetos">
                     <label class="sr-only" for="busca-projetos">Buscar projetos</label>
-                    <svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+                    <svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.3-4.3" /><circle cx="11" cy="11" r="8" /></svg>
                     <input type="search" id="busca-projetos" placeholder="Buscar por nome, tecnologia ou descrição…" autocomplete="off">
                 </div>
 
@@ -246,7 +246,7 @@
                 <ul class="contato-lista">
                     <li>
                         <a href="mailto:victorduarterabelo@live.com">
-                            <span class="contato-icone"><svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg></span>
+                            <span class="contato-icone"><svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg></span>
                             <span>E-mail</span>
                             <strong>victorduarterabelo@live.com</strong>
                         </a>
@@ -295,7 +295,7 @@
         <div class="footer-inner">
             <p>© <span id="ano-atual">2026</span> Manoel Victor Duarte — Belo Horizonte, MG, Brasil</p>
             <p>Feito com HTML, CSS e JavaScript · <a href="https://armadaine.online" target="_blank" rel="noopener">armadaine.online</a></p>
-            <button class="terminal-abrir" type="button" id="terminal-abrir"><svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19h8" /><path d="m4 17 6-6-6-6" /></svg> Abrir terminal</button>
+            <button class="terminal-abrir" type="button" id="terminal-abrir"><svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5" /> <line x1="12" x2="20" y1="19" y2="19" /></svg> Abrir terminal</button>
         </div>
     </footer>
 
@@ -322,6 +322,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12/lib/typed.min.js" integrity="sha384-NMn9+T8zIKnDUstqb5le7vdLNSyAgSU9DtEPT/b7ks9NJQpPk4Dc9b1tI8oyzimc" crossorigin="anonymous"></script>
+    <script src="js/analytics.js" defer></script>
     <script src="script.js"></script>
 </body>
 </html>

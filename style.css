@@ -425,7 +425,7 @@ button {
 
 .sobre-foto img {
     width: 100%;
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg);
     border: 1px solid var(--border);
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
 }
@@ -533,7 +533,7 @@ button {
 .projeto-card {
     background: var(--navy-2);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg);
     padding: 28px;
     display: flex;
     flex-direction: column;
@@ -617,7 +617,7 @@ button {
 .servico-card {
     background: var(--navy);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg);
     padding: 32px 28px;
     display: flex;
     flex-direction: column;
@@ -669,7 +669,7 @@ button {
     align-items: center;
     background: var(--navy-2);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg);
     padding: 20px;
     color: var(--text);
     transition: border-color 0.2s ease, transform 0.2s ease;
