@@ -78,7 +78,7 @@ Tudo em CSS/JS puro, sem engine 3D, sem build e sem custo. O movimento é decora
 ## Arquitetura do portfólio vivo
 
 - **Fonte dos destaques:** `projects.json`, carregado por `fetch` em `script.js` e renderizado via DOM (`createElement`/`textContent`) — nunca `innerHTML` com dados.
-- **Fonte da lista ao vivo:** `GET https://api.github.com/users/ManoelVictorD/repos?per_page=100&sort=updated` (API pública, sem autenticação, 1 requisição por visita). Filtrados o repositório de perfil, o próprio portfólio (`meu-portfolio`) e forks; ordenados por `updated_at` decrescente.
+- **Fonte da lista ao vivo:** `GET https://api.github.com/users/ManoelVictorD/repos?per_page=100&sort=updated` (API pública, sem autenticação, no máximo 1 requisição por visita — e zero quando há cache fresco de até 6 h em `localStorage`; ver `script.js`, P3-11). Filtrados o repositório de perfil, o próprio portfólio (`meu-portfolio`) e forks; ordenados por `updated_at` decrescente.
 - **Resiliência:** se o `projects.json` ou a API falharem (offline, limite de requisições do GitHub), a seção mostra uma nota honesta com link para o GitHub — nunca uma seção quebrada ou erro técnico. O restante do site não depende dessas requisições.
 - **Busca + filtro:** a busca filtra as duas grades por nome, descrição e tecnologia/linguagem; o filtro por categoria aplica-se só aos destaques (a lista ao vivo não tem categoria).
 - **Sem build, sem backend, sem custo:** site 100% estático; a única dependência externa em runtime é o CDN do Typed.js (gratuito, HTTPS, com hash de integridade SRI). Fontes (Montserrat + Inter) são auto-hospedadas em `fonts/` e os ícones (Lucide + Simple Icons) são SVG embutidos — nenhum outro CDN.

@@ -439,12 +439,105 @@
             });
     }
 
-    /* ---------- Carregar todos os repositórios (API do GitHub) ---------- */
+    /* ---------- Carregar todos os repositórios (API do GitHub) ----------
+       Cache (P3-11): a resposta da API fica em localStorage por 6 h.
+       - Cache fresco: a lista renderiza dele, sem requisição (a API
+         sem autenticação tem limite de 60 req/h por IP — o cache
+         evita gastar esse limite a cada visita).
+       - API fora e cache expirado: mostra a cópia em cache com aviso
+         de que pode estar desatualizada (melhor que seção vazia).
+       - API fora e sem cache: a nota honesta de sempre (nada muda).
+       localStorage pode não existir (navegador antigo, modo privado
+       restritivo) ou estar cheio — tudo é try/catch e o site segue
+       sem cache, como antes. */
     var gradeTodos = document.getElementById('grade-todos');
     var estadoTodos = document.getElementById('estado-todos');
+    var CACHE_REPOS_CHAVE = 'portfolio:repos:v1';
+    var CACHE_REPOS_TTL_MS = 6 * 60 * 60 * 1000; // 6 h
+
+    function lerCacheRepos() {
+        try {
+            if (typeof localStorage === 'undefined') {
+                return null;
+            }
+            var bruto = localStorage.getItem(CACHE_REPOS_CHAVE);
+            if (!bruto) {
+                return null;
+            }
+            var dados = JSON.parse(bruto);
+            if (!dados || !Array.isArray(dados.repos) ||
+                    typeof dados.salvoEm !== 'number') {
+                return null;
+            }
+            return {
+                repos: dados.repos,
+                salvoEm: dados.salvoEm,
+                fresco: (Date.now() - dados.salvoEm) < CACHE_REPOS_TTL_MS
+            };
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function salvarCacheRepos(repos) {
+        try {
+            if (typeof localStorage === 'undefined') {
+                return;
+            }
+            localStorage.setItem(CACHE_REPOS_CHAVE, JSON.stringify({
+                salvoEm: Date.now(),
+                repos: repos
+            }));
+        } catch (e) {
+            /* Sem cache (armazenamento indisponível ou cheio) — o
+               site continua funcionando, só sem o cache. */
+        }
+    }
+
+    function mostrarEstadoTodos(texto) {
+        if (estadoTodos) {
+            estadoTodos.textContent = texto;
+            estadoTodos.hidden = false;
+        }
+    }
+
+    function renderizarRepos(repos) {
+        var lista = (Array.isArray(repos) ? repos : [])
+            .filter(function (repo) {
+                /* Exclui o repo do perfil, o próprio portfólio
+                   (autorreferente) e forks. */
+                return repo && !repo.fork && repo.name !== REPO_PERFIL && repo.name !== REPO_PORTFOLIO;
+            })
+            .sort(function (a, b) {
+                return new Date(b.updated_at) - new Date(a.updated_at);
+            });
+        limparGrade(gradeTodos);
+        if (lista.length === 0) {
+            gradeTodos.appendChild(criarEl('p', 'estado-projetos', 'Nenhum repositório público encontrado.'));
+            return;
+        }
+        var ultimaAtividade = document.getElementById('ultima-atividade');
+        if (ultimaAtividade && lista[0].updated_at) {
+            var dataRecente = formatarData(lista[0].updated_at);
+            if (dataRecente) {
+                ultimaAtividade.textContent = 'Última atividade no GitHub: ' + dataRecente + '.';
+                ultimaAtividade.hidden = false;
+            }
+        }
+        lista.forEach(function (repo, i) {
+            gradeTodos.appendChild(criarCardRepo(repo, i));
+        });
+        prepararRevelacao();
+        aplicarFiltros();
+    }
 
     function carregarTodos() {
         if (!gradeTodos) {
+            return;
+        }
+        var cache = lerCacheRepos();
+        if (cache && cache.fresco) {
+            renderizarRepos(cache.repos);
             return;
         }
         fetchComTimeout(URL_API_REPOS, { headers: { 'Accept': 'application/vnd.github+json' } })
@@ -455,40 +548,17 @@
                 return resposta.json();
             })
             .then(function (repos) {
-                var lista = (Array.isArray(repos) ? repos : [])
-                    .filter(function (repo) {
-                        /* Exclui o repo do perfil, o próprio portfólio
-                           (autorreferente) e forks. */
-                        return repo && !repo.fork && repo.name !== REPO_PERFIL && repo.name !== REPO_PORTFOLIO;
-                    })
-                    .sort(function (a, b) {
-                        return new Date(b.updated_at) - new Date(a.updated_at);
-                    });
-                limparGrade(gradeTodos);
-                if (lista.length === 0) {
-                    gradeTodos.appendChild(criarEl('p', 'estado-projetos', 'Nenhum repositório público encontrado.'));
-                    return;
-                }
-                var ultimaAtividade = document.getElementById('ultima-atividade');
-                if (ultimaAtividade && lista[0].updated_at) {
-                    var dataRecente = formatarData(lista[0].updated_at);
-                    if (dataRecente) {
-                        ultimaAtividade.textContent = 'Última atividade no GitHub: ' + dataRecente + '.';
-                        ultimaAtividade.hidden = false;
-                    }
-                }
-                lista.forEach(function (repo, i) {
-                    gradeTodos.appendChild(criarCardRepo(repo, i));
-                });
-                prepararRevelacao();
-                aplicarFiltros();
+                salvarCacheRepos(repos);
+                renderizarRepos(repos);
             })
             .catch(function () {
-                limparGrade(gradeTodos);
-                if (estadoTodos) {
-                    estadoTodos.textContent = 'Não foi possível carregar a lista ao vivo agora (GitHub indisponível ou limite de requisições). Os projetos em destaque acima continuam disponíveis.';
-                    estadoTodos.hidden = false;
+                if (cache) {
+                    renderizarRepos(cache.repos);
+                    mostrarEstadoTodos('A lista abaixo é uma cópia em cache de ' + formatarData(new Date(cache.salvoEm).toISOString()) + ' — não foi possível atualizar agora (GitHub indisponível ou limite de requisições).');
+                    return;
                 }
+                limparGrade(gradeTodos);
+                mostrarEstadoTodos('Não foi possível carregar a lista ao vivo agora (GitHub indisponível ou limite de requisições). Os projetos em destaque acima continuam disponíveis.');
             });
     }
 

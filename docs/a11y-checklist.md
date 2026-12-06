@@ -75,7 +75,28 @@ está marcado como **PENDENTE** no fim.
       armadilha de foco do terminal na prática).
 - [ ] Zoom de 200% e reflow em 320px (sem rolagem horizontal).
 - [ ] Leitor de tela (NVDA/VoiceOver) nas grades ao vivo e no terminal.
-- [ ] Lighthouse de acessibilidade (sem Chrome nesta VM — ver P1).
 
 Re-verificar estes itens quando houver um navegador real disponível;
 nada aqui foi marcado como feito sem verificação.
+
+## Re-verificação P3 (2026-12-06)
+
+Itens que NÃO exigem navegador, re-checados por leitura do código
+(continuam como acima, sem mudança):
+
+- [x] `lang="pt-BR"`, um único `<h1>`, hierarquia sem saltos
+      (`h1 → h2 → h3`); a única `<img>` tem `alt` descritivo e
+      `width`/`height`; todo link tem texto visível ou `aria-label`
+      (ícones sociais do topo e cards de contato); skip link para
+      `#conteudo`; sem `javascript:`; `target="_blank"` com
+      `rel="noopener"`.
+- [x] Lighthouse de acessibilidade agora roda no CI (job `lighthouse`
+      em `.github/workflows/ci.yml`, assertion
+      `categories:accessibility` ≥ 0,9 em nível `warn` — ver
+      `lighthouserc.json`). O item "Lighthouse de acessibilidade
+      (sem Chrome nesta VM)" da lista de pendências acima passa a ser
+      coberto pelo CI; o passeio por teclado e o leitor de tela
+      continuam pendentes de navegador real.
+- [x] O cache da API do GitHub (P3-11) não muda nada de a11y: a
+      grade ao vivo continua com `aria-live="polite"` e a nota de
+      "cópia em cache" é texto comum, como a nota honesta anterior.

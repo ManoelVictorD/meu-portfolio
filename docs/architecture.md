@@ -32,10 +32,10 @@ de projetos mostram uma nota honesta (ver "Resiliência").
 | `projects.json` | Projetos em destaque (curadoria). Ver abaixo. |
 | `favicon.svg` | Monograma "M" (navy + teal). |
 | `img/background.jpg` | Foto de Manoel Victor Duarte, usada na seção Sobre. |
-| `tests/dom.test.js` | Suite jsdom (33 testes): caminho ao vivo, fallback, busca/filtro, menu, terminal, spotlight. Roda com `npm test`. |
+| `tests/dom.test.js` | Suite jsdom (36 testes): caminho ao vivo, fallback, cache da API (P3-11), busca/filtro, menu, terminal, spotlight. Roda com `npm test`. |
 | `tests/nojs.test.js` | 11 checagens com JS desligado (correção F-01). Roda com `npm run test:nojs`. |
 | `docs/architecture.md` | Este documento. |
-| `.github/workflows/ci.yml` | CI: testes jsdom, `node --check`, lychee, html-validate, CodeQL, gitleaks. |
+| `.github/workflows/ci.yml` | CI: testes jsdom, `node --check`, lychee, html-validate, Lighthouse, CodeQL, gitleaks. |
 | `.github/dependabot.yml` | Atualizações semanais de npm e GitHub Actions. |
 
 ## O portfólio vivo: duas fontes de projetos
@@ -57,10 +57,14 @@ de filtro correspondente em `index.html` (ver README).
 ### 2. Todos os Projetos — API pública do GitHub (ao vivo)
 
 `GET https://api.github.com/users/ManoelVictorD/repos?per_page=100&sort=updated`
-(`script.js`, `carregarTodos()`), 1 requisição por visita, **sem
-autenticação, sem chave, sem custo**. Limite da API sem autenticação: **60
-requisições/hora por IP** — suficiente para um portfólio, e o fallback cobre
-o estouro do limite.
+(`script.js`, `carregarTodos()`), no máximo 1 requisição por visita —
+zero quando há cache fresco — **sem autenticação, sem chave, sem
+custo**. Limite da API sem autenticação: **60 requisições/hora por
+IP** — suficiente para um portfólio, e o fallback cobre o estouro
+do limite. Cache (P3-11): a resposta fica em `localStorage`
+(chave `portfolio:repos:v1`) por 6 h; com a API fora e o cache
+expirado, a cópia em cache é exibida com aviso de que pode estar
+desatualizada.
 
 O script filtra **fora** da lista:
 
@@ -172,12 +176,13 @@ python3 -m http.server 8000
 
 ## Testes e CI
 
-- `npm test` — suite jsdom (`tests/dom.test.js`, 33 testes).
+- `npm test` — suite jsdom (`tests/dom.test.js`, 36 testes).
 - `npm run test:nojs` — 11 checagens com JS desligado.
 - `node --check script.js` — sintaxe.
 - CI (`.github/workflows/ci.yml`, em todo push e pull request): testes +
-  `node --check`, lychee (links locais e externos), html-validate, CodeQL
-  (JavaScript) e gitleaks (segredos no histórico).
+  `node --check`, lychee (links locais e externos), html-validate,
+  Lighthouse (budgets em `lighthouserc.json`), CodeQL (JavaScript)
+  e gitleaks (segredos no histórico).
 - Dependabot (`.github/dependabot.yml`): npm + GitHub Actions, semanal,
   máx. 5 PRs abertos por ecossistema.
 

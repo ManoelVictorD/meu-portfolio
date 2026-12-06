@@ -1,7 +1,7 @@
 # CI — meu-portfolio
 # Site estático: testes jsdom, validação de HTML, checagem de
-# links, CodeQL e gitleaks. Não há build nem deploy aqui — o
-# GitHub Pages publica o `main` direto.
+# links, Lighthouse, CodeQL e gitleaks. Não há build nem deploy
+# aqui — o GitHub Pages publica o `main` direto.
 name: CI
 
 on:
@@ -101,3 +101,30 @@ jobs:
         with:
           fetch-depth: 0
       - uses: gitleaks/gitleaks-action@v2
+
+  lighthouse:
+    name: Lighthouse
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # O Lighthouse audita o código deste push, não o site no ar
+      # (o deploy do Pages pode ainda não ter terminado quando o job
+      # roda). python3 existe no runner; o servidor fica em segundo
+      # plano até o fim do job. Mesmo padrão do site-lafaiat.
+      - name: Servir o site localmente
+        run: nohup python3 -m http.server 8080 > /tmp/http.log 2>&1 &
+      - name: Lighthouse CI
+        # Budgets em lighthouserc.json (P3-10, 2026-12-06): assertions
+        # em nível "warn" — o job relata os scores (artefato + link
+        # público temporário) e NÃO quebra o CI por flutuação de
+        # score em runner compartilhado. Se um score cair de forma
+        # consistente, aí sim vale endurecer para "error". O Chrome
+        # roda dentro da Action (treosh/lighthouse-ci-action); não
+        # precisa de Chrome instalado no runner nem localmente.
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            http://localhost:8080/
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
+          temporaryPublicStorage: true

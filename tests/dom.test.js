@@ -6,8 +6,9 @@
    e caminho de fallback (API indisponível), DOM, busca + filtro,
    menu, spotlight e terminal.
 
-   33 testes: 32 originais + 1 nova checagem explícita (F-10) de
-   que o próprio `meu-portfolio` não aparece na lista ao vivo.
+   36 testes: 32 originais + 1 nova checagem explícita (F-10) de
+   que o próprio `meu-portfolio` não aparece na lista ao vivo +
+   3 do cache da API do GitHub (P3-11, 2026-12-06).
 
    Uso: npm test
    ============================================================ */
@@ -79,9 +80,13 @@ const MOCK_API_REPOS = [
 
 /* Monta um DOM novo com o index.html + script.js reais e um fetch
    simulado. falhaApi=true simula a API do GitHub indisponível
-   (o projects.json continua carregando). */
-function montar({ falhaApi = false } = {}) {
+   (o projects.json continua carregando). cacheRepos (string) semeia
+   o localStorage ANTES do script.js rodar — é o cache da P3-11.
+   chamadasFetch registra as URLs buscadas, para provar que o cache
+   fresco evita a requisição. */
+function montar({ falhaApi = false, cacheRepos } = {}) {
     const erros = [];
+    const chamadasFetch = [];
     const virtualConsole = new VirtualConsole();
     virtualConsole.on('jsdomError', (erro) => erros.push(erro));
     virtualConsole.on('error', (erro) => erros.push(erro));
@@ -114,6 +119,7 @@ function montar({ falhaApi = false } = {}) {
                mockada (ou rejeitada, no caminho de fallback). */
             window.fetch = (url) => {
                 const alvo = String(url);
+                chamadasFetch.push(alvo);
                 if (alvo.includes('api.github.com')) {
                     if (falhaApi) {
                         return Promise.reject(new Error('GitHub API indisponível (simulada)'));
@@ -137,12 +143,16 @@ function montar({ falhaApi = false } = {}) {
     });
 
     /* Injeta o script.js real no DOM (o <script src="script.js">
-       do HTML não é carregado pelo jsdom sem servidor). */
+       do HTML não é carregado pelo jsdom sem servidor). O cache é
+       semeado antes, para o script.js já encontrá-lo ao rodar. */
+    if (cacheRepos !== undefined) {
+        dom.window.localStorage.setItem('portfolio:repos:v1', cacheRepos);
+    }
     const scriptEl = dom.window.document.createElement('script');
     scriptEl.textContent = scriptJs;
     dom.window.document.body.appendChild(scriptEl);
 
-    return { dom, window: dom.window, document: dom.window.document, erros };
+    return { dom, window: dom.window, document: dom.window.document, erros, chamadasFetch };
 }
 
 const esperar = (ms = 100) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -505,6 +515,50 @@ teste('ao vivo: o próprio meu-portfolio NÃO aparece na lista (F-10)', async ()
     await esperar();
     const nomes = nomesCards(document, '#grade-todos');
     afirmar(!nomes.includes('meu-portfolio'), `meu-portfolio apareceu na lista ao vivo: ${nomes.join(', ')}`);
+});
+
+/* ---------- Cache da API do GitHub (P3-11) ---------- */
+
+const CHAVE_CACHE = 'portfolio:repos:v1';
+function cacheParaTestes(repos, idadeMs) {
+    return JSON.stringify({ salvoEm: Date.now() - idadeMs, repos });
+}
+
+teste('cache: lista ao vivo vem do cache fresco sem chamar a API', async () => {
+    const { document, chamadasFetch } = montar({
+        falhaApi: true, // se buscasse a API, falharia — prova que não buscou
+        cacheRepos: cacheParaTestes(MOCK_API_REPOS, 60 * 1000)
+    });
+    await esperar();
+    const nomes = nomesCards(document, '#grade-todos');
+    afirmar(nomes.includes('TalentPulseAI'), `TalentPulseAI não veio do cache: ${nomes.join(', ')}`);
+    afirmar(nomes.includes('site-lafaiat'), `site-lafaiat não veio do cache: ${nomes.join(', ')}`);
+    afirmar(!chamadasFetch.some((u) => u.includes('api.github.com')),
+        `cache fresco chamou a API: ${chamadasFetch.join(', ')}`);
+    const estado = document.getElementById('estado-todos');
+    afirmar(estado.hidden, 'nota de estado apareceu com cache fresco');
+});
+
+teste('cache: API fora e cache expirado usa a cópia e avisa', async () => {
+    const { document } = montar({
+        falhaApi: true,
+        cacheRepos: cacheParaTestes(MOCK_API_REPOS, 7 * 60 * 60 * 1000)
+    });
+    await esperar();
+    const nomes = nomesCards(document, '#grade-todos');
+    afirmar(nomes.includes('TalentPulseAI'), `cópia em cache não renderizou: ${nomes.join(', ')}`);
+    const estado = document.getElementById('estado-todos');
+    afirmar(!estado.hidden, 'aviso de cópia em cache continua oculto');
+    afirmar(estado.textContent.includes('cópia em cache'), `aviso errado: ${estado.textContent}`);
+});
+
+teste('cache: cache corrompido é ignorado e a API é usada', async () => {
+    const { document } = montar({ cacheRepos: 'isto não é JSON{{{' });
+    await esperar();
+    const nomes = nomesCards(document, '#grade-todos');
+    afirmar(nomes.includes('TalentPulseAI'), `API não foi usada com cache corrompido: ${nomes.join(', ')}`);
+    const estado = document.getElementById('estado-todos');
+    afirmar(estado.hidden, 'nota de estado apareceu com cache corrompido');
 });
 
 /* ---------- Execução ---------- */

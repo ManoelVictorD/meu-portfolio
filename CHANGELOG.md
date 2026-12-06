@@ -1,0 +1,44 @@
+# Changelog — meu-portfolio
+
+Formato simples: o mais recente primeiro, em pt-BR. Datas em
+`AAAA-MM-DD`. O detalhe de cada entrega está em
+`AUDIT-FIX-REPORT.md` (registro histórico — não editar).
+
+## [Não lançado]
+
+### Adicionado — 2026-12-06 (P3)
+
+- Job de **Lighthouse** no CI (`treosh/lighthouse-ci-action`),
+  com budgets em `lighthouserc.json` (performance ≥ 0,8;
+  acessibilidade, boas práticas e SEO ≥ 0,9 — em nível `warn`, sem
+  quebrar o CI por flutuação de score).
+- **Cache da API do GitHub** (`localStorage`, TTL de 6 h) na lista
+  ao vivo de projetos: cache fresco evita a requisição; API fora
+  com cache expirado mostra a cópia com aviso; sem cache, a nota
+  honesta de sempre. 3 testes novos em `tests/dom.test.js` (36
+  no total).
+- `CONTRIBUTING.md` e este `CHANGELOG.md`.
+
+## [1.0.0] — 2026-12-05
+
+### Adicionado
+
+- Reformulação nível sênior do portfólio: `index.html`, `style.css`
+  e `script.js` reescritos (detalhes em `AUDIT-FIX-REPORT.md` §2).
+- Portfólio vivo: destaques em `projects.json` + lista ao vivo da
+  API pública do GitHub, com fallback honesto quando a API falha.
+- CI: testes jsdom, validação de HTML (`html-validate`), checagem
+  de links (lychee), CodeQL e gitleaks.
+- Checklist de acessibilidade (`docs/a11y-checklist.md`) e
+  checagens sem-JS (`tests/nojs.test.js`).
+
+### P1 — 2026-12-05
+
+- Fundação: suíte jsdom recriada (33 testes), `robots.txt`,
+  `sitemap.xml`, `SECURITY.md`, validação de HTML no CI.
+
+### P2 — 2026-12-05
+
+- `css/tokens.css` compartilhado com o site-lafaiat; ícones Lucide
+  normalizados para o lucide-static 0.469.0; carregador de
+  analytics (Plausible/Umami) com flag desligada por padrão.
