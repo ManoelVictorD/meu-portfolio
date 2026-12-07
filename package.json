@@ -7,8 +7,8 @@
   "name": "meu-portfolio",
   "private": true,
   "scripts": {
-    "test": "node tests/dom.test.js && node tests/p1.test.js && node tests/p2.test.js",
-    "test:all": "node tests/dom.test.js && node tests/p1.test.js && node tests/p2.test.js && node tests/nojs.test.js",
+    "test": "node tests/dom.test.js && node tests/p1.test.js && node tests/p2.test.js && node tests/adversario.test.js",
+    "test:all": "node tests/dom.test.js && node tests/p1.test.js && node tests/p2.test.js && node tests/adversario.test.js && node tests/nojs.test.js",
     "test:nojs": "node tests/nojs.test.js",
     "validate": "html-validate index.html"
   },

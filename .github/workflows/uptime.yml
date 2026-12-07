@@ -29,13 +29,16 @@ jobs:
         if: failure()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # O código HTTP vem por variável de ambiente, nunca
+          # interpolado no `run:` (template-injection, zizmor).
+          HTTP_CODE: ${{ steps.check.outputs.http_code }}
           # O gh precisa saber o repositório: este workflow não faz
           # checkout (só curl), então não há .git no workspace.
           GH_REPO: ${{ github.repository }}
         run: |
-          echo "HTTP code do check: ${{ steps.check.outputs.http_code }}"
+          echo "HTTP code do check: $HTTP_CODE"
           if gh issue list --state open --limit 100 --json title --jq '.[].title' | grep -q "site fora do ar"; then
             echo "Issue de monitoramento já aberta; nada a fazer."
           else
-            gh issue create --title "[monitoramento] site fora do ar (HTTP ${{ steps.check.outputs.http_code }})" --body "O check de uptime falhou em $(date -u +%Y-%m-%dT%H:%M:%SZ): o site não respondeu HTTP 200. Verificar o GitHub Pages e o domínio."
+            gh issue create --title "[monitoramento] site fora do ar (HTTP $HTTP_CODE)" --body "O check de uptime falhou em $(date -u +%Y-%m-%dT%H:%M:%SZ): o site não respondeu HTTP 200. Verificar o GitHub Pages e o domínio."
           fi
