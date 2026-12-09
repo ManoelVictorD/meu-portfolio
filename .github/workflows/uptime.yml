@@ -21,7 +21,12 @@ jobs:
       - name: Verificar HTTP 200
         id: check
         run: |
-          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 https://manoelvictord.github.io/meu-portfolio/ || true)
+          # Sem curto-circuito que engula falha: se o curl falhar, o
+          # código vira 000 e o `test` abaixo reprova o passo — a falha
+          # fica visível e a issue de alerta é aberta com o código real.
+          if ! code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 https://manoelvictord.github.io/meu-portfolio/); then
+            code="000"
+          fi
           echo "http_code=$code" >> "$GITHUB_OUTPUT"
           test "$code" = "200"
 

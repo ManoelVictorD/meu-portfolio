@@ -23,11 +23,13 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          # Node 22 (LTS): o jsdom instalado (undici) quebra no Node 20 com
-          # "TypeError: Cannot read properties of undefined (reading 'bind')"
-          # em undici/lib/interceptor/decompress.js (primeira execução do
+          # Node 24.22.3 (A32, baseline v2.6): o mínimo com o patch de
+          # segurança vigente (release 01/dez/2026). O jsdom instalado
+          # (undici) quebra no Node 20 com "TypeError: Cannot read
+          # properties of undefined (reading 'bind')" em
+          # undici/lib/interceptor/decompress.js (primeira execução do
           # CI, 2026-12-05). Localmente os testes passam no Node 24.
-          node-version: 22
+          node-version: 24.22.3
       - run: npm ci
       - run: npm test
       - run: npm run test:nojs
@@ -43,7 +45,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: 22
+          node-version: 24.22.3
       - run: npm ci
       # Bloqueante para high/critical (P1, 2026-12-06): falha o CI
       # se qualquer vulnerabilidade high ou critical existir nas
@@ -63,7 +65,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: 22
+          node-version: 24.22.3
       - run: npm ci
       # .htmlvalidate.cjs desliga `long-title` (P0, 2026-12-05): a
       # regra conta o `&amp;` do título como 5 caracteres (72 no
@@ -142,6 +144,23 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  trivy:
+    name: Trivy (arquivos + lockfiles)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Trivy fs scan (CRITICAL/HIGH bloqueiam)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: CRITICAL,HIGH
+          exit-code: "1"
+          format: table
+
   dependency-review:
     name: Revisão de dependências (dependency review)
     # Só existe em PR: o dependency-review-action compara o PR com a base
@@ -195,7 +214,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: 22
+          node-version: 24.22.3
       - run: npm ci
       # npm sbom gera a lista de materiais das dependências (só
       # devDependencies de teste/validação — o site em si não tem
@@ -252,3 +271,46 @@ jobs:
           inputs: .github/workflows/
           advanced-security: false
           online-audits: false
+
+  console-check:
+    name: Console silencioso (A39)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 24.22.3
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24.22.3
+
+      # O Chrome vem pré-instalado no runner (ubuntu-latest) — o script
+      # procura o binário e falha com mensagem clara se não existir.
+      # NÃO instalar Playwright nem baixar navegador (decisão do Manoel).
+      - name: Confirmar Chrome pré-instalado no runner
+        run: |
+          command -v google-chrome || command -v chromium || command -v chromium-browser || { echo "Chrome/Chromium não encontrado no runner — sem instalar Playwright (aguardar decisão do Manoel)"; exit 1; }
+
+      # Site estático, sem build: o mesmo padrão do job Lighthouse
+      # (python3 -m http.server na raiz do site). O servidor fica em
+      # segundo plano até o fim do job.
+      - name: Servir o site localmente
+        run: |
+          nohup python3 -m http.server 8080 > /tmp/http.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -s -o /dev/null --max-time 2 http://127.0.0.1:8080/; then
+              echo "site no ar"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "servidor local não subiu"; cat /tmp/http.log; exit 1
+
+      # O script falha (exit 1) com a lista completa se houver qualquer
+      # mensagem no console — log, info, warning ou error — durante o
+      # carregamento + a interação básica (filtro de projetos e seta do
+      # carrossel de destaques). O script não tem dependência nova
+      # (usa só o Node 24) — por isso não há `npm ci` neste job.
+      - name: Console silencioso (A39)
+        run: node scripts/console-check.mjs --url http://127.0.0.1:8080/

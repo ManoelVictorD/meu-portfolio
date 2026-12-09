@@ -4,6 +4,9 @@
     "html-validate": "^11.25.0",
     "jsdom": "^31.0.1"
   },
+  "engines": {
+    "node": ">=24.22.3"
+  },
   "name": "meu-portfolio",
   "private": true,
   "scripts": {
