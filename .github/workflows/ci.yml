@@ -23,13 +23,13 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          # Node 24.22.3 (A32, baseline v2.6): o mínimo com o patch de
-          # segurança vigente (release 01/dez/2026). O jsdom instalado
+          # Node 24.24.0 (A32, baseline v2.7): o mínimo com o patch de
+          # segurança vigente (release 09/dez/2026). O jsdom instalado
           # (undici) quebra no Node 20 com "TypeError: Cannot read
           # properties of undefined (reading 'bind')" em
           # undici/lib/interceptor/decompress.js (primeira execução do
           # CI, 2026-12-05). Localmente os testes passam no Node 24.
-          node-version: 24.22.3
+          node-version: 24.24.0
       - run: npm ci
       - run: npm test
       - run: npm run test:nojs
@@ -45,7 +45,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: 24.22.3
+          node-version: 24.24.0
       - run: npm ci
       # Bloqueante para high/critical (P1, 2026-12-06): falha o CI
       # se qualquer vulnerabilidade high ou critical existir nas
@@ -65,7 +65,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: 24.22.3
+          node-version: 24.24.0
       - run: npm ci
       # .htmlvalidate.cjs desliga `long-title` (P0, 2026-12-05): a
       # regra conta o `&amp;` do título como 5 caracteres (72 no
@@ -214,7 +214,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: 24.22.3
+          node-version: 24.24.0
       - run: npm ci
       # npm sbom gera a lista de materiais das dependências (só
       # devDependencies de teste/validação — o site em si não tem
@@ -280,10 +280,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Setup Node.js 24.22.3
+      - name: Setup Node.js 24.24.0
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: 24.22.3
+          node-version: 24.24.0
 
       # O Chrome vem pré-instalado no runner (ubuntu-latest) — o script
       # procura o binário e falha com mensagem clara se não existir.
