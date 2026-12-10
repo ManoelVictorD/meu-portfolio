@@ -13,6 +13,12 @@
 # proteção do branch (só status checks obrigatórios, sem PR obrigatório
 # e sem restrição de quem pode dar push); o push dispara o CI normal,
 # que verifica o snapshot novo como qualquer outro push.
+#
+# Segurança (zizmor artipacked): o checkout usa persist-credentials:
+# false — o GITHUB_TOKEN nunca é gravado no .git/config (um artefato
+# com .git/config vazaria a credencial). O push/pull usa um credential
+# helper passado por `-c` em cada comando (só em memória, nunca
+# persistido).
 name: Atualizar lista de repositórios
 
 on:
@@ -36,6 +42,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          # Sem persistir a credencial no .git/config (zizmor artipacked).
+          persist-credentials: false
 
       - name: Regenerar o snapshot
         env:
@@ -43,6 +52,8 @@ jobs:
         run: python3 scripts/atualizar-repos.py
 
       - name: Commit e push se a lista mudou
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if git diff --quiet -- data/repos.json; then
             echo "lista sem mudanças — nada para commitar"
@@ -52,5 +63,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/repos.json
           git commit -m "chore: atualizar snapshot da lista de repositórios"
-          git pull --rebase origin main
-          git push origin main
+          # Helper de credencial só em memória (nunca gravado no .git/config):
+          # o checkout usa persist-credentials: false, então cada comando
+          # remoto recebe o token por -c.
+          git -c credential.helper='!f() { echo username=x-access-token; echo password="$GH_TOKEN"; }; f' pull --rebase origin main
+          git -c credential.helper='!f() { echo username=x-access-token; echo password="$GH_TOKEN"; }; f' push origin main
