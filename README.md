@@ -13,8 +13,8 @@ Após ativar o GitHub Pages (abaixo), o site fica disponível em:
 - **Início** — apresentação com efeito de digitação dos papéis (Software Engineer, AI Specialist, Fundador da Armadaine, IA Aplicada & Dados), título com revelação cinética palavra por palavra, marca d'água gigante, faixa marquee com o ecossistema (IA Aplicada, Dados, Cloud, Cybersecurity, LGPD…), spotlight que segue o cursor e barra de progresso de rolagem
 - **Sobre** — trajetória, formação e stack principal; os chips da stack são clicáveis e filtram os projetos por aquela tecnologia
 - **Projetos** — duas listas que se atualizam sozinhas:
-  - **Em destaque** — cards com curadoria, lidos de [`projects.json`](projects.json) — o que está no JSON é o que aparece (ver “Como adicionar um projeto”). Filtro por categoria (IA & Dados, Web, Publicações) + busca por nome, tecnologia ou descrição.
-  - **Todos os projetos** — lista ao vivo da API pública do GitHub: todo repositório público novo aparece sozinho, sem editar o site. Mostra descrição, linguagem principal, estrelas e data da última atualização. Uma linha mostra a data da última atividade no GitHub.
+  - **Em destaque** — os repositórios públicos mais atualizados, lidos do snapshot local [`data/repos.json`](data/repos.json), + o e-book fixo. Filtro por categoria (IA & Dados, Web, Publicações) + busca por nome, tecnologia ou descrição.
+  - **Todos os projetos** — lista do snapshot local (regenerado todo dia da API pública do GitHub): todo repositório público novo aparece sozinho, sem editar o site (no máximo 1 dia depois de criado). Mostra descrição, linguagem principal, estrelas e data da última atualização. Uma linha mostra a data da última atividade no GitHub.
 - **Serviços** — as 3 ofertas da Armadaine (Diagnóstico LGPD + Shadow AI, Adequação LGPD + Governança de IA Aplicada, DPO as a Service)
 - **Contato** — e-mail, WhatsApp, LinkedIn, GitHub e Instagram
 - **Terminal (easter egg)** — pressione `` ` `` ou o botão “Abrir terminal” no rodapé: um terminal funcional com comandos (`help`, `projetos`, `sobre`, `servicos`, `contato`, `github`, `linkedin`, `clear`, `sair`)
@@ -24,9 +24,14 @@ Após ativar o GitHub Pages (abaixo), o site fica disponível em:
 ```
 .
 ├── index.html          # Estrutura e conteúdo (HTML semântico, pt-BR)
-├── projects.json       # Projetos em destaque (dados — ver "Como adicionar um projeto")
+├── data/repos.json     # Lista de repositórios (snapshot — gerado por scripts/atualizar-repos.py)
+├── scripts/
+│   └── atualizar-repos.py  # Gera data/repos.json a partir da API do GitHub
+├── .github/workflows/
+│   └── atualizar-repos.yml # Regenera o snapshot todo dia (07:00 -03) + manual
+├── projects.json       # Referência antiga de destaques — NÃO é lido em runtime
 ├── style.css           # Estilos — identidade navy #0A1628, teal #00D4B8, amber #FFB020
-├── script.js           # Menu mobile, Typed.js, link ativo, filtro + busca, lista ao vivo do GitHub
+├── script.js           # Menu mobile, Typed.js, link ativo, filtro + busca, lista de projetos do snapshot local
 ├── favicon.svg         # Monograma "M" (navy + teal)
 ├── img/
 │   └── background.jpg  # Foto de Manoel Victor Duarte (usada na seção Sobre)
@@ -39,25 +44,9 @@ Após ativar o GitHub Pages (abaixo), o site fica disponível em:
 
 O portfólio é vivo: ele se atualiza de dois jeitos, e nenhum dos dois exige reescrever o HTML.
 
-**Opção A — publicar um repositório novo (automático).** Basta subir um repositório público no GitHub (`ManoelVictorD`). Ele aparece sozinho na seção **“Todos os Projetos”**, ordenado pelo mais atualizado, com descrição, linguagem, estrelas e data. O repositório do próprio perfil (`ManoelVictorD`), o próprio portfólio (`meu-portfolio`) e forks são excluídos da lista. Nada para configurar — a lista é buscada da API pública do GitHub, sem chave e sem custo.
+**Opção A — publicar um repositório novo (automático).** Basta subir um repositório público no GitHub (`ManoelVictorD`). Ele aparece sozinho na seção **“Todos os Projetos”** (e, se for um dos mais atualizados, também em **“Em destaque”**), ordenado pelo mais atualizado, com descrição, linguagem, estrelas e data. O repositório do próprio perfil (`ManoelVictorD`), o próprio portfólio (`meu-portfolio`) e forks são excluídos da lista. Nada para configurar — o workflow diário (`.github/workflows/atualizar-repos.yml`, 07:00 -03) regenera o snapshot `data/repos.json` a partir da API pública do GitHub, sem chave e sem custo; o site lê o arquivo local. Um repo novo aparece no site no máximo 1 dia depois de criado (ou na hora, rodando `python3 scripts/atualizar-repos.py` e publicando o arquivo gerado).
 
-**Opção B — destacar um projeto (curadoria).** Adicione **um objeto** ao array `projetos` em [`projects.json`](projects.json):
-
-```json
-{
-  "id": "meu-projeto-novo",
-  "titulo": "Nome do Projeto",
-  "categoria": "ia-dados",
-  "categoriaRotulo": "IA & Dados",
-  "descricao": "Descrição real do projeto (use a descrição do repositório).",
-  "tecnologias": ["Python", "Flask"],
-  "url": "https://github.com/ManoelVictorD/meu-projeto-novo",
-  "rotuloLink": "Ver no GitHub",
-  "tipo": "github"
-}
-```
-
-Categorias válidas: `ia-dados`, `web`, `publicacoes` (o `categoriaRotulo` é o texto exibido no card). Se criar uma categoria nova, adicione também um botão de filtro correspondente em `index.html`, na seção Projetos — sem ele, os projetos da nova categoria só aparecem com o filtro "Todos". Para algo que não é repositório (ex.: e-book), use `"tipo": "publicacao"` e o link de destino. Depois de salvar o JSON e publicar, o card aparece na grade de destaques com o filtro e a busca funcionando.
+**Opção B — destacar um projeto.** Os destaques são automáticos: os repositórios mais atualizados do snapshot + o e-book fixo. Não há curadoria manual — o `projects.json` antigo segue no repositório como referência, mas **não é lido em runtime** (desde 2026-12-06 os destaques vêm da lista de repositórios, não dele). Para destacar algo que não é repositório, o único item fixo é o e-book (`EBOOK_DESTAQUE` em `script.js`).
 
 ## Design — referências e padrões aplicados
 
@@ -77,9 +66,9 @@ Tudo em CSS/JS puro, sem engine 3D, sem build e sem custo. O movimento é decora
 
 ## Arquitetura do portfólio vivo
 
-- **Fonte dos destaques:** `projects.json`, carregado por `fetch` em `script.js` e renderizado via DOM (`createElement`/`textContent`) — nunca `innerHTML` com dados.
-- **Fonte da lista ao vivo:** `GET https://api.github.com/users/ManoelVictorD/repos?per_page=100&sort=updated` (API pública, sem autenticação, no máximo 1 requisição por visita — e zero quando há cache fresco de até 6 h em `localStorage`; ver `script.js`, P3-11). Filtrados o repositório de perfil, o próprio portfólio (`meu-portfolio`) e forks; ordenados por `updated_at` decrescente.
-- **Resiliência:** se o `projects.json` ou a API falharem (offline, limite de requisições do GitHub), a seção mostra uma nota honesta com link para o GitHub — nunca uma seção quebrada ou erro técnico. O restante do site não depende dessas requisições.
+- **Fonte dos destaques:** o snapshot local `data/repos.json` (repositórios mais atualizados + e-book fixo), carregado por `fetch` em `script.js` e renderizado via DOM (`createElement`/`textContent`) — nunca `innerHTML` com dados.
+- **Fonte da lista ao vivo:** o mesmo snapshot `data/repos.json`, regenerado todo dia às 07:00 -03 pelo workflow `.github/workflows/atualizar-repos.yml` (`scripts/atualizar-repos.py`, API pública do GitHub com o token do GitHub Actions; ver `script.js`, P3-11). Filtrados o repositório de perfil, o próprio portfólio (`meu-portfolio`) e forks; ordenados por `updated_at` decrescente. Um repositório novo aparece no site no máximo 1 dia depois de criado.
+- **Resiliência:** se o snapshot falhar (arquivo ausente ou inválido), a seção mostra uma nota honesta com link para o GitHub — nunca uma seção quebrada ou erro técnico. O restante do site não depende dessa requisição.
 - **Busca + filtro:** a busca filtra as duas grades por nome, descrição e tecnologia/linguagem; o filtro por categoria aplica-se só aos destaques (a lista ao vivo não tem categoria).
 - **Sem build, sem backend, sem custo:** site 100% estático; a única dependência externa em runtime é o CDN do Typed.js (gratuito, HTTPS, com hash de integridade SRI). Fontes (Montserrat + Inter) são auto-hospedadas em `fonts/` e os ícones (Lucide + Simple Icons) são SVG embutidos — nenhum outro CDN.
 

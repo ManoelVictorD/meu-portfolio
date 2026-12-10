@@ -12,16 +12,16 @@ um recrutador, um cliente ou um parceiro em potencial.
 | Ativo | Por que importa |
 |---|---|
 | **Reputação e veracidade do conteúdo** (projetos, serviços, contato) | Um projeto inventado ou um link trocado destrói a confiança de quem visita |
-| **Lista ao vivo de repositórios** (API pública do GitHub) | É a prova de trabalho: mostra descrição, linguagem, estrelas e última atividade de cada repositório público |
-| **Projetos em destaque** (API do GitHub + e-book fixo) | Os destaques vêm da mesma API (não mais do `projects.json`, que segue no repositório sem ser lido em runtime) + o e-book, dado fixo no `script.js` — dado errado aqui é conteúdo errado no ar |
-| **Cache local da lista** (`localStorage`, 6 h) | Evita gastar o limite da API (60 req/h sem autenticação); dado envenenado no cache aparece como se fosse da API |
+| **Lista ao vivo de repositórios** (snapshot local `data/repos.json`, gerado da API pública do GitHub) | É a prova de trabalho: mostra descrição, linguagem, estrelas e última atividade de cada repositório público |
+| **Projetos em destaque** (snapshot local + e-book fixo) | Os destaques vêm do mesmo snapshot (não mais do `projects.json`, que segue no repositório sem ser lido em runtime) + o e-book, dado fixo no `script.js` — dado errado aqui é conteúdo errado no ar |
+| **Cache local da lista** (`localStorage`, 6 h) | Evita uma requisição por visita; dado envenenado no cache aparece como se fosse do snapshot |
 
 ## Atacantes e vetores
 
 | Atacante / vetor | O que pode fazer | Controle |
 |---|---|---|
-| **XSS via dados da API do GitHub** (nome, descrição ou linguagem de um repositório com `<script>`, `<img onerror>`, `javascript:`) | O dado vem de fora (a descrição de qualquer repositório público aparece na página) e, se fosse interpolado como HTML, executaria no navegador do visitante | **Nunca `innerHTML` com dados**: toda a renderização usa `createElement` + `textContent` (`script.js`, `criarEl`/`criarCardRepo`); links passam por `urlSegura()` (só `https://`, qualquer outra coisa vira o link do perfil). Verificado pelo teste adversário (A21, 2026-12-07): payloads em nome, descrição, linguagem e `html_url` são renderizados como texto, nunca executados |
-| **URL maliciosa no `html_url`** (`javascript:`, `data:`, `//evil.com`) | Levar o visitante a um site de phishing ao clicar em "Ver no GitHub" | `urlSegura()` só aceita `https://`; qualquer outro esquema cai no link do perfil. O e-book (único link fixo fora da API) também passa pelo mesmo `urlSegura()` |
+| **XSS via dados do snapshot** (nome, descrição ou linguagem de um repositório com `<script>`, `<img onerror>`, `javascript:`) | O dado vem do snapshot gerado da API pública (a descrição de qualquer repositório público aparece na página) e, se fosse interpolado como HTML, executaria no navegador do visitante | **Nunca `innerHTML` com dados**: toda a renderização usa `createElement` + `textContent` (`script.js`, `criarEl`/`criarCardRepo`); links passam por `urlSegura()` (só `https://`, qualquer outra coisa vira o link do perfil). Verificado pelo teste adversário (A21, 2026-12-07): payloads em nome, descrição, linguagem e `html_url` são renderizados como texto, nunca executados |
+| **URL maliciosa no `html_url`** (`javascript:`, `data:`, `//evil.com`) | Levar o visitante a um site de phishing ao clicar em "Ver no GitHub" | `urlSegura()` só aceita `https://`; qualquer outro esquema cai no link do perfil. O e-book (único link fixo fora do snapshot) também passa pelo mesmo `urlSegura()` |
 | **Cache envenenado** (outro script na mesma origem, extensão do navegador ou acesso físico escrevendo em `localStorage`) | A lista renderiza dado falso sem nenhuma requisição | O cache só existe na mesma origem (um atacante precisaria de XSS primeiro — bloqueado acima — ou de acesso à máquina); `lerCacheRepos()` valida a forma (`repos` é array, `salvoEm` é número) e ignora qualquer outra coisa; o conteúdo do cache passa pela mesma renderização por `textContent`. Não há dado sensível no cache (só metadados públicos de repositórios) |
 | **Prototype pollution via cache** (`{"__proto__": ...}` no JSON do `localStorage`) | Poluir `Object.prototype` e alterar o comportamento do script | O JSON do cache é lido como dado e nunca mesclado em objetos (`Object.assign`/spread sobre o objeto parsed não existe no código); os itens são acessados por campo (`repo.name`, `repo.description`). Verificado no teste adversário |
 | **CDN comprometida** (Typed.js via jsDelivr) | O único script de terceiro da página: se o CDN servir código malicioso, ele roda com os privilégios da página | SRI (`integrity="sha384-..."` + `crossorigin="anonymous"`): o navegador recusa o arquivo se o hash não bater. A CSP (`script-src 'self' https://cdn.jsdelivr.net`) impede qualquer outro script |
@@ -73,10 +73,7 @@ um recrutador, um cliente ou um parceiro em potencial.
 
 ## O que este projeto NÃO protege (fora de escopo, declarado)
 
-- **O GitHub Pages e a API do GitHub**: a hospedagem e a fonte da
-  lista ao vivo são serviços de terceiros; o site não controla a
-  disponibilidade deles (o uptime é monitorado e abre issue quando o
-  site cai).
+- **O GitHub Pages e a API do GitHub**: a hospedagem é serviço de terceiros; a API é a fonte do snapshot (gerado diariamente pelo workflow) — se a API cair, o snapshot anterior continua servindo e o site não depende dela em runtime (o uptime é monitorado e abre issue quando o site cai).
 - **O navegador do visitante**: a CSP é enviada via `<meta>` (o Pages
   não permite headers customizados), então `frame-ancestors` não se
   aplica — o site não pode impedir que outra página o embuta em

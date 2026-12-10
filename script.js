@@ -4,9 +4,9 @@
    link ativo na rolagem, filtro + busca de projetos,
    voltar ao topo, animação de entrada e ano dinâmico.
    Projetos: destaques DINÂMICOS — todos os repositórios públicos
-   da API do GitHub (com paginação) + o e-book — em carrossel que
-   rola sozinho; e lista ao vivo da API pública do GitHub (sem
-   chave, sem custo).
+   (do snapshot local data/repos.json) + o e-book — em carrossel
+   que rola sozinho; e lista ao vivo do mesmo snapshot (sem chave,
+   sem custo, sem chamada à API no navegador).
    Segurança: todo dado externo é renderizado via DOM
    (textContent / createElement) — nunca innerHTML com dados.
    ============================================================ */
@@ -180,17 +180,24 @@
 
     /* ============================================================
        PROJETOS — portfólio vivo
-       - Destaques: todos os repositórios públicos da API do
-         GitHub (com paginação) + o e-book, em carrossel que rola
-         sozinho. Repo novo entra sem editar o site.
-       - Todos os projetos: API pública do GitHub, sem chave e sem
-         custo. Um repositório público novo aparece sozinho. A busca
-         é paginada (todas as páginas), então nenhum repo some
-         quando o total passar de 100.
+       - Destaques: todos os repositórios públicos (do snapshot
+         local data/repos.json) + o e-book, em carrossel que rola
+         sozinho. Repo novo entra sem editar o site: o workflow
+         .github/workflows/atualizar-repos.yml regenera o snapshot
+         todo dia (scripts/atualizar-repos.py).
+       - Todos os projetos: o mesmo snapshot local, sem chave e sem
+         custo. Um repositório público novo aparece sozinho depois
+         da atualização diária.
+       - Por que snapshot e não a API ao vivo (A39, 2026-12-10): a
+         API sem autenticação tem limite de 60 req/h por IP; com o
+         limite esgotado ela devolve 403 e o Chrome registra
+         "Failed to load resource" no console — e nenhum tratamento
+         de erro em JS suprime essa entrada. O arquivo local (mesma
+         origem) nunca dá 403, então o console fica silencioso.
        - Se qualquer carregamento falhar, a seção mostra uma nota
          honesta em vez de quebrar ou exibir erro técnico.
        ============================================================ */
-    var URL_API_REPOS = 'https://api.github.com/users/ManoelVictorD/repos?per_page=100&sort=updated';
+    var URL_DADOS_REPOS = 'data/repos.json';
     var REPO_PERFIL = 'ManoelVictorD';
     var REPO_PORTFOLIO = 'meu-portfolio';
 
@@ -375,7 +382,7 @@
         return card;
     }
 
-    /* ---------- Card de repositório (da API do GitHub) ---------- */
+    /* ---------- Card de repositório (do snapshot local) ---------- */
     function criarCardRepo(repo, indice) {
         var card = criarEl('article', 'projeto-card revelar');
         var numero = criarEl('span', 'projeto-numero', ('0' + (indice + 1)).slice(-2));
@@ -431,7 +438,7 @@
 
     /* Categoria do card de destaque para um repositório: o filtro
        por categoria só existe nos destaques, e os repositórios não
-       trazem categoria da API. Regra simples e documentada:
+       trazem categoria no snapshot. Regra simples e documentada:
        linguagens de dados/IA (Python, Jupyter, R) → "IA & Dados";
        o resto (web, apps, desktop, IoT) → "Web". */
     var LINGUAGENS_IA_DADOS = ['Python', 'Jupyter Notebook', 'R'];
@@ -574,7 +581,7 @@
         reiniciarTemporizadorCarrossel();
     }
 
-    /* ---------- Carregar destaques (API do GitHub + e-book) ----------
+    /* ---------- Carregar destaques (snapshot local + e-book) ----------
        Mesma fonte e mesmo filtro da lista ao vivo: todos os
        repositórios públicos, sem forks, sem o repo do perfil e sem
        o próprio portfólio — ordenados por atualização. O e-book
@@ -619,13 +626,13 @@
                 renderizarDestaque(repos);
             })
             .catch(function () {
-                /* API fora e sem cache: os destaques não podem vir
-                   da API, mas o e-book (dado fixo) continua visível
+                /* Snapshot fora e sem cache: os destaques não podem vir
+                   do snapshot, mas o e-book (dado fixo) continua visível
                    — a vitrine nunca fica vazia. */
                 limparGrade(gradeDestaque);
                 gradeDestaque.appendChild(criarCardProjeto(EBOOK_DESTAQUE, 0));
                 projetosDestaque = [{ titulo: EBOOK_DESTAQUE.titulo, tecnologias: EBOOK_DESTAQUE.tecnologias }];
-                var nota = criarEl('p', 'estado-projetos', 'Os repositórios não puderam ser carregados agora (GitHub indisponível ou limite de requisições). ');
+                var nota = criarEl('p', 'estado-projetos', 'Os repositórios não puderam ser carregados agora (dados indisponíveis). ');
                 var link = criarEl('a');
                 link.setAttribute('href', 'https://github.com/ManoelVictorD?tab=repositories');
                 link.setAttribute('target', '_blank');
@@ -639,14 +646,12 @@
             });
     }
 
-    /* ---------- Carregar todos os repositórios (API do GitHub) ----------
-       Cache (P3-11): a resposta da API fica em localStorage por 6 h.
-       - Cache fresco: a lista renderiza dele, sem requisição (a API
-         sem autenticação tem limite de 60 req/h por IP — o cache
-         evita gastar esse limite a cada visita).
-       - API fora e cache expirado: mostra a cópia em cache com aviso
-         de que pode estar desatualizada (melhor que seção vazia).
-       - API fora e sem cache: a nota honesta de sempre (nada muda).
+    /* ---------- Carregar todos os repositórios (snapshot local) ----------
+       Cache (P3-11): o snapshot lido fica em localStorage por 6 h.
+       - Cache fresco: a lista renderiza dele, sem requisição.
+       - Snapshot fora e cache expirado: mostra a cópia em cache com
+         aviso de que pode estar desatualizada (melhor que seção vazia).
+       - Snapshot fora e sem cache: a nota honesta de sempre (nada muda).
        localStorage pode não existir (navegador antigo, modo privado
        restritivo) ou estar cheio — tudo é try/catch e o site segue
        sem cache, como antes. */
@@ -731,11 +736,11 @@
         aplicarFiltros();
     }
 
-    /* ---------- Fonte única de repositórios (API + cache) ----------
-       Destaques e lista ao vivo usam a MESMA busca, para não gastar
-       o limite da API duas vezes por visita. Uma única promessa é
-       compartilhada: quem chamar primeiro dispara a busca (ou lê o
-       cache fresco); os demais reutilizam o resultado. Se a API
+    /* ---------- Fonte única de repositórios (snapshot + cache) ----------
+       Destaques e lista ao vivo usam a MESMA leitura, para o snapshot
+       ser buscado uma só vez por visita. Uma única promessa é
+       compartilhada: quem chamar primeiro dispara a leitura (ou lê o
+       cache fresco); os demais reutilizam o resultado. Se a leitura
        falhar e houver cache (mesmo expirado), a cópia é usada e o
        carregarTodos avisa; sem cache, a promessa rejeita. */
     var promessaRepos = null;
@@ -750,7 +755,7 @@
             promessaRepos = Promise.resolve(cache.repos);
             return promessaRepos;
         }
-        promessaRepos = buscarTodosRepos()
+        promessaRepos = buscarSnapshotRepos()
             .then(function (repos) {
                 salvarCacheRepos(repos);
                 return repos;
@@ -765,34 +770,29 @@
         return promessaRepos;
     }
 
-    /* Busca TODOS os repositórios públicos, página por página.
-       A API devolve no máximo 100 por página; sem paginação, acima
-       de 100 repos os mais antigos sumiam da grade. Percorre as
-       páginas (page=1, 2, ...) até uma página trazer menos de 100
-       itens e concatena tudo — a ordenação global por `updated` é
-       preservada, porque a API ordena o conjunto inteiro antes de
-       paginar. Teto de segurança: 50 páginas (5.000 repos). */
-    function buscarTodosRepos() {
-        var todos = [];
-        var pagina = 1;
-        function buscarPagina() {
-            return fetchComTimeout(URL_API_REPOS + '&page=' + pagina, { headers: { 'Accept': 'application/vnd.github+json' } })
-                .then(function (resposta) {
-                    if (!resposta.ok) {
-                        throw new Error('GitHub API indisponível (' + resposta.status + ')');
-                    }
-                    return resposta.json();
-                })
-                .then(function (repos) {
-                    todos = todos.concat(repos);
-                    if (repos.length === 100 && pagina < 50) {
-                        pagina += 1;
-                        return buscarPagina();
-                    }
-                    return todos;
-                });
-        }
-        return buscarPagina();
+    /* Lê o snapshot local (data/repos.json) com a lista de todos os
+       repositórios públicos. O snapshot é gerado pelo workflow
+       .github/workflows/atualizar-repos.yml (scripts/atualizar-repos.py)
+       e já vem ordenado por updated_at — a renderização ordena de
+       novo por segurança. O arquivo tem exatamente os campos que
+       criarCardRepo usa; qualquer outro campo da API foi descartado
+       na geração. Se o arquivo não existir ou vier inválido, a
+       promessa rejeita e cai no fallback honesto (cache expirado ou
+       nota), como antes. */
+    function buscarSnapshotRepos() {
+        return fetchComTimeout(URL_DADOS_REPOS, { headers: { 'Accept': 'application/json' } })
+            .then(function (resposta) {
+                if (!resposta.ok) {
+                    throw new Error('Snapshot de repositórios indisponível (' + resposta.status + ')');
+                }
+                return resposta.json();
+            })
+            .then(function (repos) {
+                if (!Array.isArray(repos)) {
+                    throw new Error('Snapshot de repositórios inválido (não é lista)');
+                }
+                return repos;
+            });
     }
 
     function carregarTodos() {
@@ -803,12 +803,12 @@
             .then(function (repos) {
                 renderizarRepos(repos);
                 if (cacheExpiradoRepos) {
-                    mostrarEstadoTodos('A lista abaixo é uma cópia em cache de ' + formatarData(new Date(cacheExpiradoRepos.salvoEm).toISOString()) + ' — não foi possível atualizar agora (GitHub indisponível ou limite de requisições).');
+                    mostrarEstadoTodos('A lista abaixo é uma cópia em cache de ' + formatarData(new Date(cacheExpiradoRepos.salvoEm).toISOString()) + ' — não foi possível atualizar agora (dados indisponíveis).');
                 }
             })
             .catch(function () {
                 limparGrade(gradeTodos);
-                mostrarEstadoTodos('Não foi possível carregar a lista ao vivo agora (GitHub indisponível ou limite de requisições). Os projetos em destaque acima continuam disponíveis.');
+                mostrarEstadoTodos('Não foi possível carregar a lista de projetos agora (dados indisponíveis). Os projetos em destaque acima continuam disponíveis.');
             });
     }
 

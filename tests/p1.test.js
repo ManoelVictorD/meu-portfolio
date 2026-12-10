@@ -21,7 +21,7 @@ const tokensCss = fs.readFileSync(path.join(RAIZ, 'css', 'tokens.css'), 'utf8');
 const fontsCss = fs.readFileSync(path.join(RAIZ, 'css', 'fonts.css'), 'utf8');
 const projectsJsonTexto = fs.readFileSync(path.join(RAIZ, 'projects.json'), 'utf8');
 
-const MOCK_API_REPOS = [
+const MOCK_REPOS = [
     {
         name: 'TalentPulseAI',
         description: 'Dashboard interativo com Web Scraping e IA.',
@@ -41,21 +41,6 @@ const MOCK_API_REPOS = [
         updated_at: '2024-05-05T10:00:00Z'
     }
 ];
-
-/* Host de uma URL, ou null quando ela é relativa/inválida.
-   Segurança (CodeQL js/incomplete-url-substring-sanitization,
-   2026-12-06): checar o host por substring ('api.github.com'
-   em qualquer lugar da string) aceita hosts arbitrários antes
-   ou depois dele; o certo é parsear a URL e comparar o
-   hostname exato. URL relativa (ex.: 'projects.json') não tem
-   host — new URL() lança e o try/catch devolve null. */
-function hostDe(url) {
-    try {
-        return new URL(String(url)).hostname;
-    } catch {
-        return null;
-    }
-}
 
 function montar() {
     const erros = [];
@@ -84,11 +69,11 @@ function montar() {
             }
             window.fetch = (url) => {
                 const alvo = String(url);
-                if (hostDe(alvo) === 'api.github.com') {
+                if (alvo.includes('data/repos.json')) {
                     return Promise.resolve({
                         ok: true,
                         status: 200,
-                        json: async () => MOCK_API_REPOS
+                        json: async () => MOCK_REPOS
                     });
                 }
                 if (alvo.includes('projects.json')) {

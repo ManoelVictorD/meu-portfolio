@@ -1,0 +1,56 @@
+# Atualizar snapshot da lista de repositórios (A39, 2026-12-10)
+#
+# O site NÃO chama a API do GitHub no navegador: a API sem autenticação
+# tem limite de 60 req/h por IP e, com o limite esgotado, devolve 403 —
+# e o Chrome registra "Failed to load resource" no console, o que reprova
+# o job "Console silencioso (A39)". A página lê o snapshot local
+# `data/repos.json` (mesma origem, nunca dá 403). Este workflow regenera
+# o snapshot todo dia com o GITHUB_TOKEN (limite de 5.000 req/h) e só
+# commita quando a lista muda de fato.
+#
+# Permissão contents: write — só este workflow precisa escrever no main
+# (o CI tem contents: read). Push direto ao main é permitido pela
+# proteção do branch (só status checks obrigatórios, sem PR obrigatório
+# e sem restrição de quem pode dar push); o push dispara o CI normal,
+# que verifica o snapshot novo como qualquer outro push.
+name: Atualizar lista de repositórios
+
+on:
+  schedule:
+    # 10:00 UTC = 07:00 -03 — depois dos lotes noturnos do GitHub.
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+
+# Só escrita no conteúdo (para commitar o snapshot quando ele muda).
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-repos
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    name: Regenerar data/repos.json
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Regenerar o snapshot
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/atualizar-repos.py
+
+      - name: Commit e push se a lista mudou
+        run: |
+          if git diff --quiet -- data/repos.json; then
+            echo "lista sem mudanças — nada para commitar"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/repos.json
+          git commit -m "chore: atualizar snapshot da lista de repositórios"
+          git pull --rebase origin main
+          git push origin main

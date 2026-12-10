@@ -2,15 +2,15 @@
    Testes DOM — meu-portfolio (jsdom)
    Recriado em 2026-12-05 (os originais em /tmp foram perdidos
    quando a VM foi substituída). Cobre o que o AUDIT-FIX-REPORT
-   §6.4/§8.2 descreve: caminho ao vivo (API do GitHub simulada)
-   e caminho de fallback (API indisponível), DOM, busca + filtro,
+   §6.4/§8.2 descreve: caminho ao vivo (snapshot local simulado)
+   e caminho de fallback (snapshot indisponível), DOM, busca + filtro,
    menu, spotlight e terminal.
 
    38 testes: 32 originais + 1 nova checagem explícita (F-10) de
    que o próprio `meu-portfolio` não aparece na lista ao vivo +
-   3 do cache da API do GitHub (P3-11, 2026-12-06) + 2 do carrossel
-   de destaques dinâmico (2026-12-06): os destaques agora vêm da
-   API do GitHub (não mais do projects.json) e rolam sozinhos.
+   3 do cache do snapshot (P3-11, 2026-12-06) + 2 do carrossel
+   de destaques dinâmico (2026-12-06): os destaques agora vêm do
+   snapshot local (não mais do projects.json) e rolam sozinhos.
 
    Uso: npm test
    ============================================================ */
@@ -24,18 +24,18 @@ const RAIZ = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
 const scriptJs = fs.readFileSync(path.join(RAIZ, 'script.js'), 'utf8');
 
-/* Títulos esperados nos destaques (mock da API + e-book fixo):
-   os destaques são os repos filtrados da API, ordenados por
+/* Títulos esperados nos destaques (mock do snapshot + e-book fixo):
+   os destaques são os repos filtrados do snapshot, ordenados por
    updated_at, com o e-book fechando a vitrine. */
 const DESTAQUES_ESPERADOS = ['TalentPulseAI', 'site-lafaiat', 'IA — O Futuro é Agora'];
 
-/* Mock da API pública do GitHub (GET /users/ManoelVictorD/repos).
+/* Mock do snapshot local data/repos.json (mesmo formato da lista da API).
    Inclui os casos que o script.js deve filtrar: o repositório de
    perfil (ManoelVictorD), o próprio portfólio (meu-portfolio) e
    um fork. Depois do filtro sobram 2 repos: TalentPulseAI e
    site-lafaiat — o segundo sem descrição, para testar o texto
    padrão "Sem descrição no repositório.". */
-const MOCK_API_REPOS = [
+const MOCK_REPOS = [
     {
         name: 'TalentPulseAI',
         description: 'Dashboard interativo com Web Scraping e IA para insights sobre vagas.',
@@ -84,27 +84,12 @@ const MOCK_API_REPOS = [
 ];
 
 /* Monta um DOM novo com o index.html + script.js reais e um fetch
-   simulado. falhaApi=true simula a API do GitHub indisponível
+   simulado. falhaDados=true simula o snapshot indisponível
    (destaques e lista ao vivo caem no fallback). cacheRepos (string)
    semeia o localStorage ANTES do script.js rodar — é o cache da P3-11.
    chamadasFetch registra as URLs buscadas, para provar que o cache
    fresco evita a requisição. */
-/* Host de uma URL, ou null quando ela é relativa/inválida.
-   Segurança (CodeQL js/incomplete-url-substring-sanitization,
-   2026-12-06): checar o host por substring ('api.github.com'
-   em qualquer lugar da string) aceita hosts arbitrários antes
-   ou depois dele; o certo é parsear a URL e comparar o
-   hostname exato. URL relativa (ex.: 'projects.json') não tem
-   host — new URL() lança e o try/catch devolve null. */
-function hostDe(url) {
-    try {
-        return new URL(String(url)).hostname;
-    } catch {
-        return null;
-    }
-}
-
-function montar({ falhaApi = false, cacheRepos } = {}) {
+function montar({ falhaDados = false, cacheRepos } = {}) {
     const erros = [];
     const chamadasFetch = [];
     const virtualConsole = new VirtualConsole();
@@ -137,19 +122,18 @@ function montar({ falhaApi = false, cacheRepos } = {}) {
             if (typeof window.requestAnimationFrame !== 'function') {
                 window.requestAnimationFrame = (cb) => setTimeout(() => cb(Date.now()), 16);
             }
-            /* fetch simulado: só a API do GitHub é chamada (os
-               destaques vêm dela, não mais do projects.json). */
+            /* fetch simulado: só o snapshot local é buscado. */
             window.fetch = (url) => {
                 const alvo = String(url);
                 chamadasFetch.push(alvo);
-                if (hostDe(alvo) === 'api.github.com') {
-                    if (falhaApi) {
-                        return Promise.reject(new Error('GitHub API indisponível (simulada)'));
+                if (alvo.includes('data/repos.json')) {
+                    if (falhaDados) {
+                        return Promise.reject(new Error('Snapshot indisponível (simulado)'));
                     }
                     return Promise.resolve({
                         ok: true,
                         status: 200,
-                        json: async () => MOCK_API_REPOS
+                        json: async () => MOCK_REPOS
                     });
                 }
                 return Promise.reject(new Error('fetch não mockado: ' + alvo));
@@ -206,10 +190,10 @@ function afirmar(condicao, mensagem) {
 }
 
 /* ============================================================
-   CAMINHO AO VIVO (API simulada + projects.json real)
+   CAMINHO AO VIVO (snapshot simulado + projects.json real)
    ============================================================ */
 
-teste('destaques: 3 cards — 2 repos da API + e-book', async () => {
+teste('destaques: 3 cards — 2 repos do snapshot + e-book', async () => {
     const { document } = montar();
     await esperar();
     const cards = document.querySelectorAll('#grade-destaque .projeto-card');
@@ -541,21 +525,21 @@ teste('ao vivo: nenhum erro de JS durante o carregamento', async () => {
 });
 
 /* ============================================================
-   CAMINHO DE FALLBACK (API do GitHub indisponível)
+   CAMINHO DE FALLBACK (snapshot indisponível)
    ============================================================ */
 
-teste('fallback: API falha → nota honesta visível, 0 cards ao vivo, só o e-book em destaque', async () => {
-    const { document } = montar({ falhaApi: true });
+teste('fallback: snapshot falha → nota honesta visível, 0 cards ao vivo, só o e-book em destaque', async () => {
+    const { document } = montar({ falhaDados: true });
     await esperar();
-    /* Os destaques agora vêm da API: sem ela e sem cache, só o
+    /* Os destaques agora vêm do snapshot: sem ele e sem cache, só o
        e-book (dado fixo) permanece — a vitrine nunca fica vazia. */
     const cardsDestaque = document.querySelectorAll('#grade-destaque .projeto-card');
     afirmar(cardsDestaque.length === 1, `esperava só o e-book em destaque no fallback, achei ${cardsDestaque.length}`);
     afirmar(cardsDestaque[0].querySelector('h3').textContent.includes('Futuro é Agora'), 'o card do fallback não é o e-book');
-    afirmar(document.querySelectorAll('#grade-todos .projeto-card').length === 0, 'cards ao vivo apareceram mesmo com a API fora');
+    afirmar(document.querySelectorAll('#grade-todos .projeto-card').length === 0, 'cards ao vivo apareceram mesmo com o snapshot fora');
     const estado = document.getElementById('estado-todos');
     afirmar(!estado.hidden, 'nota honesta do fallback continua oculta');
-    afirmar(estado.textContent.includes('Não foi possível carregar a lista ao vivo'), `texto da nota honesta errado: ${estado.textContent}`);
+    afirmar(estado.textContent.includes('Não foi possível carregar a lista de projetos'), `texto da nota honesta errado: ${estado.textContent}`);
     const linha = document.getElementById('ultima-atividade');
     afirmar(linha.hidden, 'linha de última atividade não deveria aparecer no fallback');
 });
@@ -569,32 +553,32 @@ teste('ao vivo: o próprio meu-portfolio NÃO aparece na lista (F-10)', async ()
     afirmar(!nomes.includes('meu-portfolio'), `meu-portfolio apareceu na lista ao vivo: ${nomes.join(', ')}`);
 });
 
-/* ---------- Cache da API do GitHub (P3-11) ---------- */
+/* ---------- Cache do snapshot (P3-11) ---------- */
 
 const CHAVE_CACHE = 'portfolio:repos:v1';
 function cacheParaTestes(repos, idadeMs) {
     return JSON.stringify({ salvoEm: Date.now() - idadeMs, repos });
 }
 
-teste('cache: lista ao vivo vem do cache fresco sem chamar a API', async () => {
+teste('cache: lista ao vivo vem do cache fresco sem buscar o snapshot', async () => {
     const { document, chamadasFetch } = montar({
-        falhaApi: true, // se buscasse a API, falharia — prova que não buscou
-        cacheRepos: cacheParaTestes(MOCK_API_REPOS, 60 * 1000)
+        falhaDados: true, // se buscasse o snapshot, falharia — prova que não buscou
+        cacheRepos: cacheParaTestes(MOCK_REPOS, 60 * 1000)
     });
     await esperar();
     const nomes = nomesCards(document, '#grade-todos');
     afirmar(nomes.includes('TalentPulseAI'), `TalentPulseAI não veio do cache: ${nomes.join(', ')}`);
     afirmar(nomes.includes('site-lafaiat'), `site-lafaiat não veio do cache: ${nomes.join(', ')}`);
-    afirmar(!chamadasFetch.some((u) => hostDe(u) === 'api.github.com'),
-        `cache fresco chamou a API: ${chamadasFetch.join(', ')}`);
+    afirmar(!chamadasFetch.some((u) => String(u).includes('data/repos.json')),
+        `cache fresco buscou o snapshot: ${chamadasFetch.join(', ')}`);
     const estado = document.getElementById('estado-todos');
     afirmar(estado.hidden, 'nota de estado apareceu com cache fresco');
 });
 
-teste('cache: API fora e cache expirado usa a cópia e avisa', async () => {
+teste('cache: snapshot fora e cache expirado usa a cópia e avisa', async () => {
     const { document } = montar({
-        falhaApi: true,
-        cacheRepos: cacheParaTestes(MOCK_API_REPOS, 7 * 60 * 60 * 1000)
+        falhaDados: true,
+        cacheRepos: cacheParaTestes(MOCK_REPOS, 7 * 60 * 60 * 1000)
     });
     await esperar();
     const nomes = nomesCards(document, '#grade-todos');
@@ -604,11 +588,11 @@ teste('cache: API fora e cache expirado usa a cópia e avisa', async () => {
     afirmar(estado.textContent.includes('cópia em cache'), `aviso errado: ${estado.textContent}`);
 });
 
-teste('cache: cache corrompido é ignorado e a API é usada', async () => {
+teste('cache: cache corrompido é ignorado e o snapshot é usado', async () => {
     const { document } = montar({ cacheRepos: 'isto não é JSON{{{' });
     await esperar();
     const nomes = nomesCards(document, '#grade-todos');
-    afirmar(nomes.includes('TalentPulseAI'), `API não foi usada com cache corrompido: ${nomes.join(', ')}`);
+    afirmar(nomes.includes('TalentPulseAI'), `snapshot não foi usado com cache corrompido: ${nomes.join(', ')}`);
     const estado = document.getElementById('estado-todos');
     afirmar(estado.hidden, 'nota de estado apareceu com cache corrompido');
 });

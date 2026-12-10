@@ -1,0 +1,515 @@
+[
+  {
+    "description": "Organização local de fotos por rosto — 100% offline e privada. Agrupa suas fotos por pessoa sem enviar nada para a nuvem.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/fotos-agrupa",
+    "language": "TypeScript",
+    "name": "fotos-agrupa",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-10T08:17:56Z"
+  },
+  {
+    "description": "Equipe de agentes (CrewAI) que tria mensagens de clientes, redige a resposta e só envia com aprovação humana",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/equipe-atende",
+    "language": "Python",
+    "name": "equipe-atende",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-10T08:06:41Z"
+  },
+  {
+    "description": "Sensor ultrassônico de nível de água + alerta no WhatsApp em 3 níveis + buzzer local, com simulador sem hardware.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/enchente-avisa",
+    "language": "TypeScript",
+    "name": "enchente-avisa",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-10T07:23:52Z"
+  },
+  {
+    "description": "Proxy MCP com allowlist de ferramentas, teto de escopos, validação de argumentos e auditoria — o porteiro entre o agente de IA e os servidores MCP.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/mcp-porteiro",
+    "language": "TypeScript",
+    "name": "mcp-porteiro",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-10T05:45:20Z"
+  },
+  {
+    "description": "Monta a comunicação de incidente de segurança à ANPD (LGPD art. 48, Res. CD/ANPD nº 15/2024): campos obrigatórios, prazo de 3 dias úteis, modelo ao titular e evidências com hash — tudo local.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/comunica-anpd",
+    "language": "TypeScript",
+    "name": "comunica-anpd",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-10T05:44:20Z"
+  },
+  {
+    "description": "Página de entrega verificada por pedido: a loja gera um link com assinatura HMAC (marca + CNPJ + rastreio oficial + chave Pix verificada) e o cliente confere a autenticidade antes de pagar. Verificador de link suspeito incluído. Tudo local, em pt-BR.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/entrega-verificada",
+    "language": "TypeScript",
+    "name": "entrega-verificada",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-10T05:41:59Z"
+  },
+  {
+    "description": "Dataset anonimizado de mensagens de golpe brasileiras + análise reproduzível dos padrões linguísticos (frequência de termos, padrões por tipo de golpe, evolução temporal)",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/golpes-texto",
+    "language": "Python",
+    "name": "golpes-texto",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-10T05:39:44Z"
+  },
+  {
+    "description": "A carteira como campo 3D de partículas (tamanho = peso, cor = performance) + gráfico de precisão com candles e MM50/200 + simulador de crescimento de R$ 10 mil. Dados de exemplo.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/pulso-financeiro",
+    "language": "TypeScript",
+    "name": "pulso-financeiro",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-10T05:38:38Z"
+  },
+  {
+    "description": "Rede Labirinto — puzzle de roteamento em pt-BR: conecte a origem ao destino desviando de nós comprometidos e aprenda redes jogando. 100% local, sem conta.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/rede-labirinto",
+    "language": "TypeScript",
+    "name": "rede-labirinto",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-10T05:36:05Z"
+  },
+  {
+    "description": "Checklist de regularização + simulador do custo pós-exclusão do Simples Nacional para o MEI notificado pela Receita Federal (404.368 MEIs em 2026). Tudo local e offline, em pt-BR. PWA.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/exclusao-simples",
+    "language": "TypeScript",
+    "name": "exclusao-simples",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-10T05:34:48Z"
+  },
+  {
+    "description": "Auditoria de consentimentos OAuth em pt-BR — descubra apps esquecidos com acesso à sua conta e revogue em 1 clique, 100% local",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/consent-guard",
+    "language": "TypeScript",
+    "name": "consent-guard",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-09T08:23:22Z"
+  },
+  {
+    "description": "Auditoria local de workflows GitHub Actions em pt-BR, com correção em 1 clique — nada sai da sua máquina",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/ci-guardiao",
+    "language": "Rust",
+    "name": "ci-guardiao",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-09T06:34:23Z"
+  },
+  {
+    "description": "Controle de estoque multi-loja com alerta de mínimo no WhatsApp — a loja descobre a falta antes de perder a venda.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/estoque-zero",
+    "language": "TypeScript",
+    "name": "estoque-zero",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-09T06:15:26Z"
+  },
+  {
+    "description": "Simulador da faixa de multa da LGPD (Res. CD/ANPD 4/2023) com a projeção da minuta CP 02/2026 — PWA 100% local e offline",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/dosimetria-lgpd",
+    "language": "TypeScript",
+    "name": "dosimetria-lgpd",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-09T06:06:41Z"
+  },
+  {
+    "description": "Jogo educativo em pt-BR: treine ouvido e olho contra voz clonada e vídeo falso com casos brasileiros reais",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/deepfake-detetive",
+    "language": "TypeScript",
+    "name": "deepfake-detetive",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-09T05:58:44Z"
+  },
+  {
+    "description": "Análise reproduzível das fraudes no Pix com dados públicos do Banco Central do Brasil (DuckDB + Polars)",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/pix-fraude-dados",
+    "language": "Python",
+    "name": "pix-fraude-dados",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-09T05:48:53Z"
+  },
+  {
+    "description": "API minima de assinatura de PDF auto-hospedada (PAdES basica), com verificacao e painel de demonstracao. Sem conta, sem nuvem, sem custo.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/pdf-assina",
+    "language": "TypeScript",
+    "name": "pdf-assina",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-09T05:42:45Z"
+  },
+  {
+    "description": "Gêmeo digital 3D de energia e ocupação — altura e cor dos prédios mostram consumo e ocupação, com ciclo dia/noite e slider de 24h. Dados de exemplo.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/cidade-3d",
+    "language": "TypeScript",
+    "name": "cidade-3d",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-09T05:42:03Z"
+  },
+  {
+    "description": "Dose de ruído ocupacional + relatório NR-15 (ESP32 + MQTT + painel, com simulador sem hardware)",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/ruido-nr15",
+    "language": "TypeScript",
+    "name": "ruido-nr15",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-09T05:21:41Z"
+  },
+  {
+    "description": "Servidor MCP da reforma tributária — dados versionados, com fonte e data em cada resposta, para agentes de IA brasileiros.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/reforma-mcp",
+    "language": "TypeScript",
+    "name": "reforma-mcp",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-09T05:18:10Z"
+  },
+  {
+    "description": "Validador offline de XML de NF-e/NFC-e — grupo IBS/CBS, CST e cClassTrib (NT 2025.002)",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/nota-certa",
+    "language": "TypeScript",
+    "name": "nota-certa",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-08T11:03:17Z"
+  },
+  {
+    "description": "Mistério policial resolvido com SQL — aprenda SQL investigando, em pt-BR",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/sql-misterio",
+    "language": "TypeScript",
+    "name": "sql-misterio",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-08T08:59:14Z"
+  },
+  {
+    "description": "Torre de controle de operações em tempo real — KPIs, eventos ao vivo, radar de anomalias e globo 3D",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/radar-vivo",
+    "language": "TypeScript",
+    "name": "radar-vivo",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-08T08:54:37Z"
+  },
+  {
+    "description": "Servidor MCP que lê, resume e explica logs — diagnóstico de erro para agentes de IA, em pt-BR",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/logs-mcp",
+    "language": "TypeScript",
+    "name": "logs-mcp",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-08T08:35:09Z"
+  },
+  {
+    "description": "Simulador de caixa com split payment — gap de capital de giro dia a dia, por meio de pagamento e fase (2027)",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/caixa-split",
+    "language": "TypeScript",
+    "name": "caixa-split",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-08T08:32:59Z"
+  },
+  {
+    "description": "Monitor de consumo por tomada — caçe o standby e veja a economia em R$ (com simulador sem hardware)",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/energia-fantasma",
+    "language": "TypeScript",
+    "name": "energia-fantasma",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-08T08:19:23Z"
+  },
+  {
+    "description": "Gerador de orçamento instantâneo para prestadores — itens, PDF, WhatsApp, offline (PWA)",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/orcamento-express",
+    "language": "TypeScript",
+    "name": "orcamento-express",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-08T08:05:28Z"
+  },
+  {
+    "description": "Fluxo de dinheiro como Sankey 3D + scrollytelling — percorra a receita até o lucro",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/sankey-vivo",
+    "language": "TypeScript",
+    "name": "sankey-vivo",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-08T08:02:01Z"
+  },
+  {
+    "description": "Automação de avaliação pós-serviço — cliente feliz vai para o Google, insatisfeito vai para o canal privado",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/avaliacao-google",
+    "language": "TypeScript",
+    "name": "avaliacao-google",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-08T07:59:40Z"
+  },
+  {
+    "description": "Vigia de preços de concorrente com alerta no WhatsApp — auto-hospedado",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/preco-vigia",
+    "language": "TypeScript",
+    "name": "preco-vigia",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-08T07:58:05Z"
+  },
+  {
+    "description": "Notas sensíveis criptografadas — só no seu computador, multiplataforma",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/notas-blindadas",
+    "language": "TypeScript",
+    "name": "notas-blindadas",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-07T11:41:35Z"
+  },
+  {
+    "description": "Scanner de segurança para servidores MCP — audite antes de conectar seu agente",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/mcp-guard",
+    "language": "TypeScript",
+    "name": "mcp-guard",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-07T11:23:47Z"
+  },
+  {
+    "description": "Servidor MCP de LGPD — artigos, prazos e sanções com fonte e data",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/lgpd-mcp",
+    "language": "TypeScript",
+    "name": "lgpd-mcp",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-07T10:57:01Z"
+  },
+  {
+    "description": "Jogo de treino anti-golpe em pt-BR — aprenda a reconhecer fraude jogando",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/phishing-sim",
+    "language": "TypeScript",
+    "name": "phishing-sim",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-07T10:55:35Z"
+  },
+  {
+    "description": "Saúde financeira e fiscal do MEI em um lugar só — DAS, dívidas, teto e caixa",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/mei-no-azul",
+    "language": "TypeScript",
+    "name": "mei-no-azul",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-07T10:55:16Z"
+  },
+  {
+    "description": "Radar de Shadow AI — descubra quais ferramentas de IA Aplicada sua empresa usa, sem sair da máquina",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/shadow-ai-radar",
+    "language": "TypeScript",
+    "name": "shadow-ai-radar",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-07T10:51:27Z"
+  },
+  {
+    "description": "DAS do MEI em dia — situação, vencimentos e risco de exclusão, offline",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/das-mei",
+    "language": "TypeScript",
+    "name": "das-mei",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-07T10:50:56Z"
+  },
+  {
+    "description": "Fila de tarefas em segundo plano + painel — retentativas e DLQ num binário só",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/fila-tarefas",
+    "language": "TypeScript",
+    "name": "fila-tarefas",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-07T10:48:21Z"
+  },
+  {
+    "description": "Protetor contra golpes para leigos — cola o link ou a mensagem e descobre se é golpe, em linguagem simples",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/checa-golpe",
+    "language": "TypeScript",
+    "name": "checa-golpe",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-07T09:50:37Z"
+  },
+  {
+    "description": "Chico Aí — marketplace local de Francisco Dumont/MG: PWA online com catálogo, pedidos por Pix, Mercado Pago ou na entrega. Back-end Supabase (Auth + RLS + Edge Functions).",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/chico-ai",
+    "language": "TypeScript",
+    "name": "chico-ai",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-06T15:37:56Z"
+  },
+  {
+    "description": "Mapa 3D vivo de operações logísticas em tempo real — entregas, rotas, centros de distribuição e cargas atualizando. No nível do WareTrack.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/mapa-vivo",
+    "language": "TypeScript",
+    "name": "mapa-vivo",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-06T11:41:38Z"
+  },
+  {
+    "description": "Radar de risco LGPD/cibersegurança — galáxia 3D navegável de sistemas, fluxos de dados e achados. Dashboard imersivo.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/lgpd-radar",
+    "language": "JavaScript",
+    "name": "lgpd-radar",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-06T11:41:37Z"
+  },
+  {
+    "description": "Reprecifique o catálogo inteiro para a reforma tributária (2027–2033) — preço novo por item com margem preservada, ano a ano, offline. Simulador informativo.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/repreco-27",
+    "language": "TypeScript",
+    "name": "repreco-27",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-06T11:41:36Z"
+  },
+  {
+    "description": "Servidor MCP com dados públicos brasileiros — CEP, CNPJ, feriados e câmbio (BCB). Local, gratuito e aberto.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/brasil-mcp",
+    "language": "TypeScript",
+    "name": "brasil-mcp",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-06T11:41:35Z"
+  },
+  {
+    "description": "Canal de pedido do titular (LGPD) no WhatsApp — ticket, SLA de 15 dias, repasse por webhook e trilha de auditoria. Sem base de titulares.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/titular-direto",
+    "language": "TypeScript",
+    "name": "titular-direto",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-06T11:41:34Z"
+  },
+  {
+    "description": "Detecção de vazamento de GLP e corte automático do gás + alerta — ESP32, MQTT, painel e simulador sem hardware. Auxílio de segurança (não certificado).",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/gas-seguro",
+    "language": "TypeScript",
+    "name": "gas-seguro",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-06T11:41:33Z"
+  },
+  {
+    "description": "Cobrança Pix com lembrete automático no WhatsApp para MEI — QR Pix, régua de lembretes, portal do cliente, confirmação manual. Gratuito e auto-hospedado.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/cobra-pix",
+    "language": "TypeScript",
+    "name": "cobra-pix",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-06T11:41:32Z"
+  },
+  {
+    "description": "Treine resposta a incidente com o relógio legal da LGPD — 72 horas, ANPD, titulares, preservação de evidência. Jogo em pt-BR.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/brecha-72h",
+    "language": "TypeScript",
+    "name": "brecha-72h",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-06T11:41:31Z"
+  },
+  {
+    "description": "Mock local de Pix — cobrança, BR Code, webhook assinado com retry e DLQ, cenários determinísticos. Sem conta em PSP, sem dinheiro real.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/pix-mock",
+    "language": "TypeScript",
+    "name": "pix-mock",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-06T11:41:30Z"
+  },
+  {
+    "description": "Pegue a chave vazada antes do push — escaneia pastas e histórico Git, verifica se a chave está viva e corrige em 1 clique. Desktop (Tauri).",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/guarda-segredos",
+    "language": "Rust",
+    "name": "guarda-segredos",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-06T11:41:29Z"
+  },
+  {
+    "description": "Preço certo por porção para quem vende comida de casa — custo exato, margem e preço sugerido, offline, em pt-BR. PWA.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/preco-certo",
+    "language": "TypeScript",
+    "name": "preco-certo",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-06T11:41:28Z"
+  },
+  {
+    "description": "Sistema de reconhecimento facial com Flask e face_recognition: cadastro e autenticação por biometria facial, painel administrativo, controle de acesso e logs, com segurança e privacidade (LGPD) para dados biométricos.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/sistema-reconhecimento-facial",
+    "language": "Python",
+    "name": "sistema-reconhecimento-facial",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-06T11:18:04Z"
+  },
+  {
+    "description": "Site institucional da L'Afaiat — confecção private label de moda feminina (Jundiaí-SP): páginas institucionais, blog, portfólio, formulários de contato e candidatura, publicado no GitHub Pages.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/site-lafaiat",
+    "language": "HTML",
+    "name": "site-lafaiat",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-06T10:44:14Z"
+  },
+  {
+    "description": "Análise do mercado de TI com web scraping e IA: coleta vagas de emprego, extrai tecnologias e níveis de senioridade, e apresenta um dashboard interativo (Streamlit) com tendências, habilidades em alta e visualizações.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/talent-pulse-ai",
+    "language": "Python",
+    "name": "talent-pulse-ai",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-06T10:44:12Z"
+  },
+  {
+    "description": "Bot de trading para Binance (BTC/USDT) com Deep Learning (LSTM): previsão de preços, gestão completa de posição com stop-loss e take-profit, dimensionamento por risco, modo simulação e testnet, alertas via Telegram e testes automatizados.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/meu-bot-de-trading",
+    "language": "Python",
+    "name": "meu-bot-de-trading",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-06T10:44:11Z"
+  },
+  {
+    "description": "Perfil GitHub de Manoel Victor Duarte (m@noelvictor), fundador da Armadaine. README com stack completa (IA Aplicada, Dados, Cloud, Cybersecurity e Engenharia de Software), portfólio dinâmico e card de linguagens, atualizados todos os dias por GitHub Actions.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/ManoelVictorD",
+    "language": "Python",
+    "name": "ManoelVictorD",
+    "stargazers_count": 1,
+    "updated_at": "2026-12-06T10:44:10Z"
+  },
+  {
+    "description": "Portfólio vivo de Manoel Victor Duarte: site estático elegante e moderno que exibe os projetos em destaque e lista todos os repositórios automaticamente a partir da API do GitHub, com busca, filtros por categoria e terminal interativo.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/meu-portfolio",
+    "language": "JavaScript",
+    "name": "meu-portfolio",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-06T10:44:10Z"
+  }
+]

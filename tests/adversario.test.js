@@ -1,8 +1,10 @@
 /* ============================================================
    Teste adversário — meu-portfolio (jsdom)
    A21, baseline v2.3. O adversário aqui é o DADO: a lista de
-   repositórios vem da API pública do GitHub (qualquer pessoa pode
-   criar um repo com nome/descrição/URL hostis) e do localStorage
+   repositórios vem do snapshot local data/repos.json (gerado da
+   API pública do GitHub — qualquer pessoa pode criar um repo com
+   nome/descrição/URL hostis, e o conteúdo vai parar no snapshot)
+   e do localStorage
    (qualquer script na origem — ou o próprio usuário — pode gravar
    um cache envenenado). Cada vetor prova que o dado hostil vira
    TEXTO na página, nunca HTML executável, e que o cache envenenado
@@ -20,18 +22,10 @@ const RAIZ = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
 const scriptJs = fs.readFileSync(path.join(RAIZ, 'script.js'), 'utf8');
 
-function hostDe(url) {
-    try {
-        return new URL(String(url)).hostname;
-    } catch {
-        return null;
-    }
-}
-
-/* Monta o DOM com o script.js real. `reposApi` é o payload que a
-   API (simulada) devolve; `falhaApi` simula a API fora do ar;
-   `cacheRepos` semeia o localStorage antes do script rodar. */
-function montar({ reposApi = [], falhaApi = false, cacheRepos } = {}) {
+/* Monta o DOM com o script.js real. `reposSnapshot` é o payload que
+   o snapshot (simulado) devolve; `falhaDados` simula o snapshot fora
+   do ar; `cacheRepos` semeia o localStorage antes do script rodar. */
+function montar({ reposSnapshot = [], falhaDados = false, cacheRepos } = {}) {
     const erros = [];
     const chamadasFetch = [];
     const virtualConsole = new VirtualConsole();
@@ -61,14 +55,14 @@ function montar({ reposApi = [], falhaApi = false, cacheRepos } = {}) {
             window.fetch = (url) => {
                 const alvo = String(url);
                 chamadasFetch.push(alvo);
-                if (hostDe(alvo) === 'api.github.com') {
-                    if (falhaApi) {
-                        return Promise.reject(new Error('GitHub API indisponível (simulada)'));
+                if (alvo.includes('data/repos.json')) {
+                    if (falhaDados) {
+                        return Promise.reject(new Error('Snapshot indisponível (simulado)'));
                     }
                     return Promise.resolve({
                         ok: true,
                         status: 200,
-                        json: async () => reposApi
+                        json: async () => reposSnapshot
                     });
                 }
                 return Promise.reject(new Error('fetch não mockado: ' + alvo));
@@ -105,7 +99,7 @@ function afirmar(condicao, mensagem) {
 }
 
 /* ============================================================
-   XSS via dados da API: payload vira texto, nunca elemento
+   XSS via dados do snapshot: payload vira texto, nunca elemento
    ============================================================ */
 
 const REPO_XSS = {
@@ -118,8 +112,8 @@ const REPO_XSS = {
     updated_at: '2026-01-02T10:00:00Z'
 };
 
-teste('api hostil: payload XSS no nome/descrição/linguagem vira texto literal', async () => {
-    const { document, erros } = montar({ reposApi: [REPO_XSS] });
+teste('snapshot hostil: payload XSS no nome/descrição/linguagem vira texto literal', async () => {
+    const { document, erros } = montar({ reposSnapshot: [REPO_XSS] });
     await esperar();
     const cards = document.querySelectorAll('#grade-todos .projeto-card');
     afirmar(cards.length === 1, `esperava 1 card, achei ${cards.length}`);
@@ -141,11 +135,11 @@ teste('api hostil: payload XSS no nome/descrição/linguagem vira texto literal'
     afirmar(erros.length === 0, `erros de JS: ${erros.map(String).join(' | ')}`);
 });
 
-teste('api hostil: o mesmo payload nos destaques também vira texto', async () => {
-    const { document } = montar({ reposApi: [REPO_XSS] });
+teste('snapshot hostil: o mesmo payload nos destaques também vira texto', async () => {
+    const { document } = montar({ reposSnapshot: [REPO_XSS] });
     await esperar();
     const cards = document.querySelectorAll('#grade-destaque .projeto-card');
-    // Destaques = repo da API + e-book fixo.
+    // Destaques = repo do snapshot + e-book fixo.
     afirmar(cards.length === 2, `esperava 2 cards em destaque, achei ${cards.length}`);
     afirmar(cards[0].querySelector('h3').textContent === REPO_XSS.name, 'nome hostil não aparece literal no destaque');
     afirmar(!cards[0].querySelector('img'), 'um <img> foi criado pelo payload no destaque');
@@ -157,7 +151,7 @@ teste('api hostil: o mesmo payload nos destaques também vira texto', async () =
    rel noopener (anti-tabnabbing).
    ============================================================ */
 
-teste('api hostil: javascript:/data:/protocol-relative viram link do perfil', async () => {
+teste('snapshot hostil: javascript:/data:/protocol-relative viram link do perfil', async () => {
     const hostis = [
         'javascript:alert(1)',
         'JaVaScRiPt:alert(1)',
@@ -179,7 +173,7 @@ teste('api hostil: javascript:/data:/protocol-relative viram link do perfil', as
         html_url: url,
         updated_at: '2026-01-0' + (i + 1) + 'T10:00:00Z'
     }));
-    const { document } = montar({ reposApi: repos });
+    const { document } = montar({ reposSnapshot: repos });
     await esperar();
     const links = document.querySelectorAll('#grade-todos .projeto-link');
     afirmar(links.length === hostis.length, `esperava ${hostis.length} links, achei ${links.length}`);
@@ -192,8 +186,8 @@ teste('api hostil: javascript:/data:/protocol-relative viram link do perfil', as
     });
 });
 
-teste('api hostil: https:// externo é permitido (documentado) mas com noopener', async () => {
-    const { document } = montar({ reposApi: [{
+teste('snapshot hostil: https:// externo é permitido (documentado) mas com noopener', async () => {
+    const { document } = montar({ reposSnapshot: [{
         name: 'repo-externo', description: 'd', language: 'Python',
         stargazers_count: 0, fork: false,
         html_url: 'https://evil.com/phishing', updated_at: '2026-01-02T10:00:00Z'
@@ -208,10 +202,10 @@ teste('api hostil: https:// externo é permitido (documentado) mas com noopener'
 });
 
 /* ============================================================
-   Tipos hostis nos campos da API: nada derruba a renderização
+   Tipos hostis nos campos do snapshot: nada derruba a renderização
    ============================================================ */
 
-teste('api hostil: campos com tipos errados não quebram a grade', async () => {
+teste('snapshot hostil: campos com tipos errados não quebram a grade', async () => {
     const repos = [
         { name: 12345, description: { a: 1 }, language: ['Python'], stargazers_count: '99', fork: false, html_url: 'https://github.com/ManoelVictorD/r1', updated_at: 'não-é-data' },
         { name: null, description: 0, language: null, stargazers_count: -3, fork: false, html_url: 'https://github.com/ManoelVictorD/r2', updated_at: null },
@@ -220,7 +214,7 @@ teste('api hostil: campos com tipos errados não quebram a grade', async () => {
         'texto',
         { name: 'repo-valido', description: 'ok', language: 'Python', stargazers_count: 1, fork: false, html_url: 'https://github.com/ManoelVictorD/r3', updated_at: '2026-01-03T10:00:00Z' }
     ];
-    const { document, erros } = montar({ reposApi: repos });
+    const { document, erros } = montar({ reposSnapshot: repos });
     await esperar();
     const nomes = nomesCards(document, '#grade-todos');
     afirmar(nomes.includes('repo-valido'), `repo válido sumiu com os hostis: ${nomes.join(', ')}`);
@@ -229,8 +223,8 @@ teste('api hostil: campos com tipos errados não quebram a grade', async () => {
     afirmar(erros.length === 0, `erros de JS com tipos hostis: ${erros.map(String).join(' | ')}`);
 });
 
-teste('api hostil: fork como string "false" é filtrado (truthy) — documentado', async () => {
-    const { document } = montar({ reposApi: [{
+teste('snapshot hostil: fork como string "false" é filtrado (truthy) — documentado', async () => {
+    const { document } = montar({ reposSnapshot: [{
         name: 'repo-string-fork', description: 'd', language: 'Python',
         stargazers_count: 0, fork: 'false', html_url: 'https://github.com/ManoelVictorD/r', updated_at: '2026-01-02T10:00:00Z'
     }] });
@@ -238,9 +232,9 @@ teste('api hostil: fork como string "false" é filtrado (truthy) — documentado
     afirmar(!nomesCards(document, '#grade-todos').includes('repo-string-fork'), 'fork "false" (string) apareceu na lista — o filtro usa truthiness, não === true');
 });
 
-teste('api hostil: string gigante (100k chars) renderiza sem travar', async () => {
+teste('snapshot hostil: string gigante (100k chars) renderiza sem travar', async () => {
     const gigante = 'A'.repeat(100_000);
-    const { document, erros } = montar({ reposApi: [{
+    const { document, erros } = montar({ reposSnapshot: [{
         name: gigante, description: gigante, language: 'Python',
         stargazers_count: 0, fork: false, html_url: 'https://github.com/ManoelVictorD/r', updated_at: '2026-01-02T10:00:00Z'
     }] });
@@ -274,24 +268,24 @@ teste('cache hostil: __proto__ no repo não polui Object.prototype', async () =>
     afirmar(erros.length === 0, `erros de JS com __proto__: ${erros.map(String).join(' | ')}`);
 });
 
-teste('cache hostil: repos não-array é ignorado e a API é usada', async () => {
+teste('cache hostil: repos não-array é ignorado e o snapshot é usado', async () => {
     const { document, chamadasFetch } = montar({
-        reposApi: [{ name: 'repo-api', description: 'd', language: 'Python', stargazers_count: 0, fork: false, html_url: 'https://github.com/ManoelVictorD/r', updated_at: '2026-01-02T10:00:00Z' }],
+        reposSnapshot: [{ name: 'repo-snapshot', description: 'd', language: 'Python', stargazers_count: 0, fork: false, html_url: 'https://github.com/ManoelVictorD/r', updated_at: '2026-01-02T10:00:00Z' }],
         cacheRepos: JSON.stringify({ salvoEm: Date.now(), repos: 'não-é-array' })
     });
     await esperar();
-    afirmar(chamadasFetch.some((u) => hostDe(u) === 'api.github.com'), 'API não foi chamada com repos não-array no cache');
-    afirmar(nomesCards(document, '#grade-todos').includes('repo-api'), 'repo da API não renderizou');
+    afirmar(chamadasFetch.some((u) => String(u).includes('data/repos.json')), 'snapshot não foi buscado com repos não-array no cache');
+    afirmar(nomesCards(document, '#grade-todos').includes('repo-snapshot'), 'repo do snapshot não renderizou');
 });
 
-teste('cache hostil: salvoEm com tipo errado é ignorado e a API é usada', async () => {
+teste('cache hostil: salvoEm com tipo errado é ignorado e o snapshot é usado', async () => {
     const { document, chamadasFetch } = montar({
-        reposApi: [{ name: 'repo-api', description: 'd', language: 'Python', stargazers_count: 0, fork: false, html_url: 'https://github.com/ManoelVictorD/r', updated_at: '2026-01-02T10:00:00Z' }],
+        reposSnapshot: [{ name: 'repo-snapshot', description: 'd', language: 'Python', stargazers_count: 0, fork: false, html_url: 'https://github.com/ManoelVictorD/r', updated_at: '2026-01-02T10:00:00Z' }],
         cacheRepos: JSON.stringify({ salvoEm: 'agora', repos: [] })
     });
     await esperar();
-    afirmar(chamadasFetch.some((u) => hostDe(u) === 'api.github.com'), 'API não foi chamada com salvoEm inválido');
-    afirmar(nomesCards(document, '#grade-todos').includes('repo-api'), 'repo da API não renderizou');
+    afirmar(chamadasFetch.some((u) => String(u).includes('data/repos.json')), 'snapshot não foi buscado com salvoEm inválido');
+    afirmar(nomesCards(document, '#grade-todos').includes('repo-snapshot'), 'repo do snapshot não renderizou');
 });
 
 teste('cache hostil: entradas null/número/texto no cache fresco não quebram nada', async () => {
@@ -303,19 +297,19 @@ teste('cache hostil: entradas null/número/texto no cache fresco não quebram na
     });
     await esperar();
     afirmar(nomesCards(document, '#grade-todos').includes('repo-cache'), 'repo válido do cache não renderizou');
-    afirmar(!chamadasFetch.some((u) => hostDe(u) === 'api.github.com'), 'cache fresco não deveria chamar a API');
+    afirmar(!chamadasFetch.some((u) => String(u).includes('data/repos.json')), 'cache fresco não deveria buscar o snapshot');
     afirmar(erros.length === 0, `erros de JS com entradas hostis no cache: ${erros.map(String).join(' | ')}`);
 });
 
-teste('cache hostil: cache expirado com XSS + API fora renderiza como texto + aviso', async () => {
+teste('cache hostil: cache expirado com XSS + snapshot fora renderiza como texto + aviso', async () => {
     const seteHorasAtras = Date.now() - 7 * 60 * 60 * 1000;
     const { document, erros } = montar({
-        falhaApi: true,
+        falhaDados: true,
         cacheRepos: cacheValido([REPO_XSS], seteHorasAtras)
     });
     await esperar();
     const cards = document.querySelectorAll('#grade-todos .projeto-card');
-    afirmar(cards.length === 1, 'cache expirado não foi usado com a API fora');
+    afirmar(cards.length === 1, 'cache expirado não foi usado com o snapshot fora');
     afirmar(cards[0].querySelector('h3').textContent === REPO_XSS.name, 'payload do cache expirado não virou texto');
     afirmar(!cards[0].querySelector('img'), 'um <img> foi criado pelo payload do cache');
     const estado = document.getElementById('estado-todos');
@@ -328,7 +322,7 @@ teste('cache hostil: cache expirado com XSS + API fora renderiza como texto + av
    ============================================================ */
 
 teste('busca hostil: digitar <script> no campo só filtra, sem executar nada', async () => {
-    const { document, window, erros } = montar({ reposApi: [{
+    const { document, window, erros } = montar({ reposSnapshot: [{
         name: 'TalentPulseAI', description: 'Dashboard', language: 'Python',
         stargazers_count: 1, fork: false, html_url: 'https://github.com/ManoelVictorD/r', updated_at: '2026-01-02T10:00:00Z'
     }] });

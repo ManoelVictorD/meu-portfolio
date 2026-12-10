@@ -12,15 +12,15 @@ Visitante
    ▼
 index.html ──► style.css (identidade + layout)
    │            script.js (interações + dados)
-   │                ├─► projects.json ......... destaques (curadoria)
-   │                └─► api.github.com ........ lista ao vivo (sem chave)
+   │                └─► data/repos.json ...... destaques + lista ao vivo
+   │                     (snapshot local, gerado da API do GitHub)
    └─► favicon.svg, img/background.jpg
 ```
 
-Tudo o que o visitante vê é arquivo estático servido pelo GitHub Pages. As
-duas únicas requisições de dados acontecem no navegador, em tempo de execução
-(`fetch` em `script.js`); se falharem, o site continua inteiro — só as seções
-de projetos mostram uma nota honesta (ver "Resiliência").
+Tudo o que o visitante vê é arquivo estático servido pelo GitHub Pages. A
+única requisição de dados acontece no navegador, em tempo de execução
+(`fetch` do snapshot em `script.js`); se falhar, o site continua inteiro
+— só as seções de projetos mostram uma nota honesta (ver "Resiliência").
 
 ## Estrutura de arquivos
 
@@ -28,11 +28,14 @@ de projetos mostram uma nota honesta (ver "Resiliência").
 |---|---|
 | `index.html` (304 linhas) | Estrutura e conteúdo. Seções: hero (`#home`), Sobre (`#sobre`), Projetos (`#projetos`), Todos os Projetos (`#todos-projetos`), Serviços (`#servicos`), Contato (`#contato`). Grades de projetos vazias no HTML — são preenchidas por JS. |
 | `style.css` (1.321 linhas) | Toda a apresentação. Variáveis CSS, grid responsivo, animações, `prefers-reduced-motion`, menu mobile. |
-| `script.js` (798 linhas) | Todas as interações + carregamento dos projetos. IIFE, `'use strict'`, sem framework. |
-| `projects.json` | Projetos em destaque (curadoria). Ver abaixo. |
+| `script.js` (1.137 linhas) | Todas as interações + carregamento dos projetos. IIFE, `'use strict'`, sem framework. |
+| `data/repos.json` | Snapshot da lista de repositórios (gerado de `scripts/atualizar-repos.py`). Ver abaixo. |
+| `scripts/atualizar-repos.py` | Gera `data/repos.json` a partir da API pública do GitHub (só stdlib). |
+| `.github/workflows/atualizar-repos.yml` | Regenera o snapshot todo dia (07:00 -03) + manual (`workflow_dispatch`). |
+| `projects.json` | Referência antiga de destaques — NÃO é lido em runtime desde 2026-12-06. |
 | `favicon.svg` | Monograma "M" (navy + teal). |
 | `img/background.jpg` | Foto de Manoel Victor Duarte, usada na seção Sobre. |
-| `tests/dom.test.js` | Suite jsdom (36 testes): caminho ao vivo, fallback, cache da API (P3-11), busca/filtro, menu, terminal, spotlight. Roda com `npm test`. |
+| `tests/dom.test.js` | Suite jsdom (36 testes): caminho ao vivo, fallback, cache do snapshot (P3-11), busca/filtro, menu, terminal, spotlight. Roda com `npm test`. |
 | `tests/nojs.test.js` | 11 checagens com JS desligado (correção F-01). Roda com `npm run test:nojs`. |
 | `docs/architecture.md` | Este documento. |
 | `.github/workflows/ci.yml` | CI: testes jsdom, `node --check`, lychee, html-validate, Lighthouse, CodeQL, gitleaks. |
@@ -40,29 +43,34 @@ de projetos mostram uma nota honesta (ver "Resiliência").
 
 ## O portfólio vivo: duas fontes de projetos
 
-### 1. Destaques — `projects.json` (curadoria)
+### 1. Destaques — snapshot local (automático)
 
-Array `projetos` com 5 objetos hoje (Bot de Trading LSTM, TalentPulseAI,
-Sistema de Reconhecimento Facial, Site Lafaiat, e-book "IA — O Futuro é
-Agora"). Cada objeto tem: `id`, `titulo`, `categoria` (`ia-dados` | `web` |
-`publicacoes`), `categoriaRotulo`, `descricao`, `tecnologias`, `url`,
-`rotuloLink` e `tipo` (`github` | `publicacao`).
+Os destaques são os repositórios públicos mais atualizados do snapshot
+`data/repos.json` + o e-book fixo (`EBOOK_DESTAQUE` em `script.js`).
+Não há curadoria manual: o `projects.json` antigo segue no repositório
+como referência, mas **não é lido em runtime** desde 2026-12-06. O
+`script.js` (`carregarDestaque()`) lê o snapshot, renderiza os cards
+com `createElement`/`textContent` e aplica busca + filtro. A categoria
+de cada card é derivada da linguagem (Python/Jupyter/R → "IA & Dados",
+o resto → "Web"); o e-book é a única categoria "Publicações".
 
-**Adicionar um projeto em destaque = adicionar um objeto ao JSON.** O HTML
-nunca é reescrito para isso. O `script.js` (`carregarDestaque()`) busca o
-JSON, renderiza os cards com `createElement`/`textContent` e aplica busca +
-filtro. Se for criada uma categoria nova, também é preciso adicionar um botão
-de filtro correspondente em `index.html` (ver README).
+### 2. Todos os Projetos — snapshot local (`data/repos.json`)
 
-### 2. Todos os Projetos — API pública do GitHub (ao vivo)
+O snapshot é gerado por `scripts/atualizar-repos.py` a partir da API
+pública do GitHub (`GET /users/ManoelVictorD/repos?per_page=100&sort=updated`,
+com o token do GitHub Actions) e regenerado todo dia às 07:00 -03 pelo
+workflow `.github/workflows/atualizar-repos.yml` (ou manual, via
+`workflow_dispatch`). O `script.js` (`carregarTodos()`) lê o arquivo
+local — **no máximo 1 requisição por visita, zero quando há cache
+fresco** de até 6 h em `localStorage` (chave `portfolio:repos:v1`).
 
-`GET https://api.github.com/users/ManoelVictorD/repos?per_page=100&sort=updated`
-(`script.js`, `carregarTodos()`), no máximo 1 requisição por visita —
-zero quando há cache fresco — **sem autenticação, sem chave, sem
-custo**. Limite da API sem autenticação: **60 requisições/hora por
-IP** — suficiente para um portfólio, e o fallback cobre o estouro
-do limite. Cache (P3-11): a resposta fica em `localStorage`
-(chave `portfolio:repos:v1`) por 6 h; com a API fora e o cache
+**Por que snapshot e não a API ao vivo (A39, 2026-12-10):** a API sem
+autenticação tem limite de 60 req/h por IP; com o limite esgotado ela
+devolve 403 e o Chrome registra "Failed to load resource" no console —
+e nenhum tratamento de erro em JS suprime essa entrada. O arquivo
+local (mesma origem) nunca dá 403, então o console fica silencioso
+(zero mensagens, como a baseline A39 exige). Cache (P3-11): o snapshot
+lido fica em `localStorage` por 6 h; com o snapshot fora e o cache
 expirado, a cópia em cache é exibida com aviso de que pode estar
 desatualizada.
 
@@ -78,16 +86,16 @@ ponto colorido (cores oficiais do linguist, mapa `CORES_LINGUAGEM`), estrelas
 (só quando `> 0`) e data da última atualização em pt-BR. A linha "Última
 atividade no GitHub" mostra a data do repositório mais atualizado da lista.
 
-Um repositório público novo aparece sozinho nessa seção — sem editar o site.
+Um repositório público novo aparece sozinho nessa seção — sem editar o site
+(no máximo 1 dia depois de criado, na atualização diária do snapshot).
 
 ### Resiliência (fallback honesto)
 
 Os dois `fetch` usam `fetchComTimeout()` (`AbortController`, 8 s). Se
-`projects.json` falhar, a grade de destaques mostra uma nota com link para o
-GitHub; se a API falhar (offline, rate limit, erro HTTP), a seção "Todos os
-Projetos" mostra: *"Não foi possível carregar a lista ao vivo agora (GitHub
-indisponível ou limite de requisições). Os projetos em destaque acima
-continuam disponíveis."* — e 0 cards ao vivo. O resto do site nunca depende
+o snapshot falhar (arquivo ausente ou inválido), a seção "Todos os
+Projetos" mostra: *"Não foi possível carregar a lista de projetos agora
+(dados indisponíveis). Os projetos em destaque acima continuam
+disponíveis."* — e 0 cards ao vivo. O resto do site nunca depende
 dessas requisições. Nenhum erro técnico é exibido ao visitante.
 
 ## Interações (`script.js`)
@@ -106,7 +114,7 @@ dessas requisições. Nenhum erro técnico é exibido ao visitante.
   busca e filtra os projetos (`role="button"`, `tabindex`, teclado).
 - **Terminal (easter egg)** — tecla `` ` `` (ou `e.code === 'Backquote'`,
   para teclados ABNT2) ou botão no rodapé. Comandos: `help`, `projetos`
-  (lê a lista já carregada de `projects.json`), `sobre`, `servicos`,
+  (lê a lista já carregada do snapshot), `sobre`, `servicos`,
   `contato`, `github`, `linkedin`, `clear`, `sair`. Tem armadilha de foco
   (`role="dialog" aria-modal="true"`) e restaura o foco ao fechar.
 - **Spotlight do cursor** — brilho radial teal que segue o mouse (só com
@@ -125,16 +133,17 @@ dessas requisições. Nenhum erro técnico é exibido ao visitante.
 
 ## Segurança
 
-- **Renderização sem `innerHTML` com dados.** Tudo que vem de
-  `projects.json` ou da API do GitHub é renderizado via `createElement` /
+- **Renderização sem `innerHTML` com dados.** Tudo que vem do snapshot
+  local (`data/repos.json`) é renderizado via `createElement` /
   `textContent`. `eval` = 0, sem handlers inline.
 - **URLs validadas** — `urlSegura()` só aceita `https://`; qualquer outro
   valor cai para o perfil do GitHub.
 - **Links externos** — todo `target="_blank"` tem `rel="noopener"`, no HTML
   e no JS.
 - **Sem segredos.** O site não tem backend, não tem credencial e não envia
-  nada para lugar nenhum. A API do GitHub é chamada sem token (só o header
-  `Accept: application/vnd.github+json`). Ver `SECURITY.md`.
+  nada para lugar nenhum. A API do GitHub nunca é chamada pelo navegador
+  — ela só é chamada na geração do snapshot (workflow diário, com o
+  GITHUB_TOKEN do Actions). Ver `SECURITY.md`.
 - **Dependências externas** (todas HTTPS; SRI onde o CDN fornece):
   Typed.js 2.0.12 (único CDN em runtime). Fontes (Montserrat + Inter)
   são auto-hospedadas em `fonts/` e os ícones são SVG embutidos
