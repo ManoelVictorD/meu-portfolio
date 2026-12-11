@@ -1,6 +1,6 @@
-# Security Policy
+# Política de Segurança
 
-## Supported Versions
+## Versões suportadas
 
 | Version | Supported |
 | ------- | --------- |
@@ -11,7 +11,7 @@ O site é estático e publicado direto da branch `main` via GitHub Pages.
 Não há versões numeradas nem releases — a versão suportada é sempre o
 estado atual de `main`.
 
-## Reporting a Vulnerability
+## Reportar uma vulnerabilidade
 
 **Não abra uma issue pública para reportar uma vulnerabilidade.**
 
@@ -30,7 +30,7 @@ plano de correção informados na sequência. Correções de vulnerabilidades
 confirmadas são publicadas direto na `main` (o site vai ao ar no push) e o
 reporte é reconhecido publicamente, se o reporter quiser.
 
-## Scope
+## Escopo
 
 O que este repositório **é**:
 
