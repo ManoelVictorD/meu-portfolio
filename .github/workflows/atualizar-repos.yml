@@ -1,24 +1,24 @@
 # Atualizar snapshot da lista de repositórios (A39, 2026-12-10)
 #
 # O site NÃO chama a API do GitHub no navegador: a API sem autenticação
-# tem limite de 60 req/h por IP e, com o limite esgotado, devolve 403 —
-# e o Chrome registra "Failed to load resource" no console, o que reprova
-# o job "Console silencioso (A39)". A página lê o snapshot local
-# `data/repos.json` (mesma origem, nunca dá 403). Este workflow regenera
-# o snapshot todo dia com o GITHUB_TOKEN (limite de 5.000 req/h) e só
-# commita quando a lista muda de fato.
+# tem limite de 60 req/h por IP e, com o limite esgotado, devolve 403 — e o
+# Chrome registra "Failed to load resource" no console, o que reprova o job
+# "Console silencioso (A39)". A página lê o snapshot local
+# `data/repos.json` (mesma origem, nunca dá 403). Este workflow regenera o
+# snapshot todo dia com o GITHUB_TOKEN (limite de 5.000 req/h) e só commita
+# quando a lista muda de fato.
 #
-# Permissão contents: write — só este workflow precisa escrever no main
-# (o CI tem contents: read). Push direto ao main é permitido pela
-# proteção do branch (só status checks obrigatórios, sem PR obrigatório
-# e sem restrição de quem pode dar push); o push dispara o CI normal,
-# que verifica o snapshot novo como qualquer outro push.
-#
-# Segurança (zizmor artipacked): o checkout usa persist-credentials:
-# false — o GITHUB_TOKEN nunca é gravado no .git/config (um artefato
-# com .git/config vazaria a credencial). O push/pull usa um credential
-# helper passado por `-c` em cada comando (só em memória, nunca
-# persistido).
+# POR QUE VIA PR (2026-12-11, GH006): o push direto ao main com o
+# GITHUB_TOKEN é rejeitado — "GH006: Protected branch update failed ...
+# 14 of 14 required status checks are expected". A proteção do main exige
+# os 14 checks com strict: true e só isenta admins (enforce_admins: false);
+# o bot github-actions não é admin nem está na lista de bypass, então o
+# push direto nunca passa. A correção é abrir PR: o CI roda sobre o PR
+# (ci.yml tem on: pull_request e contém os 14 checks obrigatórios), o
+# workflow aguarda todos passarem e faz o merge com squash. Nenhuma mudança
+# na proteção do branch e nenhum segredo novo. O snapshot de 11/12 foi
+# atualizado via API com o PAT do Manoel (admin) no commit f4861175, após
+# o disparo manual falhar com GH006 (run 48801210363).
 name: Atualizar lista de repositórios
 
 on:
@@ -41,7 +41,8 @@ jobs:
     name: Regenerar data/repos.json
     runs-on: ubuntu-latest
     permissions:
-      contents: write # commita data/repos.json no main quando a lista muda
+      contents: write # push da branch do snapshot + merge do PR
+      pull-requests: write # criar o PR e fazer o merge
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -54,7 +55,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/atualizar-repos.py
 
-      - name: Commit e push se a lista mudou
+      - name: Commit, PR e merge se a lista mudou
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -62,12 +63,28 @@ jobs:
             echo "lista sem mudanças — nada para commitar"
             exit 0
           fi
+          BRANCH="atualizar-repos/$(date -u +%Y%m%d)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            git fetch origin "$BRANCH"
+            git checkout -B "$BRANCH" "origin/$BRANCH"
+          else
+            git checkout -B "$BRANCH"
+          fi
           git add data/repos.json
           git commit -m "chore: atualizar snapshot da lista de repositórios"
           # Helper de credencial só em memória (nunca gravado no .git/config):
           # o checkout usa persist-credentials: false, então cada comando
-          # remoto recebe o token por -c.
-          git -c credential.helper='!f() { echo username=x-access-token; echo password="$GH_TOKEN"; }; f' pull --rebase origin main
-          git -c credential.helper='!f() { echo username=x-access-token; echo password="$GH_TOKEN"; }; f' push origin main
+          # remoto recebe o token por -c. O push vai para uma branch nova
+          # (a proteção do main não se aplica a ela).
+          git -c credential.helper='!f() { echo username=x-access-token; echo password="$GH_TOKEN"; }; f' push origin "$BRANCH" --force-with-lease
+          PR=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number')
+          if [ -z "$PR" ] || [ "$PR" = "null" ]; then
+            PR=$(gh pr create --base main --head "$BRANCH" --title "chore: atualizar snapshot da lista de repositórios" --body "Snapshot gerado por scripts/atualizar-repos.py (workflow diário 'Atualizar lista de repositórios'). Só data/repos.json muda. Merge com squash após os 14 checks obrigatórios." --json number --jq '.number')
+          fi
+          echo "PR #$PR — aguardando os checks obrigatórios"
+          sleep 60
+          timeout 900 gh pr checks "$PR" --watch --interval 60
+          gh pr merge "$PR" --squash --delete-branch
+          echo "snapshot atualizado no main via PR #$PR"
