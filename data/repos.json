@@ -1,5 +1,95 @@
 [
   {
+    "description": "Revisor de contratos com agentes LangGraph: segmenta cláusulas, classifica riscos (CDC/CC), checkpoint humano obrigatório e relatório — demo em pt-BR.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/contrato-revisor",
+    "language": "Python",
+    "name": "contrato-revisor",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-11T08:21:10Z"
+  },
+  {
+    "description": "Uma API, todos os canais: e-mail, WhatsApp e Telegram, com fila, retentativas, DLQ e auditoria imutável — em pt-BR.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/notifica-hub",
+    "language": "Python",
+    "name": "notifica-hub",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-11T07:34:37Z"
+  },
+  {
+    "description": "Diagnóstico de prontidão CBS/IBS para 01/01/2027: checklist por área, nota 0–100, plano de ação, calendário 2027 e simulador de preço. Tudo local, em pt-BR.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/cbs-pronto",
+    "language": "JavaScript",
+    "name": "cbs-pronto",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-11T07:19:31Z"
+  },
+  {
+    "description": "Medição de água por unidade, custo em R$ e alerta de vazamento — rateio medido vs fração ideal (Lei 13.312/2016). ESP32 + simulador sem hardware.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/agua-justa",
+    "language": "TypeScript",
+    "name": "agua-justa",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-11T06:51:03Z"
+  },
+  {
+    "description": null,
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/backup-guard",
+    "language": "TypeScript",
+    "name": "backup-guard",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-11T06:05:59Z"
+  },
+  {
+    "description": "Jogo web de gestão do 13º salário em dezembro: defenda o dinheiro dos golpes (falso 13º, falsa central do banco, loja falsa, boleto falso de IPVA) e garanta as contas de janeiro.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/decimo-terceiro",
+    "language": "TypeScript",
+    "name": "decimo-terceiro",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-11T06:02:16Z"
+  },
+  {
+    "description": "Servidor MCP com dados vivos e versionados da ANPD (LGPD): sanções, dosimetria, consultas públicas, guias e estatísticas de incidentes — cada dado com fonte, data e versão.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/anpd-mcp",
+    "language": "Python",
+    "name": "anpd-mcp",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-11T05:45:24Z"
+  },
+  {
+    "description": "Análise reproduzível dos avisos de incidente e das decisões sancionadoras da ANPD (2021–2026) — DuckDB + Polars, dataset versionado, notebook e dashboard.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/incidentes-anpd-dados",
+    "language": "Python",
+    "name": "incidentes-anpd-dados",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-11T05:44:32Z"
+  },
+  {
+    "description": "Dashboard de vendas simples e padrão para pequena empresa: KPIs com tendência, evolução temporal, vendas por produto, canal, vendedor e região, filtros, drill-down e exportação CSV. Dados fictícios gerados localmente.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/vendas-pbi",
+    "language": "JavaScript",
+    "name": "vendas-pbi",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-11T05:39:28Z"
+  },
+  {
+    "description": "PWA offline de vistoria de imóvel: checklist por cômodo com fotos, assinatura do locador e do locatário e laudo em PDF — tudo local, em pt-BR.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/vistoria-facil",
+    "language": "JavaScript",
+    "name": "vistoria-facil",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-11T05:38:05Z"
+  },
+  {
     "description": "Organização local de fotos por rosto — 100% offline e privada. Agrupa suas fotos por pessoa sem enviar nada para a nuvem.",
     "fork": false,
     "html_url": "https://github.com/ManoelVictorD/fotos-agrupa",
