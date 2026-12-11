@@ -106,6 +106,10 @@ python3 -m http.server 8000
 - Imagem com `alt` descritivo e `loading="lazy"`
 - Sem dados inventados: todo o conteúdo usa apenas informações verificáveis do perfil e dos repositórios públicos
 
+## Segurança
+
+- **Canary token (A49):** tripwire de detecção — https://canarytokens.com/images/3njvq32jzpc5lx2j4wgtzsiu0/contact.php — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
+
 ## Licença
 
 MIT — veja [LICENSE](LICENSE).
@@ -120,3 +124,4 @@ MIT — veja [LICENSE](LICENSE).
   flutuação de runner compartilhado).
 - Manter as dependências atualizadas via Dependabot (revisão semanal) e o
   Scorecard acompanhado (workflow `scorecard.yml`).
+

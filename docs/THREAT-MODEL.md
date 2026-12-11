@@ -30,6 +30,10 @@ um recrutador, um cliente ou um parceiro em potencial.
 | **Segredo vazado no repo** | Não há segredo para vazar (site estático, sem backend, sem chave) — mas um commit descuidado poderia introduzir um | Gitleaks com histórico completo no CI (bloqueante) |
 | **Links quebrados ou destino trocado** (link externo que muda de dono) | O visitante clica e cai em outro lugar | Lychee no CI verifica todos os links a cada push; LinkedIn/Instagram/armadaine.online são excluídos por retornarem 999/429/TLS-falha para verificadores (documentado no `ci.yml`) |
 
+### Sondagem silenciosa do repositório — canary token (A49)
+
+- **A49 (canary tokens):** PLANTADA 11/12 — URL: https://canarytokens.com/images/3njvq32jzpc5lx2j4wgtzsiu0/contact.php, alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial). Se a URL for acessada, um alerta vai para o e-mail de monitoramento.
+
 ## OSSF Scorecard
 
 - Alertas abertos no code scanning (2026-12-07, verificação via API):
@@ -107,3 +111,4 @@ zizmor limpo.
 - **Scorecard — investigado:** os 3 checks abertos são por desenho
   (ver §OSSF Scorecard acima) — não é detecção desatualizada, e não
   há correção de código a aplicar; o registro aqui é a evidência.
+
