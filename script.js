@@ -692,7 +692,7 @@
             }
             // Cada item validado (tipos e tamanhos) antes de renderizar:
             // cache adulterado não vira 100 mil cards nem quebra a grade.
-            var reposValidos = dados.repos.every(function (repo) {
+            var reposFiltrados = dados.repos.filter(function (repo) {
                 return repo && typeof repo === 'object' &&
                     typeof repo.name === 'string' && repo.name.length <= 200 &&
                     (repo.html_url == null ||
@@ -705,12 +705,10 @@
                         (typeof repo.language === 'string' &&
                          repo.language.length <= 100));
             });
-            if (!reposValidos) {
-                return null;
-            }
+            // Entradas inválidas são descartadas; as válidas renderizam.
             var idade = Date.now() - dados.salvoEm;
             return {
-                repos: dados.repos,
+                repos: reposFiltrados,
                 salvoEm: dados.salvoEm,
                 // salvoEm no futuro nunca é "fresco" (cache eterno).
                 fresco: idade >= 0 && idade < CACHE_REPOS_TTL_MS
