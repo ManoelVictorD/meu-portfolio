@@ -1,7 +1,7 @@
 {
   "description": "Portfólio de Manoel Victor Duarte — site estático (HTML, CSS e JavaScript), com lista de projetos via snapshot local (data/repos.json, atualizado diariamente da API pública do GitHub).",
   "devDependencies": {
-    "html-validate": "^11.25.0",
+    "html-validate": "^11.27.0",
     "jsdom": "^31.0.1"
   },
   "engines": {
