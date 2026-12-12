@@ -60,7 +60,14 @@ def buscar_todos(token):
             req.add_header("Authorization", f"Bearer {token}")
         try:
             with urllib.request.urlopen(req, timeout=30) as resp:
-                pagina_dados = json.load(resp)
+                # Teto de bytes: resposta gigante/adulterada não é lida
+                # inteira para a memória (A20).
+                bruto = resp.read(5_000_001)
+                if len(bruto) > 5_000_000:
+                    raise SystemExit(
+                        "resposta da API acima de 5 MB — snapshot NÃO gerado."
+                    )
+                pagina_dados = json.loads(bruto.decode("utf-8"))
         except urllib.error.HTTPError as exc:
             raise SystemExit(
                 f"API do GitHub devolveu HTTP {exc.code} em {url} — "
@@ -98,6 +105,21 @@ def aparar(repos):
             raise SystemExit(
                 f"repo {nome!r} sem 'html_url' válido — snapshot NÃO gerado."
             )
+        for campo in CAMPOS:
+            valor = repo.get(campo)
+            if valor is not None and not isinstance(
+                valor, (str, int, float, bool)
+            ):
+                raise SystemExit(
+                    f"repo {nome!r} com campo {campo!r} de tipo inesperado "
+                    "— snapshot NÃO gerado."
+                )
+            if campo in ("description", "language", "updated_at") and \
+                    valor is not None and not isinstance(valor, str):
+                raise SystemExit(
+                    f"repo {nome!r} com {campo!r} não-texto "
+                    "— snapshot NÃO gerado."
+                )
         aparados.append({campo: repo.get(campo) for campo in CAMPOS})
     aparados.sort(key=lambda r: r.get("updated_at") or "", reverse=True)
     return aparados

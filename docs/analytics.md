@@ -45,8 +45,9 @@ edição auto-hospedável gratuita; subir um deles é pré-requisito.
 4. **Testar**: abrir o site, confirmar no painel que as visitas
    aparecem e conferir no DevTools que só há requisições para a
    instância configurada (nenhum terceiro novo).
-5. **Se um dia houver CSP**: liberar a origem da instância no
-   `script-src` (hoje o site não tem CSP).
+5. **CSP**: o site TEM CSP via `<meta>` no `index.html` — ao ativar,
+   liberar a origem exata da instância no `script-src` da meta, senão o
+   navegador bloqueia o script de analytics.
 
 ## Por que Plausible/Umami (LGPD)
 

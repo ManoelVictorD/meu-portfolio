@@ -333,7 +333,22 @@
     }
 
     function urlSegura(url) {
-        return typeof url === 'string' && url.indexOf('https://') === 0 ? url : null;
+        // Allowlist de host (A9): só GitHub (repos) e o encurtador do
+        // e-book; credencial embutida (user:pass@host) é recusada —
+        // "https://github.com@evil.com" tem host real evil.com.
+        if (typeof url !== 'string') {
+            return null;
+        }
+        try {
+            var u = new URL(url);
+            if (u.protocol !== 'https:' || u.username || u.password) {
+                return null;
+            }
+            return (u.hostname === 'github.com' || u.hostname === 'hotm.art')
+                ? u.href : null;
+        } catch (e) {
+            return null;
+        }
     }
 
     function criarLinkProjeto(url, rotulo, descricaoAcessivel) {
@@ -671,13 +686,34 @@
             }
             var dados = JSON.parse(bruto);
             if (!dados || !Array.isArray(dados.repos) ||
-                    typeof dados.salvoEm !== 'number') {
+                    typeof dados.salvoEm !== 'number' ||
+                    !isFinite(dados.salvoEm) || dados.repos.length > 1000) {
                 return null;
             }
+            // Cada item validado (tipos e tamanhos) antes de renderizar:
+            // cache adulterado não vira 100 mil cards nem quebra a grade.
+            var reposValidos = dados.repos.every(function (repo) {
+                return repo && typeof repo === 'object' &&
+                    typeof repo.name === 'string' && repo.name.length <= 200 &&
+                    (repo.html_url == null ||
+                        (typeof repo.html_url === 'string' &&
+                         repo.html_url.length <= 500)) &&
+                    (repo.description == null ||
+                        (typeof repo.description === 'string' &&
+                         repo.description.length <= 2000)) &&
+                    (repo.language == null ||
+                        (typeof repo.language === 'string' &&
+                         repo.language.length <= 100));
+            });
+            if (!reposValidos) {
+                return null;
+            }
+            var idade = Date.now() - dados.salvoEm;
             return {
                 repos: dados.repos,
                 salvoEm: dados.salvoEm,
-                fresco: (Date.now() - dados.salvoEm) < CACHE_REPOS_TTL_MS
+                // salvoEm no futuro nunca é "fresco" (cache eterno).
+                fresco: idade >= 0 && idade < CACHE_REPOS_TTL_MS
             };
         } catch (e) {
             return null;

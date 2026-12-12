@@ -40,7 +40,10 @@
             return false;
         }
         try {
-            new URL(cfg.scriptUrl);
+            var u = new URL(cfg.scriptUrl);
+            if (u.username || u.password) {
+                return false; // credencial embutida nunca
+            }
         } catch (e) {
             return false;
         }

@@ -186,19 +186,25 @@ teste('snapshot hostil: javascript:/data:/protocol-relative viram link do perfil
     });
 });
 
-teste('snapshot hostil: https:// externo é permitido (documentado) mas com noopener', async () => {
+teste('snapshot hostil: https:// fora da allowlist cai no fallback', async () => {
     const { document } = montar({ reposSnapshot: [{
         name: 'repo-externo', description: 'd', language: 'Python',
         stargazers_count: 0, fork: false,
         html_url: 'https://evil.com/phishing', updated_at: '2026-01-02T10:00:00Z'
+    }, {
+        name: 'repo-credencial', description: 'd', language: 'Python',
+        stargazers_count: 0, fork: false,
+        html_url: 'https://github.com@evil.com/phishing', updated_at: '2026-01-02T10:00:00Z'
     }] });
     await esperar();
-    const link = document.querySelector('#grade-todos .projeto-link');
-    // urlSegura permite QUALQUER https:// (o html_url vem do GitHub,
-    // que sempre gera github.com/... — o comportamento é documentado
-    // no THREAT-MODEL; o que se prova é o noopener, não o bloqueio).
-    afirmar(link.getAttribute('href') === 'https://evil.com/phishing', 'https externo deveria passar pelo urlSegura');
-    afirmar(link.getAttribute('rel') === 'noopener', 'link https externo sem rel noopener');
+    const links = document.querySelectorAll('#grade-todos .projeto-link');
+    // urlSegura tem allowlist de host (github.com/hotm.art) e recusa
+    // credencial embutida — auditoria 12/12.
+    links.forEach((link) => {
+        afirmar(link.getAttribute('href') === 'https://github.com/ManoelVictorD',
+            `host fora da allowlist não caiu no fallback: ${link.getAttribute('href')}`);
+        afirmar(link.getAttribute('rel') === 'noopener', 'link sem rel noopener');
+    });
 });
 
 /* ============================================================
