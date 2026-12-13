@@ -81,7 +81,10 @@ jobs:
           git -c credential.helper='!f() { echo username=x-access-token; echo password="$GH_TOKEN"; }; f' push origin "$BRANCH" --force-with-lease
           PR=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number')
           if [ -z "$PR" ] || [ "$PR" = "null" ]; then
-            PR=$(gh pr create --base main --head "$BRANCH" --title "chore: atualizar snapshot da lista de repositórios" --body "Snapshot gerado por scripts/atualizar-repos.py (workflow diário 'Atualizar lista de repositórios'). Só data/repos.json muda. Merge com squash após os 14 checks obrigatórios." --json number --jq '.number')
+            # gh pr create nao aceita --json (run 49052995039, 13/12): ele
+            # imprime a URL do PR; o numero e o ultimo segmento dela.
+            PR_URL=$(gh pr create --base main --head "$BRANCH" --title "chore: atualizar snapshot da lista de repositórios" --body "Snapshot gerado por scripts/atualizar-repos.py (workflow diário 'Atualizar lista de repositórios'). Só data/repos.json muda. Merge com squash após os 14 checks obrigatórios.")
+            PR="${PR_URL##*/}"
           fi
           echo "PR #$PR — aguardando os checks obrigatórios"
           sleep 60
