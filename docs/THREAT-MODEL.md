@@ -112,3 +112,5 @@ zizmor limpo.
   (ver §OSSF Scorecard acima) — não é detecção desatualizada, e não
   há correção de código a aplicar; o registro aqui é a evidência.
 
+
+- **A46 (fuzzing):** N/A registrado na auditoria integral de 13/12/2026 — site estático; a única entrada é o snapshot local `data/repos.json` gerado pelo workflow — sem parser de arquivo/API de terceiro no cliente. Se entrar parser de arquivo, descompactação ou API com dado externo, o fuzzing em CI vira obrigatório na mesma passada.
