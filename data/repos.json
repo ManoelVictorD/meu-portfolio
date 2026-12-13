@@ -1,5 +1,95 @@
 [
   {
+    "description": "Qualidade do ar interior (ABNT NBR 17037:2023) + relatório PMOC (Lei 13.589/2018): simulador sem hardware, painel web e firmware ESP32 (SCD41 + PMS5003).",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/ar-puro",
+    "language": "TypeScript",
+    "name": "ar-puro",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-12T07:03:51Z"
+  },
+  {
+    "description": "Confira antes de pagar: linha digitável de boleto, guia de IPVA/IPTU e Pix copia e cola — dígitos verificadores, CRC e recebedor em linguagem simples.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/boleto-checa",
+    "language": "Python",
+    "name": "boleto-checa",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-12T06:27:28Z"
+  },
+  {
+    "description": "Dashboard público dos golpes no Brasil com fonte citada em cada número (GASA, INCC, FBSP, Banco Central, Febraban, DataSenado). Nenhum número inventado.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/golpes-brasil",
+    "language": "JavaScript",
+    "name": "golpes-brasil",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-12T06:24:35Z"
+  },
+  {
+    "description": "Checklist anti-golpe de aluguel de temporada: fotos, endereço, CRECI, contrato e recebedor do Pix, com veredito de risco e contrato-modelo — PWA local e gratuito, em pt-BR.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/temporada-segura",
+    "language": "JavaScript",
+    "name": "temporada-segura",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-12T05:58:03Z"
+  },
+  {
+    "description": "Testa servidores MCP contra prompt injection via dados (LogLurking): planta instruções-canário nos dados que o servidor lê e verifica se voltam sem neutralização, com relatório por ferramenta.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/mcp-isca",
+    "language": "Python",
+    "name": "mcp-isca",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-12T05:56:36Z"
+  },
+  {
+    "description": "Transição 2033 — jogo de gestão da transição da reforma tributária brasileira (2027–2033) em pt-BR: 3 perfis de empresa, 14 semestres de decisões (Simples, reprecificação, fornecedor por crédito, split payment, caixa), pontuação por margem, caixa e conformidade. 100% local. Simulador informativo: confirme com o seu contador.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/transicao-2033",
+    "language": "TypeScript",
+    "name": "transicao-2033",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-12T05:54:21Z"
+  },
+  {
+    "description": "Período chuvoso em Minas Gerais em 2026: balanços da Defesa Civil MG, INMET e CEMADEN — DuckDB + Polars, notebook reproduzível e dashboard. Só dado com fonte citada.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/chuvas-mg-dados",
+    "language": "Python",
+    "name": "chuvas-mg-dados",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-12T05:49:10Z"
+  },
+  {
+    "description": "Agenda Viva: agendamento multi-profissional para clínicas e salões com lembrete anti-falta pelo WhatsApp (mensagem pronta, sem custo por envio), confirmação, lista de espera com encaixe e indicadores. Demo + API SaaS multi-tenant, em pt-BR.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/agenda-simples",
+    "language": "JavaScript",
+    "name": "agenda-simples",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-12T05:45:37Z"
+  },
+  {
+    "description": "Frequência escolar sem biometria (lista e cartão verificável offline), relatório com alerta de evasão e trilha de auditoria LGPD — 100% local, grátis, pt-BR",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/chamada-segura",
+    "language": "TypeScript",
+    "name": "chamada-segura",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-12T05:43:11Z"
+  },
+  {
+    "description": "Assistente de IA Aplicada com LangChain que responde só com base nos documentos da empresa, citando a fonte — anti-alucinação, custo zero sem chave paga.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/docs-responde",
+    "language": "Python",
+    "name": "docs-responde",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-12T05:40:41Z"
+  },
+  {
     "description": "Revisor de contratos com agentes LangGraph: segmenta cláusulas, classifica riscos (CDC/CC), checkpoint humano obrigatório e relatório — demo em pt-BR.",
     "fork": false,
     "html_url": "https://github.com/ManoelVictorD/contrato-revisor",
