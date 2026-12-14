@@ -125,3 +125,6 @@ MIT — veja [LICENSE](LICENSE).
 - Manter as dependências atualizadas via Dependabot (revisão semanal) e o
   Scorecard acompanhado (workflow `scorecard.yml`).
 
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).
