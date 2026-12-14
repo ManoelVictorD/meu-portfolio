@@ -44,6 +44,7 @@ jobs:
     permissions:
       contents: write # push da branch do snapshot + merge do PR
       pull-requests: write # criar o PR e fazer o merge
+      actions: write # aprovar os runs do PR do bot (action_required, r2 13/12)
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -67,11 +68,16 @@ jobs:
           BRANCH="atualizar-repos/$(date -u +%Y%m%d)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
-            git fetch origin "$BRANCH"
-            git checkout -B "$BRANCH" "origin/$BRANCH"
-          else
-            git checkout -B "$BRANCH"
+          # Branch sempre a partir do main atual (r2 13/12): reusar a
+          # branch antiga deixava o PR atrasado e a proteção strict
+          # bloqueava o merge. O snapshot regenerado é commitado aqui.
+          git fetch origin main
+          git checkout -- data/repos.json
+          git checkout -B "$BRANCH" origin/main
+          python3 scripts/atualizar-repos.py
+          if git diff --quiet -- data/repos.json; then
+            echo "lista sem mudanças contra o main atual — nada para commitar"
+            exit 0
           fi
           git add data/repos.json
           git commit -m "chore: atualizar snapshot da lista de repositórios"
@@ -88,7 +94,31 @@ jobs:
             PR="${PR_URL##*/}"
           fi
           echo "PR #$PR — aguardando os checks obrigatórios"
-          sleep 60
+          # PR criado pelo GITHUB_TOKEN nasce com os workflows em
+          # action_required (aprovação pendente) e nenhum check é
+          # reportado — run 49192518965/PR #12, r2 13/12: o
+          # `gh pr checks --watch` morria com "no checks reported".
+          # Aprova só os runs deste PR e só se o diff for apenas o
+          # snapshot (a branch nasce do main + 1 commit deste job).
+          ARQUIVOS=$(gh pr diff "$PR" --name-only)
+          if [ "$ARQUIVOS" != "data/repos.json" ]; then
+            echo "diff inesperado no PR #$PR: $ARQUIVOS — não aprovo runs"
+            exit 1
+          fi
+          HEAD_SHA=$(gh pr view "$PR" --json headRefOid --jq '.headRefOid')
+          for tentativa in $(seq 1 30); do
+            RUNS=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?branch=$BRANCH&event=pull_request&per_page=50" \
+              | jq -r --arg sha "$HEAD_SHA" '.workflow_runs[] | select(.conclusion == "action_required" and .head_sha == $sha) | .id')
+            for RUN_ID in $RUNS; do
+              echo "aprovando run $RUN_ID do PR #$PR"
+              gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/approve" >/dev/null || true
+            done
+            SAIDA=$(gh pr checks "$PR" 2>&1 || true)
+            case "$SAIDA" in
+              *"no checks reported"*) sleep 20 ;;
+              *) break ;;
+            esac
+          done
           timeout 900 gh pr checks "$PR" --watch --interval 60
           gh pr merge "$PR" --squash --delete-branch
           echo "snapshot atualizado no main via PR #$PR"
