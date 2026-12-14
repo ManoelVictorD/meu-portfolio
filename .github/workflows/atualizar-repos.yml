@@ -85,7 +85,15 @@ jobs:
           # o checkout usa persist-credentials: false, então cada comando
           # remoto recebe o token por -c. O push vai para uma branch nova
           # (a proteção do main não se aplica a ela).
-          git -c credential.helper='!f() { echo username=x-access-token; echo password="$GH_TOKEN"; }; f' push origin "$BRANCH" --force-with-lease
+          # Lease explícito (r2 13/12): sem o ref remoto buscado, o
+          # --force-with-lease puro rejeita com "stale info" quando a
+          # branch do dia já existe (PR aberto de execução anterior).
+          if git fetch origin "$BRANCH" 2>/dev/null; then
+            LEASE="--force-with-lease=refs/heads/$BRANCH:$(git rev-parse FETCH_HEAD)"
+          else
+            LEASE="--force-with-lease=refs/heads/$BRANCH:"
+          fi
+          git -c credential.helper='!f() { echo username=x-access-token; echo password="$GH_TOKEN"; }; f' push origin "$BRANCH" "$LEASE"
           PR=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number')
           if [ -z "$PR" ] || [ "$PR" = "null" ]; then
             # gh pr create nao aceita --json (run 49052995039, 13/12): ele
