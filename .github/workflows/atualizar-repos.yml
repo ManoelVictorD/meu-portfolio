@@ -130,3 +130,12 @@ jobs:
           timeout 900 gh pr checks "$PR" --watch --interval 60
           gh pr merge "$PR" --squash --delete-branch
           echo "snapshot atualizado no main via PR #$PR"
+          # A12 (auditoria 15/12/2026): merge feito com GITHUB_TOKEN não
+          # dispara workflows de push no novo HEAD do main — o main
+          # publicado ficava sem CI verde no HEAD. Dispara explicitamente
+          # cada workflow sobre o main (actions: write já concedido).
+          for WF in ci.yml secret-scan.yml scorecard.yml socket.yml fuzz.yml pre-commit.yml canary-trava.yml zap.yml; do
+            if [ -f ".github/workflows/$WF" ]; then
+              gh workflow run "$WF" --ref main || echo "::warning::não disparou $WF"
+            fi
+          done

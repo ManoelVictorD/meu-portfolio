@@ -2,6 +2,7 @@
 # fuzz determinístico (sementes fixas) sobre entrada não confiável.
 name: fuzz
 on:
+  workflow_dispatch: # disparo pós-merge do bot (A12, 15/12/2026)
   pull_request:
   push:
     branches: [main]

@@ -1,6 +1,7 @@
 # A45 — pre-commit em CI: prova que a configuração roda e passa (baseline v2.9).
 name: pre-commit
 on:
+  workflow_dispatch: # disparo pós-merge do bot (A12, 15/12/2026)
   pull_request:
   push:
     branches: [main]

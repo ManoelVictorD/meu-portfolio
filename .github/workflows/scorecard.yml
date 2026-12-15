@@ -6,6 +6,7 @@
 name: Scorecard supply-chain security
 
 on:
+  workflow_dispatch: # disparo pós-merge do bot (A12, 15/12/2026)
   branch_protection_rule:
   schedule:
     - cron: '30 1 * * 6' # todo sábado, 01:30 UTC

@@ -3,6 +3,7 @@
 # O job falha se um pacote malicioso/suspeito estiver no lockfile.
 name: socket
 on:
+  workflow_dispatch: # disparo pós-merge do bot (A12, 15/12/2026)
   pull_request:
   push:
     branches: [main]
