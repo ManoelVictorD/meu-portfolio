@@ -1,5 +1,194 @@
 [
   {
+    "description": "Confira a virada da jornada para 42h com 2 folgas em 16/12/2026: divisor 220 → 210, hora extra antes/depois, escala de dezembro e relatório contestável — PWA offline em pt-BR, simulação educativa.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/jornada-confere",
+    "language": "JavaScript",
+    "name": "jornada-confere",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-15T06:29:27Z"
+  },
+  {
+    "description": "API livre que devolve a hora recomendada de chegada ao aeroporto por aeroporto/dia, cruzando pico previsto, chuva no trajeto e horário do voo, com fonte e data.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/janela-de-embarque",
+    "language": "Python",
+    "name": "janela-de-embarque",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-15T05:59:27Z"
+  },
+  {
+    "description": "Jogo/simulador do Sisu 2027: compare Enem 2024, 2025 e 2026 por curso e pesos, descubra qual edição rende mais em cada opção, monte a estratégia das 2 opções e o plano B Prouni/Fies. Exemplo editável, sem corte inventado, 100% local.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/sisu-tres-notas",
+    "language": "TypeScript",
+    "name": "sisu-tres-notas",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-15T05:54:14Z"
+  },
+  {
+    "description": "CadÚnico em Dia: grupo e prazo de revisão cadastral, biometria obrigatória em 01/01/2027, documentos, roteiro presencial e lembretes antes do bloqueio — CRAS/prefeituras/ONGs, pt-BR, sem CPF/NIS (LGPD).",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/cadunico-em-dia",
+    "language": "JavaScript",
+    "name": "cadunico-em-dia",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-15T05:47:32Z"
+  },
+  {
+    "description": "Compara a release nova de um pacote com a anterior e bloqueia a atualização explicando em pt-BR: código na importação, .pth, binário e domínio novos, workflow sem revisor. Assinatura válida não prova release limpa.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/importacao-vigiada",
+    "language": "Python",
+    "name": "importacao-vigiada",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-15T05:23:41Z"
+  },
+  {
+    "description": "Servidor MCP das regras trabalhistas que mudam em sequência: 42h e 2 folgas em 16/12/2026, licença-paternidade de 10 dias em 01/01/2027, férias coletivas e eSocial em dezembro — fonte, data, vigência e estimativa em cada resposta.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/jornada-mcp",
+    "language": "Python",
+    "name": "jornada-mcp",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-15T05:23:26Z"
+  },
+  {
+    "description": "Projeção do ajuste anual do IR somando fontes pagadoras: retenção por fonte, efeito do PGBL até 31/12/2026 e exportação para o contador",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/ir-duas-rendas",
+    "language": "Python",
+    "name": "ir-duas-rendas",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-15T05:21:47Z"
+  },
+  {
+    "description": "Validador local do fechamento de dezembro da PME: 2ª parcela do 13º, férias coletivas (aviso de 15 dias, início vedado em 23/24/30/31/12), caixa (13º + férias + terço) e checklist eSocial S-1200/S-1210/S-2230 — 100% local, grátis, em pt-BR.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/fechamento-sem-multa",
+    "language": "TypeScript",
+    "name": "fechamento-sem-multa",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-15T05:18:45Z"
+  },
+  {
+    "description": "Painel da reoneração 2027: CPRB (40% da alíquota sobre a receita + 15% sobre a folha) ou folha integral (20%), mês a mês, com ponto de virada, sensibilidade e o prazo de 19/02/2027",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/cprb-ou-folha",
+    "language": "JavaScript",
+    "name": "cprb-ou-folha",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-15T05:17:26Z"
+  },
+  {
+    "description": "Validador offline de XML de NF-e/NFC-e — grupo IBS/CBS, CST e cClassTrib (NT 2025.002)",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/nota-certa",
+    "language": "Rust",
+    "name": "nota-certa",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-14T12:36:27Z"
+  },
+  {
+    "description": "ESP32 + SHT31: índice de calor (Rothfusz/NWS) e alerta local em níveis para onda de calor — LED, buzzer, MQTT local e simulador sem hardware. Auxílio de percepção de risco, não dispositivo médico/ocupacional certificado.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/calor-seguro",
+    "language": "C++",
+    "name": "calor-seguro",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-14T12:29:13Z"
+  },
+  {
+    "description": "Backup criptografado, versionado e agendado, 100% local e grátis, com restauração verificada — sem conta, sem nuvem, sem telemetria.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/backup-guard",
+    "language": "TypeScript",
+    "name": "backup-guard",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-14T10:31:28Z"
+  },
+  {
+    "description": "Vitrine Falsa — jogo de investigação da compra de Natal: inspecione domínio, desconto, cartão que dá erro e recebedor do Pix em 8 casos de dezembro/2026 e aprenda cada sinal da loja falsa em linguagem simples. 100% local, sem conta.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/vitrine-falsa",
+    "language": "TypeScript",
+    "name": "vitrine-falsa",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-14T06:51:06Z"
+  },
+  {
+    "description": "Triagem local de e-mails em pt-BR para pequena empresa: categoria, prioridade explicável, alertas de golpe e prompt injection e rascunho para aprovação humana — sem nuvem, nada sai da máquina.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/inbox-zero",
+    "language": "Python",
+    "name": "inbox-zero",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-14T06:34:40Z"
+  },
+  {
+    "description": "NR-1 riscos psicossociais no PGR: diagnóstico anônimo por setor (k≥5, LGPD), inventário de riscos e plano de ação — gratuito, pt-BR. Não substitui o profissional de SST.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/nr1-pronta",
+    "language": "JavaScript",
+    "name": "nr1-pronta",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-14T06:32:24Z"
+  },
+  {
+    "description": "API livre que confere NFS-e/DPS em lote nos leiautes 1.01 e 1.02 (NT 009) e aponta o que falta de IBS/CBS, com fonte e data.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/nfse-checa-api",
+    "language": "Python",
+    "name": "nfse-checa-api",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-14T06:08:31Z"
+  },
+  {
+    "description": "Simples 2027 em dados: DAS do MEI 2026–2033 por atividade, calendário dez/2026–mar/2027 e simulação do acerto do regime de caixa (art. 144-C), reproduzível com DuckDB e Polars",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/simples-2027-dados",
+    "language": "Python",
+    "name": "simples-2027-dados",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-14T06:04:12Z"
+  },
+  {
+    "description": "Simulador IPTU 2027 por cidade: desconto à vista de até 20%, desconto efetivo com taxas, cota única vs parcelas e alerta contra boleto falso no WhatsApp — PWA offline, grátis, tudo local.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/iptu-certo",
+    "language": "JavaScript",
+    "name": "iptu-certo",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-14T06:03:09Z"
+  },
+  {
+    "description": "Servidor MCP das regras do Simples Nacional e do MEI: DAS 2027-2033, prazos de dezembro/2026, acerto do regime de caixa (art. 144-C), opção pelo regime regular de CBS/IBS e NFS-e NT 009 — cada item com fonte, data e versão.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/simples-mcp",
+    "language": "Python",
+    "name": "simples-mcp",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-14T05:36:24Z"
+  },
+  {
+    "description": "Simulador local do acerto do regime de caixa do Simples em dezembro/2026 (Resolução CGSN 196/2026): DAS com e sem acerto e reserva para 20/01/2027 — 100% local, pt-BR",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/das-dezembro",
+    "language": "TypeScript",
+    "name": "das-dezembro",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-14T05:35:58Z"
+  },
+  {
+    "description": "Painel vivo de extremos em MG: calor e tempestade juntos por município, avisos reais INMET/Defesa Civil com fonte e data, mapa dual e linha do tempo de 72h. Série de exemplo rotulada.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/clima-extremo",
+    "language": "JavaScript",
+    "name": "clima-extremo",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-14T05:33:23Z"
+  },
+  {
     "description": "Rede Labirinto — puzzle de roteamento em pt-BR: conecte a origem ao destino desviando de nós comprometidos e aprenda redes jogando. 100% local, sem conta.",
     "fork": false,
     "html_url": "https://github.com/ManoelVictorD/rede-labirinto",
@@ -9,20 +198,20 @@
     "updated_at": "2026-12-13T18:49:32Z"
   },
   {
-    "description": "A carteira como campo 3D de partículas (tamanho = peso, cor = performance) + gráfico de precisão com candles e MM50/200 + simulador de crescimento de R$ 10 mil. Dados de exemplo.",
-    "fork": false,
-    "html_url": "https://github.com/ManoelVictorD/pulso-financeiro",
-    "language": "TypeScript",
-    "name": "pulso-financeiro",
-    "stargazers_count": 0,
-    "updated_at": "2026-12-13T18:49:30Z"
-  },
-  {
     "description": "Torre de controle de operações em tempo real — KPIs, eventos ao vivo, radar de anomalias e globo 3D",
     "fork": false,
     "html_url": "https://github.com/ManoelVictorD/radar-vivo",
     "language": "TypeScript",
     "name": "radar-vivo",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-13T18:49:30Z"
+  },
+  {
+    "description": "A carteira como campo 3D de partículas (tamanho = peso, cor = performance) + gráfico de precisão com candles e MM50/200 + simulador de crescimento de R$ 10 mil. Dados de exemplo.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/pulso-financeiro",
+    "language": "TypeScript",
+    "name": "pulso-financeiro",
     "stargazers_count": 0,
     "updated_at": "2026-12-13T18:49:30Z"
   },
@@ -88,15 +277,6 @@
     "name": "notas-blindadas",
     "stargazers_count": 0,
     "updated_at": "2026-12-13T18:49:23Z"
-  },
-  {
-    "description": "Validador offline de XML de NF-e/NFC-e — grupo IBS/CBS, CST e cClassTrib (NT 2025.002)",
-    "fork": false,
-    "html_url": "https://github.com/ManoelVictorD/nota-certa",
-    "language": "TypeScript",
-    "name": "nota-certa",
-    "stargazers_count": 0,
-    "updated_at": "2026-12-13T18:49:22Z"
   },
   {
     "description": "Saúde financeira e fiscal do MEI em um lugar só — DAS, dívidas, teto e caixa",
@@ -169,15 +349,6 @@
     "name": "caixa-split",
     "stargazers_count": 0,
     "updated_at": "2026-12-13T18:49:14Z"
-  },
-  {
-    "description": null,
-    "fork": false,
-    "html_url": "https://github.com/ManoelVictorD/backup-guard",
-    "language": "TypeScript",
-    "name": "backup-guard",
-    "stargazers_count": 0,
-    "updated_at": "2026-12-13T18:49:13Z"
   },
   {
     "description": "Automação de avaliação pós-serviço — cliente feliz vai para o Google, insatisfeito vai para o canal privado",
