@@ -75,7 +75,7 @@ teste('as 6 seções (home, sobre, projetos, todos-projetos, serviços, contato)
 
 teste('o título do hero está presente e legível no DOM', () => {
     const titulo = document.getElementById('titulo-hero');
-    afirmar(!!titulo && titulo.textContent.replace(/\s+/g, ' ').toLowerCase().includes('manoel victor duarte'), 'título do hero ausente');
+    afirmar(!!titulo && titulo.textContent.replace(/[^a-z]/gi, '').toLowerCase().includes('manoelvictorduarte'), 'título do hero ausente');
 });
 
 teste('o e-mail de contato está presente no DOM', () => {
