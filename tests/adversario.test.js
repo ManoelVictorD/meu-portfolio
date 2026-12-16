@@ -121,9 +121,9 @@ teste('snapshot hostil: payload XSS no nome/descrição/linguagem vira texto lit
     afirmar(cards[0].textContent.includes('<script>alert(1)</script>'), 'descrição não aparece literal');
     afirmar(cards[0].textContent.includes('<svg onload=alert(3)>'), 'linguagem não aparece literal');
     // Nenhum elemento hostil foi criado: o HTML já traz 4 <script>
-    // (JSON-LD, typed.js, analytics, script.js) e o teste injeta o
+    // (JSON-LD, analytics, script.js — sem CDN desde 16/12/2026) e o teste injeta o
     // script.js real — 5 no total. Um 6º seria o payload executando.
-    afirmar(document.querySelectorAll('script').length === 5, `scripts no DOM: ${document.querySelectorAll('script').length} (esperava 5)`);
+    afirmar(document.querySelectorAll('script').length === 4, `scripts no DOM: ${document.querySelectorAll('script').length} (esperava 4 — sem CDN Typed desde 16/12/2026)`);
     const scriptsComPayload = Array.from(document.querySelectorAll('script')).filter((s) => s.textContent.includes('alert(1)'));
     afirmar(scriptsComPayload.length === 0, 'o payload aparece dentro de um <script>');
     afirmar(!cards[0].querySelector('img'), 'um <img> foi criado pelo payload');

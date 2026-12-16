@@ -77,7 +77,7 @@ const esperar = (ms = 30) => new Promise((r) => setTimeout(r, ms));
     await esperar();
     casos++;
     const scripts = document.querySelectorAll('script').length;
-    if (scripts !== 5) throw new Error(`caso ${i}: ${scripts} scripts (esperava 5)`);
+    if (scripts !== 4) throw new Error(`caso ${i}: ${scripts} scripts (esperava 4 — sem CDN Typed desde 16/12/2026)`);
     const handlers = document.querySelectorAll('[onerror],[onload],[onclick]').length;
     if (handlers !== 0) throw new Error(`caso ${i}: ${handlers} handlers inline criados pelo dado`);
     for (const a of document.querySelectorAll('#grade-todos a, #grade-destaque a')) {

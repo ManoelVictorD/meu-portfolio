@@ -9,7 +9,7 @@
          Referrer-Policy. A política é a mais restritiva que não quebra o
          site: script-src sem 'unsafe-inline'/'unsafe-eval' (não há script
          inline executável — só o bloco JSON-LD, que é dado, não código — e
-         os scripts locais + typed.js via jsDelivr com SRI); style-src
+         os scripts locais, sem CDN); style-src
          mantém 'unsafe-inline' SOMENTE por causa do <noscript><style> de
          fallback sem-JS (sem ele, o conteúdo .revelar ficaria invisível
          com JS desligado). img-src 'self' (todas as imagens são locais);
@@ -18,14 +18,14 @@
          Strict-Transport-Security e frame-ancestors/X-Frame-Options NÃO
          podem ser definidos via <meta> — só via header HTTP real, que o
          Pages não oferece (ver SECURITY.md). -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/typed.js@2.0.12/; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="description" content="Portfólio de Manoel Victor Duarte — Software Engineer & AI Specialist, Fundador da Armadaine. IA Aplicada, Dados, Cloud, Cybersecurity, LGPD e Governança de IA.">
+    <meta name="description" content="Portfólio de Manoel Victor Duarte — engenheiro de software e especialista em IA Aplicada, fundador da Armadaine. IA Aplicada, Dados, Cloud, Cybersecurity, LGPD e Governança de IA.">
     <meta name="author" content="Manoel Victor Duarte">
     <meta name="theme-color" content="#0A1628">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Manoel Victor Duarte — Portfólio">
-    <meta property="og:description" content="Software Engineer & AI Specialist, Fundador da Armadaine. IA Aplicada, Dados, Cloud, Cybersecurity, LGPD e Governança de IA.">
+    <meta property="og:description" content="Engenheiro de software e especialista em IA Aplicada, fundador da Armadaine. IA Aplicada, Dados, Cloud, Cybersecurity, LGPD e Governança de IA.">
     <meta property="og:url" content="https://manoelvictord.github.io/meu-portfolio/">
     <meta property="og:image" content="https://manoelvictord.github.io/meu-portfolio/img/background.jpg">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -37,7 +37,7 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Manoel Victor Duarte",
-        "jobTitle": "Software Engineer & AI Specialist",
+        "jobTitle": "Engenheiro de software e especialista em IA Aplicada",
         "description": "Fundador da Armadaine. IA Aplicada, Dados & BI, Engenharia de Software, Cloud (AWS) e Cybersecurity, com LGPD e Governança de IA como base.",
         "url": "https://manoelvictord.github.io/meu-portfolio/",
         "address": {
@@ -58,7 +58,7 @@
     <!-- Sem JavaScript o site precisa continuar legível: .revelar tem
          opacity: 0 por padrão e só o JS adiciona .visivel. -->
     <noscript><style>.revelar{opacity:1!important;transform:none!important}</style></noscript>
-    <title>Manoel Victor Duarte — Portfólio | Software Engineer &amp; AI Specialist</title>
+    <title>Manoel Victor Duarte — Portfólio | IA Aplicada, Dados, Cloud e Cybersecurity</title>
 </head>
 <body>
     <div class="spotlight" aria-hidden="true"></div>
@@ -93,13 +93,16 @@
     <main id="conteudo">
         <!-- HERO -->
         <section class="hero" id="home" aria-labelledby="titulo-hero">
-            <div class="hero-orbe orbe-teal" aria-hidden="true"></div>
-            <div class="hero-orbe orbe-amber" aria-hidden="true"></div>
-            <div class="hero-marca" aria-hidden="true">MANOEL</div>
             <div class="hero-inner revelar">
-                <p class="hero-eyebrow">Portfólio</p>
-                <h1 id="titulo-hero"><span class="palavra">Olá,</span> <span class="palavra">eu</span> <span class="palavra">sou</span> <span class="palavra destaque">Manoel</span> <span class="palavra destaque">Victor</span> <span class="palavra destaque">Duarte</span></h1>
-                <p class="hero-role"><span id="typed">Software Engineer &amp; AI Specialist</span></p>
+                <p class="hero-eyebrow">Belo Horizonte · Brasil · Fundador da Armadaine</p>
+                <h1 id="titulo-hero">Manoel Victor<br>Duarte</h1>
+                <p class="hero-role">Engenheiro de software. IA Aplicada, Dados, Cloud, LGPD e Cybersecurity — produto real, com segurança, sem complicar.</p>
+                <ul class="hero-indice" aria-label="Índice do portfólio">
+                    <li><a href="#projetos"><span>01</span> Projetos</a></li>
+                    <li><a href="#sobre"><span>02</span> Trajetória</a></li>
+                    <li><a href="#servicos"><span>03</span> Serviços</a></li>
+                    <li><a href="#contato"><span>04</span> Contato</a></li>
+                </ul>
                 <p class="hero-desc">Fundador da Armadaine. Trabalho no ecossistema completo: IA Aplicada, Dados &amp; BI, Engenharia de Software, Cloud (AWS) e Cybersecurity — com LGPD e Governança de IA como base. Ajudo pessoas e empresas a usar IA com segurança, sem complicar.</p>
                 <div class="hero-acoes">
                     <a class="btn btn-primario" href="#projetos">Ver Projetos</a>
@@ -133,7 +136,7 @@
                         <img src="img/background.jpg" srcset="img/background-400.webp 400w, img/background-728.webp 728w, img/background.jpg 728w" sizes="(max-width: 640px) 400px, 728px" alt="Foto de Manoel Victor Duarte" width="728" height="794" loading="lazy">
                     </figure>
                     <div class="sobre-texto">
-                        <p>Sou <strong>Manoel Victor Duarte</strong>, Software Engineer &amp; AI Specialist e <strong>Fundador da Armadaine</strong>, consultoria em IA, LGPD e Cybersecurity. Minha trajetória é não linear — passei por operações, tecnologia, dados e IA — e é justamente essa combinação que me permite conectar o rigor de ambientes regulatórios complexos à agilidade do desenvolvimento de software moderno.</p>
+                        <p>Sou <strong>Manoel Victor Duarte</strong>, engenheiro de software e especialista em IA Aplicada, <strong>Fundador da Armadaine</strong>, consultoria em IA, LGPD e Cybersecurity. Minha trajetória é não linear — passei por operações, tecnologia, dados e IA — e é justamente essa combinação que me permite conectar o rigor de ambientes regulatórios complexos à agilidade do desenvolvimento de software moderno.</p>
                         <p>Hoje trabalho com IA Aplicada e Generativa, Dados &amp; BI, Decision Intelligence, Engenharia de Software, Cloud (AWS), DevOps, Cibersegurança, LGPD e Governança de IA.</p>
                         <dl class="sobre-info">
                             <div>
@@ -343,8 +346,6 @@
             <p class="terminal-dica">Dica: pressione ` para abrir/fechar · digite <strong>help</strong> para ver os comandos</p>
         </div>
     </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12/lib/typed.min.js" integrity="sha384-NMn9+T8zIKnDUstqb5le7vdLNSyAgSU9DtEPT/b7ks9NJQpPk4Dc9b1tI8oyzimc" crossorigin="anonymous"></script>
     <script src="js/analytics.js" defer></script>
     <script src="script.js"></script>
 </body>

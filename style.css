@@ -1373,3 +1373,67 @@ button {
         animation-duration: 0.01ms !important;
     }
 }
+
+
+/* ---------- Hero editorial (onda 1, 16/12/2026) ----------
+   Substitui o clichê de IA (gradiente escuro + orbes + "Olá, eu sou..."
+   + botões pílula + marca gigante vazando no tablet): masthead
+   alinhado à esquerda, nome em bloco, índice numerado e régua. */
+.hero {
+    text-align: left;
+    justify-content: flex-start;
+    background: var(--navy);
+    border-bottom: 4px solid var(--teal);
+    overflow: hidden;
+}
+.hero-inner { max-width: 980px; width: 100%; margin: 0 auto; }
+.hero-eyebrow { letter-spacing: 0.18em; }
+.hero h1 {
+    font-size: clamp(3rem, 9vw, 6.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+.hero-role {
+    color: var(--text);
+    font-size: clamp(1.15rem, 2.6vw, 1.6rem);
+    max-width: 44rem;
+    min-height: 0;
+}
+.hero-indice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    list-style: none;
+    border-top: 1px solid var(--border);
+    margin: 28px 0 32px;
+}
+.hero-indice li { border-right: 1px solid var(--border); }
+.hero-indice a {
+    display: inline-flex;
+    gap: 10px;
+    align-items: baseline;
+    padding: 14px 20px 14px 0;
+    margin-right: 20px;
+    color: var(--text);
+    font-family: var(--font-head);
+    font-weight: 800;
+    text-decoration: none;
+}
+.hero-indice a span { color: var(--amber); font-size: 0.85rem; }
+.hero-indice a:hover { color: var(--teal); }
+.hero-desc { margin: 0 0 32px; }
+.hero-acoes { justify-content: flex-start; }
+.hero-acoes .btn { border-radius: 4px; }
+.redes-sociais { justify-content: flex-start; }
+.redes-sociais a { border-radius: 4px; }
+@media (max-width: 640px) {
+    .hero { padding: 48px 20px 72px; }
+    .hero-indice a { padding: 10px 14px 10px 0; margin-right: 14px; }
+}
+
+/* Pontos do carrossel quebram de linha: com dezenas de projetos a
+   fileira única estourava a largura no tablet (+100px, 16/12/2026). */
+.carrossel-controles { max-width: 100%; }
+.carrossel-pontos { flex-wrap: wrap; justify-content: center; max-width: min(560px, 70vw); }
+.carrossel-seta { flex: 0 0 auto; }

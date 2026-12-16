@@ -1,6 +1,6 @@
 /* ============================================================
    Portfólio — Manoel Victor Duarte
-   Interações: menu mobile, efeito de digitação (Typed.js),
+   Interações: menu mobile, hero editorial estático,
    link ativo na rolagem, filtro + busca de projetos,
    voltar ao topo, animação de entrada e ano dinâmico.
    Projetos: destaques DINÂMICOS — todos os repositórios públicos
@@ -19,24 +19,8 @@
         anoEl.textContent = String(new Date().getFullYear());
     }
 
-    /* ---------- Efeito de digitação no hero ----------
-       Typed.js é carregado via CDN antes deste arquivo.
-       Se o CDN falhar, o texto padrão do HTML permanece. */
-    var typedEl = document.getElementById('typed');
-    if (typedEl && typeof Typed !== 'undefined') {
-        new Typed('#typed', {
-            strings: [
-                'Software Engineer.',
-                'AI Specialist.',
-                'Fundador da Armadaine.',
-                'IA Aplicada & Dados.'
-            ],
-            typeSpeed: 70,
-            backSpeed: 50,
-            backDelay: 1600,
-            loop: true
-        });
-    }
+    /* Hero editorial estático (16/12/2026): sem Typed.js de CDN — o
+       papel vem escrito no HTML, em pt-BR, sem depender de terceiro. */
 
     /* ---------- Menu mobile ---------- */
     var menuToggle = document.querySelector('.menu-toggle');
