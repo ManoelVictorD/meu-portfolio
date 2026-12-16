@@ -1,5 +1,14 @@
 [
   {
+    "description": "ESP32 que registra queda e retorno da energia com horário, alerta no celular e dossiê pronto para distribuidora, ANEEL e Procon — com simulador sem hardware, em pt-BR",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/luz-caiu",
+    "language": "TypeScript",
+    "name": "luz-caiu",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-15T07:58:51Z"
+  },
+  {
     "description": "Confira a virada da jornada para 42h com 2 folgas em 16/12/2026: divisor 220 → 210, hora extra antes/depois, escala de dezembro e relatório contestável — PWA offline em pt-BR, simulação educativa.",
     "fork": false,
     "html_url": "https://github.com/ManoelVictorD/jornada-confere",
