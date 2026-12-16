@@ -70,3 +70,7 @@ superfície inexistente — probabilidade baixa nunca exclui ameaça.
 | 38 | Backup/ransomware/restore | N/A | superfície inexistente neste repo (backend/dados) — nunca por improbabilidade |
 | 39 | Log forjado/ausente | N/A | superfície inexistente neste repo (auth/backend) — nunca por improbabilidade |
 | 40 | Licença/acessibilidade/performance | aplicável | controles da baseline + evidência em CI (ver acima) |
+
+
+## Elevacao 16/12/2026
+Snapshot repos.json com schema/frescor guardados em teste; sinks innerHTML/eval/document.write proibidos por teste estatico; Lighthouse acessibilidade/boas praticas/SEO bloqueantes (error); coverage gate em js/analytics.js.

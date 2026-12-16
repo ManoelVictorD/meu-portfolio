@@ -37,6 +37,7 @@ jobs:
       - run: npm run test:nojs
       - run: node --check script.js
       - run: node --check js/analytics.js
+      - run: npm run test:coverage
 
   audit:
     name: Auditoria de dependências (npm audit)

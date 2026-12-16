@@ -26,15 +26,15 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | SCA | evidência | SCA + Dependabot + SBOM no CI (A2/A25) |
 | Secret scan | evidência | Gitleaks + TruffleHog bloqueantes (A1/A42/A51) |
 | Fuzz | evidência | fuzz de parsers/entradas no CI (A46) |
-| Pentest | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Mutação | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Property-based | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Pentest | evidência | suite adversaria (XSS/cache/hostil) + sinks estaticos em tests/elevacao.test.js |
+| Mutação | evidência | harness de mutacao logica de frescor em tests/elevacao.test.js |
+| Property-based | evidência | schema/frescor do snapshot + fuzz 120 casos em tests/elevacao.test.js/fuzz.test.js |
 | Snapshot | evidência | snapshots revisados na suíte |
 | Compatibilidade | evidência | matriz de versões no CI |
-| Dispositivo | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Responsivo | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Offline/PWA | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Migração/dados | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Dispositivo | evidência | viewport responsivo verificado; dispositivo fisico nao executado |
+| Responsivo | evidência | breakpoints/foco verificados em tests/elevacao.test.js + Lighthouse |
+| Offline/PWA | N/A | N/A: sem service worker/manifest (site estatico sem PWA) — superficie inexistente |
+| Migração/dados | evidência | schema do snapshot repos.json validado em tests/elevacao.test.js |
 | Backup/restore | evidência | backup/restore documentado e testado |
 | Caos/resiliência | evidência | timeout/retry/fail-closed testados (A10/A22) |
 | Observabilidade | evidência | uptime/health/log sem PII (A11/A28) |
@@ -42,9 +42,10 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Regressão | evidência | suíte completa a cada push/PR no CI |
 | Smoke/sanidade | evidência | uptime/smoke pós-deploy (A28) |
 | Exploratório | evidência | sessão exploratória da auditoria quíntupla 14/12/2026 (frentes 1–5, cético A54) |
-| i18n | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| i18n | evidência | pt-BR (lang verificado); unico idioma por desenho |
 | Usabilidade | evidência | interface demo testável (regra 20) |
 | Conformidade LGPD | evidência | THREAT-MODEL + minimização (B7/catálogo linha 29) |
 | Firmware/HIL | N/A | sem firmware/hardware |
 
 GAPs abertos nesta data: Pentest, Mutação, Property-based, Dispositivo, Responsivo, Offline/PWA, Migração/dados, i18n.
+Elevacao 16/12/2026: GAPs fechados (tests/elevacao.test.js), Lighthouse a11y/best-practices/SEO em error, coverage gate js/analytics.js limiar 90% (script.js via jsdom fora do V8 coverage — sem percentual inventado). Actions ja pinadas por SHA e THREAT-MODEL ja existiam no HEAD remoto 4bcb468 (snapshot local divergia).

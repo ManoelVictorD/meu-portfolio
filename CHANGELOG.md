@@ -6,6 +6,11 @@ Formato simples: o mais recente primeiro, em pt-BR. Datas em
 
 ## [Não lançado]
 
+### Adicionado — 2026-12-16 (elevacao Frente A)
+- tests/elevacao.test.js (property/mutacao/a11y/snapshot/frescor/
+  sinks), coverage gate js/analytics.js (limiar 90%) no CI e
+  Lighthouse acessibilidade/boas praticas/SEO em nivel error.
+
 ### Corrigido — 2026-12-10 (A39)
 
 - **Console silencioso (A39):** a lista de projetos não é mais buscada ao vivo no navegador (`api.github.com` sem autenticação devolvia 403 com o limite de 60 req/h por IP esgotado, e o Chrome registrava "Failed to load resource" no console). A página agora lê o snapshot local `data/repos.json`, regenerado todo dia às 07:00 -03 pelo workflow `.github/workflows/atualizar-repos.yml` (`scripts/atualizar-repos.py`, com o token do GitHub Actions). Testes jsdom atualizados para o novo desenho (mock do snapshot em vez da API); `README.md`, `docs/architecture.md` e `docs/THREAT-MODEL.md` atualizados.
