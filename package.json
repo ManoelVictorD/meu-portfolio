@@ -4,7 +4,8 @@
     "axe-core": "4.14.1",
     "html-validate": "^11.25.0",
     "jsdom": "^31.0.1",
-    "pngjs": "7.0.0"
+    "pngjs": "7.0.0",
+    "typescript": "5.9.3"
   },
   "engines": {
     "node": ">=24.24.0"
@@ -19,7 +20,9 @@
     "test:fuzz": "node tests/fuzz.test.js",
     "test:coverage": "node scripts/coverage-gate.mjs --coverage",
     "test:mutation": "node scripts/mutation-check.mjs",
-    "test:visual": "node scripts/visual-qa.mjs"
+    "test:visual": "node scripts/visual-qa.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "node --check script.js && node --check js/dom.js && node --check js/interacoes.js && node --check js/terminal.js && node --check js/analytics.js"
   },
   "version": "1.0.0"
 }

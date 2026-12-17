@@ -7,7 +7,7 @@
     /* ---------- Terminal (easter egg — tecla ` ou botão no rodapé) ---------- */
     var terminal = document.getElementById('terminal');
     var terminalSaida = document.getElementById('terminal-saida');
-    var terminalEntrada = document.getElementById('terminal-entrada');
+    var terminalEntrada = /** @type {HTMLInputElement|null} */ (document.getElementById('terminal-entrada'));
     var terminalAbrir = document.getElementById('terminal-abrir');
     var terminalFechar = document.getElementById('terminal-fechar');
     var terminalBoasVindas = false;

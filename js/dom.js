@@ -29,7 +29,7 @@
     };
 
     function criarIcone(nome) {
-        var svg = document.createElementNS(SVG_NS, 'svg');
+        var svg = /** @type {SVGSVGElement} */ (document.createElementNS(SVG_NS, 'svg'));
         svg.setAttribute('class', 'icone');
         svg.setAttribute('aria-hidden', 'true');
         svg.setAttribute('viewBox', '0 0 24 24');

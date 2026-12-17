@@ -189,7 +189,7 @@
     /* ---------- Carregar destaques (projects.json) ---------- */
     var gradeDestaque = document.getElementById('grade-destaque');
     var carrosselDestaque = document.getElementById('carrossel-destaque');
-    var controlesDestaque = document.querySelector('.carrossel-controles');
+    var controlesDestaque = /** @type {HTMLElement|null} */ (document.querySelector('.carrossel-controles'));
     var pontosDestaque = document.getElementById('pontos-destaque');
     var btnDestaqueAnterior = document.getElementById('destaque-anterior');
     var btnDestaqueProximo = document.getElementById('destaque-proximo');
@@ -358,7 +358,7 @@
                 return repo && !repo.fork && repo.name !== REPO_PERFIL && repo.name !== REPO_PORTFOLIO;
             })
             .sort(function (a, b) {
-                return new Date(b.updated_at) - new Date(a.updated_at);
+                return new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime();
             });
         limparGrade(gradeDestaque);
         projetosDestaque = [];
@@ -501,7 +501,7 @@
                 return repo && !repo.fork && repo.name !== REPO_PERFIL && repo.name !== REPO_PORTFOLIO;
             })
             .sort(function (a, b) {
-                return new Date(b.updated_at) - new Date(a.updated_at);
+                return new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime();
             });
         limparGrade(gradeTodos);
         if (lista.length === 0) {
@@ -605,7 +605,7 @@
        não tem categoria — ela sempre mostra todos os repositórios). */
     var filtroAtual = 'todos';
     var buscaAtual = '';
-    var campoBusca = document.getElementById('busca-projetos');
+    var campoBusca = /** @type {HTMLInputElement|null} */ (document.getElementById('busca-projetos'));
     var botoesFiltro = document.querySelectorAll('.filtro-btn');
     var vazioDestaque = document.getElementById('vazio-destaque');
     var vazioTodos = document.getElementById('vazio-todos');
@@ -688,7 +688,7 @@
             }
         }
         listaStacks.addEventListener('click', function (e) {
-            var chip = e.target.closest('.stack-chip');
+            var chip = /** @type {Element|null} */ (e.target).closest('.stack-chip');
             if (chip) { filtrarPorStack(chip.textContent.trim()); }
         });
     }

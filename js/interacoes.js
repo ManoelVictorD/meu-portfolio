@@ -74,7 +74,7 @@
 
     /* ---------- Sombra do header + botão voltar ao topo ---------- */
     var header = document.querySelector('.site-header');
-    var topoBtn = document.querySelector('.voltar-topo');
+    var topoBtn = /** @type {HTMLElement|null} */ (document.querySelector('.voltar-topo'));
 
     function aoRolar() {
         var y = window.scrollY || window.pageYOffset;
@@ -155,11 +155,11 @@
 
     prepararRevelacao();
     /* ---------- Spotlight do cursor (luz que segue o mouse) ---------- */
-    var spotlight = document.querySelector('.spotlight');
+    var spotlight = /** @type {HTMLElement|null} */ (document.querySelector('.spotlight'));
     var ponteiroFino = window.matchMedia('(pointer: fine)').matches;
     if (spotlight && ponteiroFino && !movimentoReduzido) {
         var spotlightPendente = false;
-        document.addEventListener('mousemove', function (e) {
+        document.addEventListener('mousemove', function (/** @type {MouseEvent} */ e) {
             if (spotlightPendente) return;
             spotlightPendente = true;
             requestAnimationFrame(function () {
@@ -187,8 +187,8 @@
 
     /* ---------- Botões magnéticos (atraídos pelo cursor) ---------- */
     if (ponteiroFino && !movimentoReduzido) {
-        document.querySelectorAll('.btn-primario, .btn-secundario, .btn-contato').forEach(function (btn) {
-            btn.addEventListener('mousemove', function (e) {
+        document.querySelectorAll('.btn-primario, .btn-secundario, .btn-contato').forEach(function (/** @type {HTMLElement} */ btn) {
+            btn.addEventListener('mousemove', function (/** @type {MouseEvent} */ e) {
                 var r = btn.getBoundingClientRect();
                 var dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
                 var dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);

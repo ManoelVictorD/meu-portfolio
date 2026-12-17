@@ -40,7 +40,12 @@ jobs:
   atualizar:
     name: Regenerar data/repos.json
     runs-on: ubuntu-latest
-    timeout-minutes: 15 # CG-010: todo job tem timeout
+    # CG-010: todo job tem timeout — mas ele precisa caber na espera
+    # pelos 14 checks obrigatórios do PR do snapshot: no run
+    # 50098652202 (17/12) os checks levaram ~49 min na fila e o job
+    # de 15 min foi cancelado no meio do `gh pr checks --watch`
+    # (timeout interno de 900s já estourava o orçamento do job).
+    timeout-minutes: 90
     permissions:
       contents: write # push da branch do snapshot + merge do PR
       pull-requests: write # criar o PR e fazer o merge
@@ -127,7 +132,7 @@ jobs:
               *) break ;;
             esac
           done
-          timeout 900 gh pr checks "$PR" --watch --interval 60
+          timeout 4200 gh pr checks "$PR" --watch --interval 30
           gh pr merge "$PR" --squash --delete-branch
           echo "snapshot atualizado no main via PR #$PR"
           # A12 (auditoria 15/12/2026): merge feito com GITHUB_TOKEN não
