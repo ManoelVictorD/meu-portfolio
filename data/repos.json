@@ -1,5 +1,194 @@
 [
   {
+    "description": "Guardião da cadeia do frio 2–8 °C: ESP32 + DS18B20 registra excursões da geladeira de vacina/insulina, apita, avisa no WhatsApp e gera dossiê com início, pico e duração. Simulador sem hardware.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/frio-que-prova",
+    "language": "C++",
+    "name": "frio-que-prova",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-17T11:45:59Z"
+  },
+  {
+    "description": "A prorrogação da CNH acabou em 09/12/2026 e a tolerância vai até 08/01/2027: validade impressa, categoria, idade e atividade remunerada viram veredito de até quando pode dirigir, exames exigidos, roteiro do Detran por UF, faixa de custo e alerta de taxa falsa. PWA offline, tudo local.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/cnh-no-prazo",
+    "language": "JavaScript",
+    "name": "cnh-no-prazo",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-17T05:41:09Z"
+  },
+  {
+    "description": "Servidor MCP de versão segura: qual versão de servidor MCP já está corrigida (32 advisories na v2.7.0, 5 críticos no mcp-server-git; v2.8.0 recomendada), severidade e falha em linguagem simples, conferência da configuração do agente só local e redigida, fonte, data e validade.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/mcp-versao-segura",
+    "language": "Python",
+    "name": "mcp-versao-segura",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-17T05:35:55Z"
+  },
+  {
+    "description": "Conferência local do consignado CLT na folha: limite de 35%, duplicados, encerrados, divergência com a folha anterior, checklist de lançamento (rubrica eSocial 9253) e repasse com trilha de auditoria — desktop Electron + demo web, 100% local, grátis, pt-BR.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/folha-consignado",
+    "language": "TypeScript",
+    "name": "folha-consignado",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-17T05:32:08Z"
+  },
+  {
+    "description": "Jogo em pt-BR que treina a conversa do golpe do Bolsa Família (PC-PI 14/12/2026): bloqueio em 4 dias, link malicioso e pedido de compartilhar a tela no app do banco. Simulação rotulada, placar, sinais simples e MED/BO se já caiu.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/nao-compartilha-tela",
+    "language": "TypeScript",
+    "name": "nao-compartilha-tela",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-17T05:27:44Z"
+  },
+  {
+    "description": "Painel imersivo do Crédito do Trabalhador (consignado CLT) com dados do MTE de 01/12/2026: mais de R$ 200 bilhões, taxa média 3,48% a.m., portabilidade 2,74% a.m., termômetro de taxa e simulador de portabilidade pela tabela Price.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/consignado-vivo",
+    "language": "JavaScript",
+    "name": "consignado-vivo",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-17T05:27:07Z"
+  },
+  {
+    "description": "Endividamento das famílias em 2026 com fonte e data: Peic/CNC 81,8%, juros em 11,01% da renda — qual dívida pesa mais por real de renda (DuckDB + Polars)",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/divida-que-pesa",
+    "language": "Python",
+    "name": "divida-que-pesa",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-17T05:26:02Z"
+  },
+  {
+    "description": "API livre de prazos de matrícula 2027 por UF e etapa: inscrição, resultado, confirmação e 2ª chamada com sistema oficial, documentos, fonte e data, webhook assinado, cache e auditoria.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/matricula-prazo-api",
+    "language": "Python",
+    "name": "matricula-prazo-api",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-17T05:21:42Z"
+  },
+  {
+    "description": "Pix Automático Pronto: gestão de recorrência sem mover dinheiro — autorização com teto, agenda de envio 2–10 dias, cancelamento 23h59 da véspera, débito 0h–8h, retry 18h–21h, comparador de tarifa e auditoria.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/pix-automatico-pronto",
+    "language": "JavaScript",
+    "name": "pix-automatico-pronto",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-17T05:17:47Z"
+  },
+  {
+    "description": "Laudo de quarentena local: varre package.json/package-lock.json contra maliciosos confirmados com advisory (forks trojanizados de Baileys/WhatsApp e MCP MAL-2026-21794), separa heurística de confirmação e entrega roteiro de contenção em pt-BR, sem executar o pacote.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/pacote-envenenado",
+    "language": "JavaScript",
+    "name": "pacote-envenenado",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-17T05:12:57Z"
+  },
+  {
+    "description": "Dose de ruído ocupacional + relatório NR-15 (ESP32 + MQTT + painel, com simulador sem hardware)",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/ruido-nr15",
+    "language": "JavaScript",
+    "name": "ruido-nr15",
+    "stargazers_count": 1,
+    "updated_at": "2026-12-16T21:02:11Z"
+  },
+  {
+    "description": "Guardião do teto gratuito de 80 kWh da Tarifa Social: ESP32 + sensor isolado, alertas em 50/65/75 kWh, projeção de fechamento e simulador web sem hardware (Lei 15.235/2025)",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/oitenta-kwh",
+    "language": "TypeScript",
+    "name": "oitenta-kwh",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-16T06:48:42Z"
+  },
+  {
+    "description": "Servidor MCP do salário mínimo versionado: 2026 R$ 1.621 vigente, 2027 R$ 1.743 projetado pela conta (INPC 4,89% + ganho real) com decreto pendente — fórmula e cadeia de efeitos (INSS/BPC, seguro-desemprego, abono, DAS-MEI 5%, carnê 11%/20%, hora/210) com fonte, data e versão.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/piso-2027-mcp",
+    "language": "Python",
+    "name": "piso-2027-mcp",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-16T06:29:08Z"
+  },
+  {
+    "description": "API livre de prazos e checklist do MED do Pix por tipo de golpe: 80 dias para contestar, análise em até 7 dias, resposta em até 11, modelo de contestação e webhook assinado, com fonte e data.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/med-prazo-api",
+    "language": "Python",
+    "name": "med-prazo-api",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-16T05:51:49Z"
+  },
+  {
+    "description": "Painel BI da cesta de compras com o IPCA de novembro/2026 (IBGE, 11/12/2026): mapa de calor por item, simulador de troca com a conta aberta e lista de compras exportável. Oficial com fonte e data; estimativa editável rotulada.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/cesta-que-troca",
+    "language": "JavaScript",
+    "name": "cesta-que-troca",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-16T05:51:39Z"
+  },
+  {
+    "description": "Automação local em português que trava o golpe da devolução Pix em dobro: bloqueia devolução para chave diferente da origem, guia pela função da transação e guarda trilha de auditoria com hash.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/devolucao-pix-guard",
+    "language": "Python",
+    "name": "devolucao-pix-guard",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-16T05:51:15Z"
+  },
+  {
+    "description": "Verificação guiada em pt-BR contra o golpe do falso advogado e da falsa audiência: Justiça e Defensoria não liberam valor com Pix. Veredito, roteiro do que fazer e registro de evidências — PWA offline, tudo local, ferramenta educativa.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/processo-sem-pix",
+    "language": "JavaScript",
+    "name": "processo-sem-pix",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-16T05:50:39Z"
+  },
+  {
+    "description": "Reajuste de aluguel em dezembro/2026 nos três índices (IGP-M 6,26% FGV, IPCA 4,82% IBGE, IVAR 4,68%), série 2026 com fonte e data e projeção da nova cesta do IPCA em 2027 — DuckDB + Polars, notebook e demo",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/aluguel-indice-dados",
+    "language": "Python",
+    "name": "aluguel-indice-dados",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-16T05:50:34Z"
+  },
+  {
+    "description": "Medição neutra de retorno por agente de IA para PMEs: baseline, execuções, horas liberadas, revisão humana e licença — retorno, payback e veredito escalar/manter/cortar com a conta aberta. Só métrica agregada (LGPD).",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/agente-paga-conta",
+    "language": "JavaScript",
+    "name": "agente-paga-conta",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-16T05:47:04Z"
+  },
+  {
+    "description": "Jogo em pt-BR de montar a ceia com orçamento apertado e preços reais do IPCA de novembro/2026 (IBGE): tomate +43,36%, carnes +3,54%, cebola +18,40%. Eventos de preço, trocas que mantêm a satisfação e economia explicada. 100% local.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/ceia-que-cabe",
+    "language": "TypeScript",
+    "name": "ceia-que-cabe",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-16T05:43:01Z"
+  },
+  {
+    "description": "Simulador local da virada do teto do MEI: três faixas da Resolução CGSN 198/2026, acerto de 2026, DAS de 2027 e calendário — 100% local, grátis, em pt-BR.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/mei-virada-2027",
+    "language": "TypeScript",
+    "name": "mei-virada-2027",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-16T05:18:39Z"
+  },
+  {
     "description": "ESP32 que registra queda e retorno da energia com horário, alerta no celular e dossiê pronto para distribuidora, ANEEL e Procon — com simulador sem hardware, em pt-BR",
     "fork": false,
     "html_url": "https://github.com/ManoelVictorD/luz-caiu",
@@ -592,15 +781,6 @@
     "name": "sankey-vivo",
     "stargazers_count": 0,
     "updated_at": "2026-12-13T15:21:30Z"
-  },
-  {
-    "description": "Dose de ruído ocupacional + relatório NR-15 (ESP32 + MQTT + painel, com simulador sem hardware)",
-    "fork": false,
-    "html_url": "https://github.com/ManoelVictorD/ruido-nr15",
-    "language": "JavaScript",
-    "name": "ruido-nr15",
-    "stargazers_count": 0,
-    "updated_at": "2026-12-13T15:21:29Z"
   },
   {
     "description": "Servidor MCP da reforma tributária — dados versionados, com fonte e data em cada resposta, para agentes de IA brasileiros.",
