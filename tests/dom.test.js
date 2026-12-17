@@ -23,6 +23,9 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 const RAIZ = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
 const scriptJs = fs.readFileSync(path.join(RAIZ, 'script.js'), 'utf8');
+const domJs = fs.readFileSync(path.join(RAIZ, 'js', 'dom.js'), 'utf8');
+const interacoesJs = fs.readFileSync(path.join(RAIZ, 'js', 'interacoes.js'), 'utf8');
+const terminalJs = fs.readFileSync(path.join(RAIZ, 'js', 'terminal.js'), 'utf8');
 
 /* Títulos esperados nos destaques (mock do snapshot + e-book fixo):
    os destaques são os repos filtrados do snapshot, ordenados por
@@ -147,9 +150,11 @@ function montar({ falhaDados = false, cacheRepos } = {}) {
     if (cacheRepos !== undefined) {
         dom.window.localStorage.setItem('portfolio:repos:v1', cacheRepos);
     }
-    const scriptEl = dom.window.document.createElement('script');
-    scriptEl.textContent = scriptJs;
-    dom.window.document.body.appendChild(scriptEl);
+    for (const fonte of [domJs, interacoesJs, scriptJs, terminalJs]) {
+        const scriptEl = dom.window.document.createElement('script');
+        scriptEl.textContent = fonte;
+        dom.window.document.body.appendChild(scriptEl);
+    }
 
     return { dom, window: dom.window, document: dom.window.document, erros, chamadasFetch };
 }
@@ -358,8 +363,8 @@ teste('filtro "publicacoes": 1 destaque visível (o e-book)', async () => {
 teste('chip "Python" filtra os projetos e preenche a busca', async () => {
     const { document } = montar();
     await esperar();
-    const chip = Array.from(document.querySelectorAll('.stack-chips li'))
-        .find((li) => li.textContent.trim() === 'Python');
+    const chip = Array.from(document.querySelectorAll('.stack-chip'))
+        .find((b) => b.textContent.trim() === 'Python');
     afirmar(!!chip, 'chip Python não encontrado');
     chip.click();
     afirmar(document.getElementById('busca-projetos').value === 'Python', 'chip não preencheu o campo de busca');

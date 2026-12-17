@@ -15,11 +15,11 @@ direto.
    adicionar um projeto em destaque, edite `projects.json` (ver
    "Como adicionar um projeto" no README); repositórios públicos
    novos aparecem sozinhos na lista ao vivo.
-3. **Identidade travada** (não mudar sem ele pedir): navy `#0A1628`,
-   teal `#00D4B8`, amber `#FFB020`, Montserrat (títulos) + Inter
-   (texto). Os tokens vivem em `css/tokens.css`, arquivo
-   compartilhado com o site-lafaiat — mudar um token muda os dois
-   sites.
+3. **Identidade própria do portfólio** (A92/F72, 17/12/2026 — não
+   mudar sem ele pedir): navy `#0B1D2E`, teal `#2BD9BE`, amber
+   `#F5B544`, Montserrat (títulos) + Inter (texto), distinta da
+   paleta da Armadaine. Os tokens vivem em `css/tokens.css`, só
+   deste repositório (o site-lafaiat mantém a cópia dele).
 
 ## Rodando localmente
 

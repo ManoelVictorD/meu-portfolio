@@ -6,6 +6,18 @@ Formato simples: o mais recente primeiro, em pt-BR. Datas em
 
 ## [Não lançado]
 
+### Corrigido — 2026-12-17 (auditoria quíntupla, frente B)
+- Coverage com thresholds (ratchet 95, medido 100%) em
+  `scripts/coverage.config.mjs`, executado no CI; mutação dirigida
+  com `thresholds.break = 100` agendada em `fuzz.yml`.
+- Axe-core real + regressão visual desktop/tablet/mobile com
+  baselines versionadas (`scripts/visual-qa.mjs`, job `visual-qa`);
+  violações serious do logo e dos chips corrigidas.
+- `script.js` (1.156 linhas) dividido em `js/dom.js`,
+  `js/interacoes.js`, `script.js` e `js/terminal.js`.
+- Identidade própria do portfólio nos tokens (A92), distinta da
+  paleta da Armadaine; estados carregando/vazio/erro testados.
+
 ### Adicionado — 2026-12-16 (elevacao Frente A)
 - tests/elevacao.test.js (property/mutacao/a11y/snapshot/frescor/
   sinks), coverage gate js/analytics.js (limiar 90%) no CI e

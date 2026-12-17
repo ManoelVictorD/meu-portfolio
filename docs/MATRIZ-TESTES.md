@@ -13,8 +13,8 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Contrato/API | evidência | schema/validação de entrada testados na suíte |
 | Sistema | evidência | fluxo completo exercitado pela suíte + demo publicada |
 | E2E/UI | evidência | navegador real no CI (console silencioso A39/E2E) |
-| Acessibilidade | evidência | axe/Lighthouse no CI |
-| Visual/regressão | evidência | snapshot/screenshot na suíte |
+| Acessibilidade | evidência | axe-core real em scripts/visual-qa.mjs (job visual-qa, zero critical/serious) + Lighthouse no CI |
+| Visual/regressão | evidência | scripts/visual-qa.mjs: screenshot desktop/tablet/mobile + diff contra visual-baselines/*.png (máx. 2%) no CI |
 | Performance | evidência | orçamento/benchmark medido |
 | Carga | evidência | teste de carga no repo |
 | Estresse | evidência | teste de carga no repo |
@@ -27,7 +27,7 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Secret scan | evidência | Gitleaks + TruffleHog bloqueantes (A1/A42/A51) |
 | Fuzz | evidência | fuzz de parsers/entradas no CI (A46) |
 | Pentest | evidência | suite adversaria (XSS/cache/hostil) + sinks estaticos em tests/elevacao.test.js |
-| Mutação | evidência | harness de mutacao logica de frescor em tests/elevacao.test.js |
+| Mutação | evidência | scripts/mutation-check.mjs (6 mutantes em js/analytics.js, thresholds.break=100, job agendado em fuzz.yml) + harness em tests/elevacao.test.js |
 | Property-based | evidência | schema/frescor do snapshot + fuzz 120 casos em tests/elevacao.test.js/fuzz.test.js |
 | Snapshot | evidência | snapshots revisados na suíte |
 | Compatibilidade | evidência | matriz de versões no CI |
@@ -49,3 +49,11 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 
 GAPs abertos nesta data: Pentest, Mutação, Property-based, Dispositivo, Responsivo, Offline/PWA, Migração/dados, i18n.
 Elevacao 16/12/2026: GAPs fechados (tests/elevacao.test.js), Lighthouse a11y/best-practices/SEO em error, coverage gate js/analytics.js limiar 90% (script.js via jsdom fora do V8 coverage — sem percentual inventado). Actions ja pinadas por SHA e THREAT-MODEL ja existiam no HEAD remoto 4bcb468 (snapshot local divergia).
+Correção 17/12/2026 (auditoria quíntupla, frente B): coverage com
+thresholds em scripts/coverage.config.mjs (lines 95, ratchet medido
+100% em js/analytics.js) executado no CI via --coverage; mutação com
+break=100 agendada; axe-core + regressão visual 3 viewports como
+gate; monolito script.js (1.156 linhas) dividido em js/dom.js,
+js/interacoes.js, script.js e js/terminal.js (todos ≤800);
+identidade própria nos tokens (A92); estados carregando/vazio/erro
+em tests/estados.test.js.

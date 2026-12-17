@@ -38,7 +38,7 @@ teste('frescor snapshot diario guardado', () => {
 
 // Pentest estatico: sem sinks perigosos
 teste('sem innerHTML/eval/document.write com dados', () => {
-  for (const arq of ['script.js', 'js/analytics.js']) {
+  for (const arq of ['script.js', 'js/analytics.js', 'js/dom.js', 'js/interacoes.js', 'js/terminal.js']) {
     const codigo = ler(arq).split('\n')
       .filter((l) => !l.trim().startsWith('//') && !l.trim().startsWith('*'))
       .join('\n');

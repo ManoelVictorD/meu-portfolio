@@ -30,8 +30,8 @@ Após ativar o GitHub Pages (abaixo), o site fica disponível em:
 ├── .github/workflows/
 │   └── atualizar-repos.yml # Regenera o snapshot todo dia (07:00 -03) + manual
 ├── projects.json       # Referência antiga de destaques — NÃO é lido em runtime
-├── style.css           # Estilos — identidade navy #0A1628, teal #00D4B8, amber #FFB020
-├── script.js           # Menu mobile, Typed.js, link ativo, filtro + busca, lista de projetos do snapshot local
+├── style.css           # Estilos — identidade navy #0B1D2E, teal #2BD9BE, amber #F5B544
+├── script.js           # Projetos do snapshot local + filtro/busca + chips (js/dom.js, js/interacoes.js, js/terminal.js completam a UI)
 ├── favicon.svg         # Monograma "M" (navy + teal)
 ├── img/
 │   └── background.jpg  # Foto de Manoel Victor Duarte (usada na seção Sobre)
@@ -50,7 +50,7 @@ O portfólio é vivo: ele se atualiza de dois jeitos, e nenhum dos dois exige re
 
 ## Design — referências e padrões aplicados
 
-O design foi elevado a partir do estudo de portfólios premiados e inovadores (pesquisa web, dezembro de 2026). As referências informam **layout, interação e movimento** — a identidade visual (navy `#0A1628`, teal `#00D4B8`, amber `#FFB020`, Montserrat + Inter) permanece travada.
+O design foi elevado a partir do estudo de portfólios premiados e inovadores (pesquisa web, dezembro de 2026). As referências informam **layout, interação e movimento** — a identidade visual própria do portfólio (navy `#0B1D2E`, teal `#2BD9BE`, amber `#F5B544`, Montserrat + Inter; A92, 17/12/2026) permanece travada.
 
 | Referência | Padrão extraído | Como foi aplicado aqui |
 |---|---|---|

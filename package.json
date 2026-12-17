@@ -1,8 +1,10 @@
 {
   "description": "Portfólio de Manoel Victor Duarte — site estático (HTML, CSS e JavaScript), com lista de projetos via snapshot local (data/repos.json, atualizado diariamente da API pública do GitHub).",
   "devDependencies": {
+    "axe-core": "4.14.1",
     "html-validate": "^11.25.0",
-    "jsdom": "^31.0.1"
+    "jsdom": "^31.0.1",
+    "pngjs": "7.0.0"
   },
   "engines": {
     "node": ">=24.24.0"
@@ -10,12 +12,14 @@
   "name": "meu-portfolio",
   "private": true,
   "scripts": {
-    "test": "node tests/dom.test.js && node tests/p1.test.js && node tests/p2.test.js && node tests/adversario.test.js && node tests/fuzz.test.js && node tests/elevacao.test.js && node tests/design-hero.test.js",
-    "test:all": "node tests/dom.test.js && node tests/p1.test.js && node tests/p2.test.js && node tests/adversario.test.js && node tests/nojs.test.js && node tests/elevacao.test.js",
+    "test": "node tests/dom.test.js && node tests/p1.test.js && node tests/p2.test.js && node tests/adversario.test.js && node tests/fuzz.test.js && node tests/elevacao.test.js && node tests/estados.test.js && node tests/design-hero.test.js",
+    "test:all": "node tests/dom.test.js && node tests/p1.test.js && node tests/p2.test.js && node tests/adversario.test.js && node tests/nojs.test.js && node tests/elevacao.test.js && node tests/estados.test.js",
     "test:nojs": "node tests/nojs.test.js",
     "validate": "html-validate index.html",
     "test:fuzz": "node tests/fuzz.test.js",
-    "test:coverage": "node scripts/coverage-gate.mjs --min 90"
+    "test:coverage": "node scripts/coverage-gate.mjs --coverage",
+    "test:mutation": "node scripts/mutation-check.mjs",
+    "test:visual": "node scripts/visual-qa.mjs"
   },
   "version": "1.0.0"
 }

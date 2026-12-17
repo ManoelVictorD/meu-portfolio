@@ -3,7 +3,7 @@
 
 /* ============================================================
    Portfólio — Manoel Victor Duarte
-   Identidade: navy #0A1628 · teal #00D4B8 · amber #FFB020
+   Identidade: navy #0B1D2E · teal #2BD9BE · amber #F5B544
    Tipografia: Montserrat (títulos) · Inter (texto)
    Tokens em css/tokens.css · fontes auto-hospedadas em css/fonts.css
    ============================================================ */
@@ -304,7 +304,7 @@ button {
     text-align: center;
     padding: 72px 24px 96px;
     background:
-        radial-gradient(circle at 15% 20%, rgba(0, 212, 184, 0.12) 0, transparent 32%),
+        radial-gradient(circle at 15% 20%, rgba(43, 217, 190, 0.12) 0, transparent 32%),
         radial-gradient(circle at 85% 75%, rgba(255, 176, 32, 0.08) 0, transparent 30%),
         linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
 }
@@ -473,12 +473,14 @@ button {
 }
 
 .stack-chips {
+    list-style: none;
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
 }
 
-.stack-chips li {
+.stack-chip {
+    font: inherit;
     background: var(--navy-3);
     border: 1px solid var(--border);
     color: var(--text);
@@ -489,7 +491,7 @@ button {
     transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-.stack-chips li:hover {
+.stack-chip:hover {
     border-color: var(--teal);
     color: var(--teal);
 }
@@ -966,7 +968,7 @@ button {
 .busca-projetos input:focus {
     outline: none;
     border-color: var(--teal);
-    box-shadow: 0 0 0 3px rgba(0, 212, 184, 0.18);
+    box-shadow: 0 0 0 3px rgba(43, 217, 190, 0.18);
 }
 
 /* ---------- Estados e mensagens ---------- */
@@ -1008,7 +1010,7 @@ button {
     height: 420px;
     left: -120px;
     top: -80px;
-    background: rgba(0, 212, 184, 0.22);
+    background: rgba(43, 217, 190, 0.22);
     animation: flutuar 16s ease-in-out infinite alternate;
 }
 
@@ -1098,7 +1100,7 @@ button {
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 40%), rgba(0, 212, 184, 0.07) 0, transparent 65%);
+    background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 40%), rgba(43, 217, 190, 0.07) 0, transparent 65%);
 }
 
 /* ---------- Barra de progresso de rolagem ---------- */
@@ -1131,7 +1133,7 @@ button {
     letter-spacing: 0.04em;
     line-height: 1;
     color: transparent;
-    -webkit-text-stroke: 1px rgba(0, 212, 184, 0.10);
+    -webkit-text-stroke: 1px rgba(43, 217, 190, 0.10);
     white-space: nowrap;
     pointer-events: none;
     user-select: none;
@@ -1191,7 +1193,7 @@ button {
 }
 
 /* ---------- Física de mola nas interações ---------- */
-.btn, .projeto-card, .servico-card, .stack-chips li, .redes-sociais a, .contato-lista a, .filtro-btn {
+.btn, .projeto-card, .servico-card, .stack-chip, .redes-sociais a, .contato-lista a, .filtro-btn {
     transition-timing-function: var(--spring);
 }
 
@@ -1204,7 +1206,7 @@ button {
     font-family: var(--font-mono);
     font-size: 0.8rem;
     font-weight: 700;
-    color: rgba(0, 212, 184, 0.35);
+    color: rgba(43, 217, 190, 0.35);
     letter-spacing: 0.1em;
 }
 .projeto-card:hover .projeto-numero { color: var(--teal); }
@@ -1223,16 +1225,16 @@ button {
 .projeto-card:hover::before { transform: scaleX(1); }
 
 /* ---------- Chips de stack clicáveis ---------- */
-.stack-chips li {
+.stack-chip {
     cursor: pointer;
     transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--spring);
 }
-.stack-chips li:hover, .stack-chips li:focus-visible {
+.stack-chip:hover, .stack-chip:focus-visible {
     border-color: var(--teal);
     color: var(--teal);
     transform: translateY(-2px);
 }
-.stack-chips li:focus-visible {
+.stack-chip:focus-visible {
     outline: 3px solid var(--amber);
     outline-offset: 2px;
 }
@@ -1261,7 +1263,7 @@ button {
 }
 .terminal-abrir:hover {
     border-color: var(--teal);
-    background: rgba(0, 212, 184, 0.08);
+    background: rgba(43, 217, 190, 0.08);
 }
 .terminal {
     position: fixed;

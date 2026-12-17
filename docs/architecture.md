@@ -28,7 +28,7 @@ Tudo o que o visitante vê é arquivo estático servido pelo GitHub Pages. A
 |---|---|
 | `index.html` (304 linhas) | Estrutura e conteúdo. Seções: hero (`#home`), Sobre (`#sobre`), Projetos (`#projetos`), Todos os Projetos (`#todos-projetos`), Serviços (`#servicos`), Contato (`#contato`). Grades de projetos vazias no HTML — são preenchidas por JS. |
 | `style.css` (1.321 linhas) | Toda a apresentação. Variáveis CSS, grid responsivo, animações, `prefers-reduced-motion`, menu mobile. |
-| `script.js` (1.137 linhas) | Todas as interações + carregamento dos projetos. IIFE, `'use strict'`, sem framework. |
+| `script.js` (~700 linhas) + `js/dom.js` + `js/interacoes.js` + `js/terminal.js` | Projetos/filtro, utilitários de DOM, interações gerais e terminal — divisão do monolito de 1.156 linhas (A89/F68, 17/12/2026). IIFEs, `'use strict'`, sem framework. |
 | `data/repos.json` | Snapshot da lista de repositórios (gerado de `scripts/atualizar-repos.py`). Ver abaixo. |
 | `scripts/atualizar-repos.py` | Gera `data/repos.json` a partir da API pública do GitHub (só stdlib). |
 | `.github/workflows/atualizar-repos.yml` | Regenera o snapshot todo dia (07:00 -03) + manual (`workflow_dispatch`). |
@@ -153,13 +153,13 @@ dessas requisições. Nenhum erro técnico é exibido ao visitante.
 
 ## Design tokens
 
-Identidade visual travada (não mudar sem decisão do Manoel):
+Identidade visual própria do portfólio (A92/F72, 17/12/2026; não mudar sem decisão do Manoel):
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--navy` | `#0A1628` | Fundo, cor base |
-| `--teal` | `#00D4B8` | Acento principal, links, destaques |
-| `--amber` | `#FFB020` | Alertas, contorno de foco, acento secundário |
+| `--navy` | `#0B1D2E` | Fundo, cor base |
+| `--teal` | `#2BD9BE` | Acento principal, links, destaques |
+| `--amber` | `#F5B544` | Alertas, contorno de foco, acento secundário |
 | `--font-head` | Montserrat (700/800/900) | Títulos, em caixa alta onde indicado |
 | `--font-body` | Inter (400/500/600/700) | Texto |
 

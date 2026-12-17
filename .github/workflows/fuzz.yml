@@ -26,3 +26,19 @@ jobs:
       - run: npm ci
       - name: Fuzz dedicado (snapshot + localStorage)
         run: node tests/fuzz.test.js
+  mutacao:
+    name: Mutação (break 100, A83)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4/v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24.24.0
+      - run: npm ci
+      - name: Mutação dirigida (thresholds.break = 100)
+        run: node scripts/mutation-check.mjs

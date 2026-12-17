@@ -38,3 +38,23 @@ Manoel Victor, overflow 0px, erros de console 0; mobile: HTTP 200, 370 elementos
 | WCAG 2.2 AA (contraste, foco visível, alvo de toque) | Foco de teclado e responsivo de uso verificados no roteiro AUD-03 | Roteiro acima: foco alcançável, overflow zero nos 3 viewports |
 | Material do domínio do produto (documento/objeto real que o usuário reconhece) | Metáfora visual tirada desse material, não de template de dashboard | Motivo visível na primeira tela da folha de contato |
 | Referência genérica de dashboard SaaS (sidebar + KPI cards copiados) | Rejeitada como arquétipo | Composição própria registrada acima; vizinhos nomeados sem cópia de molde |
+
+## Identidade própria e QA visual (17/12/2026 — A92–A97)
+
+Paleta própria do portfólio (masthead editorial, tinta
+azul-petróleo), distinta da paleta da Armadaine: navy `#0B1D2E`,
+teal `#2BD9BE` (9,57:1 sobre o navy, AAA), amber `#F5B544`
+(9,42:1, AAA), Montserrat/Inter. Tokens em `css/tokens.css`
+consumidos por `style.css` via `var(--*)`.
+
+Gate visual executável (`scripts/visual-qa.mjs`, job `visual-qa`
+no CI): axe-core real (zero critical/serious — as violações
+`label-content-name-mismatch` do logo e `list` dos chips de stack
+foram corrigidas na mesma passada: logo sem `aria-label`
+divergente e chips como `<button>` reais), screenshot
+desktop 1440×900 / tablet 768×1024 / mobile 390×844 olhados
+(sem sobreposição, corte ou overflow), regressão visual contra
+`visual-baselines/*.png` (diff pngjs, máximo 2% dos pixels) e
+console silencioso. Estados carregando/vazio/erro testados em
+`tests/estados.test.js`. Baseline só muda com
+`--update-baselines` + revisão visual registrada.

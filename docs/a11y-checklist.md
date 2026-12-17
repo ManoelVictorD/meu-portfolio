@@ -24,12 +24,12 @@ está marcado como **PENDENTE** no fim.
 
 | Par | Razão | Veredito |
 |---|---|---|
-| teal `#00D4B8` sobre navy `#0A1628` | 9,59:1 | AAA |
-| amber `#FFB020` sobre navy | 9,91:1 | AAA |
+| teal `#2BD9BE` sobre navy `#0B1D2E` | 9,57:1 | AAA |
+| amber `#F5B544` sobre navy | 9,42:1 | AAA |
 | texto `#E8EEF5` sobre navy | 15,52:1 | AAA |
 | texto atenuado `#A9B8C9` sobre navy | 8,97:1 | AAA |
-| navy sobre teal (botão primário) | 9,59:1 | AAA |
-| navy sobre amber (foco/ícones) | 9,91:1 | AAA |
+| navy sobre teal (botão primário) | 9,57:1 | AAA |
+| navy sobre amber (foco/ícones) | 9,42:1 | AAA |
 
 - [x] Links no meio de texto são sublinhados (`p a` em `style.css`):
       teal vs. texto do corpo tem só 1,62:1, abaixo dos 3:1 que

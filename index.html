@@ -22,7 +22,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="Portfólio de Manoel Victor Duarte — engenheiro de software e especialista em IA Aplicada, fundador da Armadaine. IA Aplicada, Dados, Cloud, Cybersecurity, LGPD e Governança de IA.">
     <meta name="author" content="Manoel Victor Duarte">
-    <meta name="theme-color" content="#0A1628">
+    <meta name="theme-color" content="#0B1D2E">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Manoel Victor Duarte — Portfólio">
     <meta property="og:description" content="Engenheiro de software e especialista em IA Aplicada, fundador da Armadaine. IA Aplicada, Dados, Cloud, Cybersecurity, LGPD e Governança de IA.">
@@ -67,7 +67,7 @@
 
     <header class="site-header" id="topo">
         <div class="header-inner">
-            <a class="logo" href="#home" aria-label="Manoel Victor Duarte — voltar ao início">
+            <a class="logo" href="#home" title="Voltar ao início">
                 <span class="logo-mark" aria-hidden="true">M</span>
                 <span class="logo-text">Manoel Victor</span>
             </a>
@@ -162,22 +162,22 @@
                         </dl>
                         <h3>Stack Principal</h3>
                         <ul class="stack-chips" aria-label="Principais tecnologias">
-                            <li>Python</li>
-                            <li>JavaScript</li>
-                            <li>TypeScript</li>
-                            <li>HTML5</li>
-                            <li>CSS3</li>
-                            <li>React</li>
-                            <li>Flask</li>
-                            <li>TensorFlow</li>
-                            <li>PyTorch</li>
-                            <li>Pandas</li>
-                            <li>AWS</li>
-                            <li>Docker</li>
-                            <li>Git</li>
-                            <li>Linux</li>
-                            <li>Power BI</li>
-                            <li>PostgreSQL</li>
+                            <li><button type="button" class="stack-chip" title="Filtrar projetos por Python">Python</button></li>
+                            <li><button type="button" class="stack-chip" title="Filtrar projetos por JavaScript">JavaScript</button></li>
+                            <li><button type="button" class="stack-chip" title="Filtrar projetos por TypeScript">TypeScript</button></li>
+                            <li><button type="button" class="stack-chip" title="Filtrar projetos por HTML5">HTML5</button></li>
+                            <li><button type="button" class="stack-chip" title="Filtrar projetos por CSS3">CSS3</button></li>
+                            <li><button type="button" class="stack-chip" title="Filtrar projetos por React">React</button></li>
+                            <li><button type="button" class="stack-chip" title="Filtrar projetos por Flask">Flask</button></li>
+                            <li><button type="button" class="stack-chip" title="Filtrar projetos por TensorFlow">TensorFlow</button></li>
+                            <li><button type="button" class="stack-chip" title="Filtrar projetos por PyTorch">PyTorch</button></li>
+                            <li><button type="button" class="stack-chip" title="Filtrar projetos por Pandas">Pandas</button></li>
+                            <li><button type="button" class="stack-chip" title="Filtrar projetos por AWS">AWS</button></li>
+                            <li><button type="button" class="stack-chip" title="Filtrar projetos por Docker">Docker</button></li>
+                            <li><button type="button" class="stack-chip" title="Filtrar projetos por Git">Git</button></li>
+                            <li><button type="button" class="stack-chip" title="Filtrar projetos por Linux">Linux</button></li>
+                            <li><button type="button" class="stack-chip" title="Filtrar projetos por Power BI">Power BI</button></li>
+                            <li><button type="button" class="stack-chip" title="Filtrar projetos por PostgreSQL">PostgreSQL</button></li>
                         </ul>
                     </div>
                 </div>
@@ -206,7 +206,7 @@
 
                 <div class="carrossel-destaque" id="carrossel-destaque">
                     <div class="carrossel-viewport" id="grade-destaque" aria-live="polite">
-                        <p class="estado-projetos">Carregando projetos em destaque…</p>
+                        <p class="estado-projetos estado-carregando" role="status">Carregando projetos em destaque…</p>
                         <noscript><p class="estado-projetos">Ative o JavaScript para ver os projetos em destaque.</p></noscript>
                     </div>
                     <div class="carrossel-controles" hidden>
@@ -228,7 +228,7 @@
                 <p class="ultima-atividade" id="ultima-atividade" hidden></p>
                 <p class="estado-projetos" id="estado-todos" hidden></p>
                 <div class="projetos-grid" id="grade-todos" aria-live="polite">
-                    <p class="estado-projetos">Carregando repositórios do GitHub…</p>
+                    <p class="estado-projetos estado-carregando" role="status">Carregando repositórios do GitHub…</p>
                     <noscript><p class="estado-projetos">Ative o JavaScript para ver a lista ao vivo dos repositórios.</p></noscript>
                 </div>
                 <p class="estado-projetos" id="vazio-todos" hidden>Nenhum repositório corresponde a essa busca.</p>
@@ -347,6 +347,9 @@
         </div>
     </div>
     <script src="js/analytics.js" defer></script>
+    <script src="js/dom.js"></script>
+    <script src="js/interacoes.js"></script>
     <script src="script.js"></script>
+    <script src="js/terminal.js"></script>
 </body>
 </html>

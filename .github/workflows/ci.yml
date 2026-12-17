@@ -37,6 +37,11 @@ jobs:
       - run: npm run test:nojs
       - run: node --check script.js
       - run: node --check js/analytics.js
+      - run: node --check js/dom.js
+      - run: node --check js/interacoes.js
+      - run: node --check js/terminal.js
+      - run: node --check scripts/visual-qa.mjs
+      - run: node --check scripts/mutation-check.mjs
       - run: npm run test:coverage
 
   audit:
@@ -339,3 +344,27 @@ jobs:
       # (usa só o Node 24) — por isso não há `npm ci` neste job.
       - name: Console silencioso (A39)
         run: node scripts/console-check.mjs --url http://127.0.0.1:8080/
+
+  visual-qa:
+    name: QA visual (axe + regressão visual 3 viewports)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15 # CG-010: todo job tem timeout
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24.24.0
+      - run: npm ci
+      # Chrome pré-instalado no runner (mesmo padrão do console-check
+      # A39, sem Playwright): axe-core real reprova critical/serious,
+      # screenshot desktop/tablet/mobile compara com as baselines
+      # versionadas em visual-baselines/ e overflow/console reprovam.
+      - name: Confirmar Chrome pré-instalado no runner
+        run: |
+          command -v google-chrome || command -v chromium || command -v chromium-browser || { echo "Chrome/Chromium não encontrado no runner"; exit 1; }
+      - name: QA visual (A84/A85/A94/A96)
+        run: node scripts/visual-qa.mjs

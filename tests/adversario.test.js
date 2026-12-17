@@ -21,6 +21,9 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 const RAIZ = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
 const scriptJs = fs.readFileSync(path.join(RAIZ, 'script.js'), 'utf8');
+const domJs = fs.readFileSync(path.join(RAIZ, 'js', 'dom.js'), 'utf8');
+const interacoesJs = fs.readFileSync(path.join(RAIZ, 'js', 'interacoes.js'), 'utf8');
+const terminalJs = fs.readFileSync(path.join(RAIZ, 'js', 'terminal.js'), 'utf8');
 
 /* Monta o DOM com o script.js real. `reposSnapshot` é o payload que
    o snapshot (simulado) devolve; `falhaDados` simula o snapshot fora
@@ -73,9 +76,11 @@ function montar({ reposSnapshot = [], falhaDados = false, cacheRepos } = {}) {
     if (cacheRepos !== undefined) {
         dom.window.localStorage.setItem('portfolio:repos:v1', cacheRepos);
     }
-    const scriptEl = dom.window.document.createElement('script');
-    scriptEl.textContent = scriptJs;
-    dom.window.document.body.appendChild(scriptEl);
+    for (const fonte of [domJs, interacoesJs, scriptJs, terminalJs]) {
+        const scriptEl = dom.window.document.createElement('script');
+        scriptEl.textContent = fonte;
+        dom.window.document.body.appendChild(scriptEl);
+    }
 
     return { dom, window: dom.window, document: dom.window.document, erros, chamadasFetch };
 }
@@ -120,10 +125,11 @@ teste('snapshot hostil: payload XSS no nome/descrição/linguagem vira texto lit
     afirmar(cards[0].querySelector('h3').textContent === REPO_XSS.name, 'nome do repo não aparece literal');
     afirmar(cards[0].textContent.includes('<script>alert(1)</script>'), 'descrição não aparece literal');
     afirmar(cards[0].textContent.includes('<svg onload=alert(3)>'), 'linguagem não aparece literal');
-    // Nenhum elemento hostil foi criado: o HTML já traz 4 <script>
-    // (JSON-LD, analytics, script.js — sem CDN desde 16/12/2026) e o teste injeta o
-    // script.js real — 5 no total. Um 6º seria o payload executando.
-    afirmar(document.querySelectorAll('script').length === 4, `scripts no DOM: ${document.querySelectorAll('script').length} (esperava 4 — sem CDN Typed desde 16/12/2026)`);
+    // Nenhum elemento hostil foi criado: o HTML traz 6 <script>
+    // (JSON-LD, analytics, dom, interacoes, script.js, terminal) e o
+    // teste injeta os 4 arquivos reais — 10 no total. Um 11º seria o
+    // payload executando.
+    afirmar(document.querySelectorAll('script').length === 10, `scripts no DOM: ${document.querySelectorAll('script').length} (esperava 10)`);
     const scriptsComPayload = Array.from(document.querySelectorAll('script')).filter((s) => s.textContent.includes('alert(1)'));
     afirmar(scriptsComPayload.length === 0, 'o payload aparece dentro de um <script>');
     afirmar(!cards[0].querySelector('img'), 'um <img> foi criado pelo payload');

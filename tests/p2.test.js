@@ -17,7 +17,7 @@ const { JSDOM } = require('jsdom');
 const RAIZ = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
 const css = fs.readFileSync(path.join(RAIZ, 'style.css'), 'utf8');
-const scriptJs = fs.readFileSync(path.join(RAIZ, 'script.js'), 'utf8');
+const scriptJs = fs.readFileSync(path.join(RAIZ, 'js', 'dom.js'), 'utf8'); // ícones Lucide vivem em js/dom.js desde a divisão do monolito (17/12/2026)
 const tokensCss = fs.readFileSync(path.join(RAIZ, 'css', 'tokens.css'), 'utf8');
 const analyticsJs = require(path.join(RAIZ, 'js', 'analytics.js'));
 const docsAnalytics = fs.readFileSync(path.join(RAIZ, 'docs', 'analytics.md'), 'utf8');
@@ -56,15 +56,16 @@ function contemUrl(texto, host, caminho) {
    tokens.css compartilhado (P2, item 1)
    ============================================================ */
 
-teste('tokens: arquivo marcado como compartilhado e idêntico em espírito ao do lafaiat', () => {
-    afirmar(tokensCss.includes('ARQUIVO COMPARTILHADO'), 'tokens.css sem o marcador de arquivo compartilhado');
-    afirmar(tokensCss.includes('site-lafaiat'), 'tokens.css não cita o site-lafaiat como co-dono do arquivo');
-    afirmar(tokensCss.includes('sistema-reconhecimento-facial'), 'tokens.css não registra o facial como pendente');
+teste('tokens: identidade própria do portfólio, distinta da paleta Armadaine (A92)', () => {
+    afirmar(tokensCss.includes('identidade PRÓPRIA'), 'tokens.css sem o marcador de identidade própria');
     afirmar(tokensCss.includes(':root'), 'tokens.css sem :root');
+    const ui = (html + css + tokensCss).toLowerCase();
+    const paletaArmadaine = ['#0a1628', '#00d4b8', '#ffb020'].every((c) => ui.includes(c));
+    afirmar(!paletaArmadaine, 'paleta Armadaine completa ainda presente na UI');
 });
 
-teste('tokens: identidade do ecossistema travada (navy/teal/amber, Montserrat/Inter)', () => {
-    for (const token of ['--navy: #0A1628', '--teal: #00D4B8', '--amber: #FFB020',
+teste('tokens: identidade própria travada (navy/teal/amber próprios, Montserrat/Inter)', () => {
+    for (const token of ['--navy: #0B1D2E', '--teal: #2BD9BE', '--amber: #F5B544',
         '--font-head: "Montserrat"', '--font-body: "Inter"']) {
         afirmar(tokensCss.includes(token), `token ausente em tokens.css: ${token}`);
     }
@@ -89,12 +90,7 @@ teste('tokens: escala de espaçamento definida (base 4px)', () => {
     }
 });
 
-teste('tokens: seção do lafaiat presente (o arquivo é a união dos dois)', () => {
-    for (const token of ['--font-sans: "Poppins"', '--ink: #1a1a1a', '--body-text: #333333',
-        '--muted: #4d4d4d', '--surface: #ffffff', '--dark: #141414',
-        '--max-width: 1080px']) {
-        afirmar(tokensCss.includes(token), `token do lafaiat ausente em tokens.css: ${token}`);
-    }
+teste('tokens: toda variável usada por style.css é definida em tokens.css', () => {
     // Toda variável usada por style.css existe no tokens.css (ou é --radius-lg/md).
     const usados = new Set([...css.matchAll(/var\(--([a-z0-9-]+)\)/g)].map((m) => m[1]));
     for (const nome of usados) {
@@ -133,7 +129,7 @@ teste('lucide: menu/terminal/busca/e-mail com a geometria exata do lucide-static
         'e-mail com path arredondado antigo; 0.469.0 usa 8.97/1.94');
 });
 
-teste('lucide: estrela do script.js com o path exato do lucide-static 0.469.0', () => {
+teste('lucide: estrela do js/dom.js com o path exato do lucide-static 0.469.0', () => {
     afirmar(scriptJs.includes('2.123 2.123'), 'script.js: estrela sem o 2.123 do lucide 0.469.0');
     afirmar(!/a2\.12 2\.12/.test(scriptJs), 'script.js: estrela ainda com o 2.12 arredondado antigo');
 });
@@ -197,6 +193,8 @@ teste('analytics: configs inválidas não injetam nada (nunca apontar para o nad
         { enabled: true, provider: 'plausible', scriptUrl: 'https://analytics.exemplo.com/js/script.js', siteId: '' },
         { enabled: true, provider: 'plausible', scriptUrl: 'https://analytics.exemplo.com/js/script.js', siteId: 'com espaço' },
         { enabled: true, provider: 'umami', scriptUrl: '', siteId: '123e4567-e89b-12d3-a456-426614174000' },
+        // credencial embutida na URL nunca (mutante vivo 17/12/2026)
+        { enabled: true, provider: 'plausible', scriptUrl: 'https://user:senha@analytics.exemplo.com/js/script.js', siteId: 'x.com' },
         null,
         undefined
     ];

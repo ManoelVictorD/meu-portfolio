@@ -1,8 +1,9 @@
 /* ============================================================
    Portfólio — Manoel Victor Duarte
-   Interações: menu mobile, hero editorial estático,
-   link ativo na rolagem, filtro + busca de projetos,
-   voltar ao topo, animação de entrada e ano dinâmico.
+   Projetos + filtro/busca + chips de stack. Interações gerais
+   vivem em js/interacoes.js, utilitários de DOM em js/dom.js e
+   o terminal em js/terminal.js (divisão do monolito, A89/F68,
+   17/12/2026) — carregados nesta ordem no index.html.
    Projetos: destaques DINÂMICOS — todos os repositórios públicos
    (do snapshot local data/repos.json) + o e-book — em carrossel
    que rola sozinho; e lista ao vivo do mesmo snapshot (sem chave,
@@ -13,154 +14,14 @@
 (function () {
     'use strict';
 
-    /* ---------- Ano atual no rodapé ---------- */
-    var anoEl = document.getElementById('ano-atual');
-    if (anoEl) {
-        anoEl.textContent = String(new Date().getFullYear());
-    }
+    var criarEl = window.PortfolioDom.criarEl;
+    var criarIcone = window.PortfolioDom.criarIcone;
+    var limparGrade = window.PortfolioDom.limparGrade;
+    var criarCardLink = window.PortfolioDom.criarLinkProjeto;
+    var criarListaTech = window.PortfolioDom.criarListaTech;
+    var movimentoReduzido = window.PortfolioInteracoes.movimentoReduzido;
+    var prepararRevelacao = window.PortfolioInteracoes.prepararRevelacao;
 
-    /* Hero editorial estático (16/12/2026): sem Typed.js de CDN — o
-       papel vem escrito no HTML, em pt-BR, sem depender de terceiro. */
-
-    /* ---------- Menu mobile ---------- */
-    var menuToggle = document.querySelector('.menu-toggle');
-    var nav = document.getElementById('menu-principal');
-
-    function fecharMenu() {
-        if (!menuToggle || !nav) {
-            return;
-        }
-        nav.classList.remove('aberto');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Abrir menu');
-        alternarIconeMenu(false);
-    }
-
-    /* O botão tem os dois ícones Lucide embutidos (menu e X); só
-       alterna qual está visível — sem trocar classe de fonte.
-       `hidden` vai por atributo (set/removeAttribute): SVG não tem
-       a propriedade IDL `hidden` do HTMLElement, então `el.hidden`
-       criaria só uma propriedade solta sem efeito visual. */
-    function alternarIconeMenu(aberto) {
-        var iconeMenu = menuToggle.querySelector('.icone-menu');
-        var iconeFechar = menuToggle.querySelector('.icone-fechar');
-        if (iconeMenu) {
-            if (aberto) {
-                iconeMenu.setAttribute('hidden', '');
-            } else {
-                iconeMenu.removeAttribute('hidden');
-            }
-        }
-        if (iconeFechar) {
-            if (aberto) {
-                iconeFechar.removeAttribute('hidden');
-            } else {
-                iconeFechar.setAttribute('hidden', '');
-            }
-        }
-    }
-
-    if (menuToggle && nav) {
-        menuToggle.addEventListener('click', function () {
-            var aberto = nav.classList.toggle('aberto');
-            menuToggle.setAttribute('aria-expanded', String(aberto));
-            menuToggle.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
-            alternarIconeMenu(aberto);
-        });
-
-        nav.querySelectorAll('a').forEach(function (link) {
-            link.addEventListener('click', fecharMenu);
-        });
-
-        document.addEventListener('keydown', function (evento) {
-            if (evento.key === 'Escape') {
-                fecharMenu();
-            }
-        });
-    }
-
-    /* ---------- Sombra do header + botão voltar ao topo ---------- */
-    var header = document.querySelector('.site-header');
-    var topoBtn = document.querySelector('.voltar-topo');
-
-    function aoRolar() {
-        var y = window.scrollY || window.pageYOffset;
-        if (header) {
-            header.classList.toggle('rolado', y > 10);
-        }
-        if (topoBtn) {
-            topoBtn.hidden = y < 600;
-        }
-    }
-
-    window.addEventListener('scroll', aoRolar, { passive: true });
-    aoRolar();
-
-    if (topoBtn) {
-        topoBtn.addEventListener('click', function () {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    }
-
-    /* ---------- Link ativo conforme a seção visível ----------
-       Só seções com link no nav: #todos-projetos não tem link, e
-       observá-la apagava o item ativo ao rolar por ela. */
-    var secoes = Array.prototype.filter.call(document.querySelectorAll('main section[id]'), function (secao) {
-        return !!document.querySelector('.nav-link[href="#' + secao.id + '"]');
-    });
-    var linksNav = document.querySelectorAll('.nav-link');
-
-    function marcarAtivo(id) {
-        linksNav.forEach(function (link) {
-            var alvo = link.getAttribute('href');
-            link.classList.toggle('ativo', alvo === '#' + id);
-        });
-    }
-
-    if ('IntersectionObserver' in window && secoes.length > 0) {
-        var observadorSecoes = new IntersectionObserver(function (entradas) {
-            entradas.forEach(function (entrada) {
-                if (entrada.isIntersecting) {
-                    marcarAtivo(entrada.target.id);
-                }
-            });
-        }, { rootMargin: '-45% 0px -50% 0px' });
-        secoes.forEach(function (secao) {
-            observadorSecoes.observe(secao);
-        });
-    }
-
-    /* ---------- Animação de entrada ----------
-       Respeita prefers-reduced-motion: sem ele, tudo aparece.
-       Reutilizável: os cards renderizados depois do carregamento
-       também passam por aqui (prepararRevelacao). */
-    var movimentoReduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var observadorRevelar = null;
-
-    if ('IntersectionObserver' in window && !movimentoReduzido) {
-        observadorRevelar = new IntersectionObserver(function (entradas, observador) {
-            entradas.forEach(function (entrada) {
-                if (entrada.isIntersecting) {
-                    entrada.target.classList.add('visivel');
-                    observador.unobserve(entrada.target);
-                }
-            });
-        }, { threshold: 0.12 });
-    }
-
-    function prepararRevelacao() {
-        var elementos = document.querySelectorAll('.revelar:not(.observado)');
-        elementos.forEach(function (el) {
-            el.classList.add('observado');
-            if (observadorRevelar) {
-                observadorRevelar.observe(el);
-            } else {
-                el.classList.add('visivel');
-            }
-        });
-    }
-
-    prepararRevelacao();
 
     /* ============================================================
        PROJETOS — portfólio vivo
@@ -268,101 +129,6 @@
         return formatoData ? formatoData.format(data) : data.toLocaleDateString('pt-BR');
     }
 
-    /* ---------- Utilitários de DOM (sem innerHTML com dados) ---------- */
-    function criarEl(tag, classe, texto) {
-        var el = document.createElement(tag);
-        if (classe) {
-            el.className = classe;
-        }
-        if (texto !== undefined && texto !== null) {
-            el.textContent = texto;
-        }
-        return el;
-    }
-
-    /* ---------- Ícones Lucide criados no JS ----------
-       Só os ícones que o JS precisa criar (seta dos links de
-       projeto, estrela de repositório). Caminhos (`d`) copiados
-       dos SVGs do lucide-icons/lucide (ISC) — strings estáticas,
-       nunca dados externos; o SVG é montado via createElementNS,
-       sem innerHTML, como o resto do DOM do script. */
-    var SVG_NS = 'http://www.w3.org/2000/svg';
-    var ICONES_LUCIDE = {
-        'arrow-up-right': ['M7 7h10v10', 'M7 17 17 7'],
-        'star': ['M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z']
-    };
-
-    function criarIcone(nome) {
-        var svg = document.createElementNS(SVG_NS, 'svg');
-        svg.setAttribute('class', 'icone');
-        svg.setAttribute('aria-hidden', 'true');
-        svg.setAttribute('viewBox', '0 0 24 24');
-        svg.setAttribute('fill', 'none');
-        svg.setAttribute('stroke', 'currentColor');
-        svg.setAttribute('stroke-width', '2');
-        svg.setAttribute('stroke-linecap', 'round');
-        svg.setAttribute('stroke-linejoin', 'round');
-        (ICONES_LUCIDE[nome] || []).forEach(function (d) {
-            var caminho = document.createElementNS(SVG_NS, 'path');
-            caminho.setAttribute('d', d);
-            svg.appendChild(caminho);
-        });
-        return svg;
-    }
-
-    function limparGrade(grade) {
-        while (grade.firstChild) {
-            grade.removeChild(grade.firstChild);
-        }
-    }
-
-    function urlSegura(url) {
-        // Allowlist de host (A9): só GitHub (repos) e o encurtador do
-        // e-book; credencial embutida (user:pass@host) é recusada —
-        // "https://github.com@evil.com" tem host real evil.com.
-        if (typeof url !== 'string') {
-            return null;
-        }
-        try {
-            var u = new URL(url);
-            if (u.protocol !== 'https:' || u.username || u.password) {
-                return null;
-            }
-            return (u.hostname === 'github.com' || u.hostname === 'hotm.art')
-                ? u.href : null;
-        } catch (e) {
-            return null;
-        }
-    }
-
-    function criarLinkProjeto(url, rotulo, descricaoAcessivel) {
-        var link = criarEl('a', 'projeto-link');
-        var href = urlSegura(url);
-        if (href) {
-            link.setAttribute('href', href);
-        } else {
-            link.setAttribute('href', 'https://github.com/ManoelVictorD');
-        }
-        link.setAttribute('target', '_blank');
-        link.setAttribute('rel', 'noopener');
-        link.appendChild(document.createTextNode(rotulo + ' '));
-        link.appendChild(criarIcone('arrow-up-right'));
-        if (descricaoAcessivel) {
-            var sr = criarEl('span', 'sr-only', ' — ' + descricaoAcessivel);
-            link.appendChild(sr);
-        }
-        return link;
-    }
-
-    function criarListaTech(tecnologias) {
-        var ul = criarEl('ul', 'projeto-tech');
-        ul.setAttribute('aria-label', 'Tecnologias');
-        (tecnologias || []).forEach(function (tech) {
-            ul.appendChild(criarEl('li', null, String(tech)));
-        });
-        return ul;
-    }
-
     /* ---------- Card de projeto em destaque (de projects.json) ---------- */
     function criarCardProjeto(proj, indice) {
         var card = criarEl('article', 'projeto-card revelar');
@@ -377,7 +143,7 @@
         card.appendChild(criarEl('h3', null, proj.titulo || 'Projeto'));
         card.appendChild(criarEl('p', null, proj.descricao || ''));
         card.appendChild(criarListaTech(proj.tecnologias));
-        card.appendChild(criarLinkProjeto(proj.url, proj.rotuloLink || 'Ver no GitHub', proj.titulo || ''));
+        card.appendChild(criarCardLink(proj.url, proj.rotuloLink || 'Ver no GitHub', proj.titulo || ''));
         return card;
     }
 
@@ -398,7 +164,7 @@
         if (repo.language) {
             var lang = criarEl('span', 'projeto-linguagem');
             var ponto = criarEl('span', 'ponto-linguagem');
-            ponto.style.backgroundColor = CORES_LINGUAGEM[repo.language] || '#00D4B8';
+            ponto.style.backgroundColor = CORES_LINGUAGEM[repo.language] || '#2BD9BE';
             ponto.setAttribute('aria-hidden', 'true');
             lang.appendChild(ponto);
             lang.appendChild(document.createTextNode(repo.language));
@@ -416,7 +182,7 @@
         }
         card.appendChild(meta);
 
-        card.appendChild(criarLinkProjeto(repo.html_url, 'Ver no GitHub', 'repositório ' + (repo.name || '')));
+        card.appendChild(criarCardLink(repo.html_url, 'Ver no GitHub', 'repositório ' + (repo.name || '')));
         return card;
     }
 
@@ -430,6 +196,7 @@
     /* Lista de destaques já carregada — o terminal `projetos` lê
        daqui (título + tecnologias de cada item). */
     var projetosDestaque = [];
+    window.PortfolioDestaques = projetosDestaque;
     var INTERVALO_CARROSSEL_MS = 4500;
     var temporizadorCarrossel = null;
     var carrosselPausado = false;
@@ -595,6 +362,7 @@
             });
         limparGrade(gradeDestaque);
         projetosDestaque = [];
+        window.PortfolioDestaques = projetosDestaque;
         lista.forEach(function (repo, i) {
             var card = criarCardRepo(repo, i);
             var cat = categoriaParaRepo(repo);
@@ -631,6 +399,7 @@
                 limparGrade(gradeDestaque);
                 gradeDestaque.appendChild(criarCardProjeto(EBOOK_DESTAQUE, 0));
                 projetosDestaque = [{ titulo: EBOOK_DESTAQUE.titulo, tecnologias: EBOOK_DESTAQUE.tecnologias }];
+                window.PortfolioDestaques = projetosDestaque;
                 var nota = criarEl('p', 'estado-projetos', 'Os repositórios não puderam ser carregados agora (dados indisponíveis). ');
                 var link = criarEl('a');
                 link.setAttribute('href', 'https://github.com/ManoelVictorD?tab=repositories');
@@ -894,58 +663,11 @@
         });
     }
 
-    /* ---------- Spotlight do cursor (luz que segue o mouse) ---------- */
-    var spotlight = document.querySelector('.spotlight');
-    var ponteiroFino = window.matchMedia('(pointer: fine)').matches;
-    if (spotlight && ponteiroFino && !movimentoReduzido) {
-        var spotlightPendente = false;
-        document.addEventListener('mousemove', function (e) {
-            if (spotlightPendente) return;
-            spotlightPendente = true;
-            requestAnimationFrame(function () {
-                spotlight.style.setProperty('--mx', e.clientX + 'px');
-                spotlight.style.setProperty('--my', e.clientY + 'px');
-                spotlightPendente = false;
-            });
-        }, { passive: true });
-    } else if (spotlight) {
-        spotlight.style.display = 'none';
-    }
-
-    /* ---------- Barra de progresso de rolagem ---------- */
-    var progressoPreenchimento = document.getElementById('progresso-preenchimento');
-    function atualizarProgresso() {
-        if (!progressoPreenchimento) return;
-        var maximo = document.documentElement.scrollHeight - window.innerHeight;
-        var pct = maximo > 0 ? (window.scrollY / maximo) * 100 : 0;
-        progressoPreenchimento.style.width = pct.toFixed(2) + '%';
-    }
-    window.addEventListener('scroll', function () {
-        requestAnimationFrame(atualizarProgresso);
-    }, { passive: true });
-    atualizarProgresso();
-
-    /* ---------- Botões magnéticos (atraídos pelo cursor) ---------- */
-    if (ponteiroFino && !movimentoReduzido) {
-        document.querySelectorAll('.btn-primario, .btn-secundario, .btn-contato').forEach(function (btn) {
-            btn.addEventListener('mousemove', function (e) {
-                var r = btn.getBoundingClientRect();
-                var dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
-                var dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
-                btn.style.transform = 'translate(' + (dx * 5).toFixed(1) + 'px,' + (dy * 4).toFixed(1) + 'px)';
-            });
-            btn.addEventListener('mouseleave', function () { btn.style.transform = ''; });
-        });
-    }
-
     /* ---------- Chips de stack filtram os projetos ---------- */
     var listaStacks = document.querySelector('.stack-chips');
     if (listaStacks) {
-        listaStacks.querySelectorAll('li').forEach(function (chip) {
-            chip.setAttribute('tabindex', '0');
-            chip.setAttribute('role', 'button');
-            chip.setAttribute('title', 'Filtrar projetos por ' + chip.textContent.trim());
-        });
+        /* Chips são <button> reais no HTML (axe: li com role=button
+           quebrava a semântica de lista — corrigido 17/12/2026). */
         function filtrarPorStack(tech) {
             botoesFiltro.forEach(function (b) {
                 b.classList.remove('ativo');
@@ -966,186 +688,8 @@
             }
         }
         listaStacks.addEventListener('click', function (e) {
-            var chip = e.target.closest('li');
+            var chip = e.target.closest('.stack-chip');
             if (chip) { filtrarPorStack(chip.textContent.trim()); }
-        });
-        listaStacks.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-                var chip = e.target.closest('li');
-                if (chip) { e.preventDefault(); filtrarPorStack(chip.textContent.trim()); }
-            }
-        });
-    }
-
-    /* ---------- Terminal (easter egg — tecla ` ou botão no rodapé) ---------- */
-    var terminal = document.getElementById('terminal');
-    var terminalSaida = document.getElementById('terminal-saida');
-    var terminalEntrada = document.getElementById('terminal-entrada');
-    var terminalAbrir = document.getElementById('terminal-abrir');
-    var terminalFechar = document.getElementById('terminal-fechar');
-    var terminalBoasVindas = false;
-    var ultimoFoco = null;
-
-    function terminalImprimir(itens) {
-        if (!terminalSaida) return;
-        itens.forEach(function (item) {
-            if (typeof item === 'string') {
-                terminalSaida.appendChild(document.createTextNode(item + '\n'));
-            } else if (item && item.rotulo && item.href) {
-                var a = criarEl('a', null, item.rotulo);
-                a.setAttribute('href', item.href);
-                a.setAttribute('target', '_blank');
-                a.setAttribute('rel', 'noopener');
-                terminalSaida.appendChild(a);
-                terminalSaida.appendChild(document.createTextNode('\n'));
-            }
-        });
-        terminalSaida.scrollTop = terminalSaida.scrollHeight;
-    }
-
-    function terminalAbrirJanela() {
-        if (!terminal) return;
-        ultimoFoco = document.activeElement;
-        terminal.hidden = false;
-        if (!terminalBoasVindas) {
-            terminalBoasVindas = true;
-            terminalImprimir([
-                'Bem-vindo ao terminal do portfólio de Manoel Victor Duarte.',
-                'Digite help para ver os comandos disponíveis.',
-                ''
-            ]);
-        }
-        if (terminalEntrada) { terminalEntrada.focus(); }
-    }
-
-    function terminalFecharJanela() {
-        if (!terminal) return;
-        terminal.hidden = true;
-        if (ultimoFoco && ultimoFoco.focus) { ultimoFoco.focus(); }
-    }
-
-    function terminalExecutar(comandoRaw) {
-        var comando = comandoRaw.trim().toLowerCase();
-        terminalImprimir(['$ ' + comandoRaw.trim()]);
-        if (comando === '') return;
-        if (comando === 'help') {
-            terminalImprimir([
-                'Comandos disponíveis:',
-                '  projetos   — lista os projetos em destaque',
-                '  sobre      — quem é o Manoel',
-                '  servicos   — os serviços da Armadaine',
-                '  contato    — como falar com o Manoel',
-                '  github     — abrir o perfil no GitHub',
-                '  linkedin   — abrir o perfil no LinkedIn',
-                '  clear      — limpar o terminal',
-                '  sair       — fechar o terminal',
-                ''
-            ]);
-        } else if (comando === 'projetos') {
-            if (projetosDestaque.length > 0) {
-                var linhas = ['Projetos em destaque:'];
-                projetosDestaque.forEach(function (proj) {
-                    var techs = (proj.tecnologias || []).join(', ');
-                    linhas.push('  • ' + (proj.titulo || 'Projeto') + (techs ? ' (' + techs + ')' : ''));
-                });
-                linhas.push('');
-                terminalImprimir(linhas);
-            } else {
-                terminalImprimir([
-                    'Os projetos em destaque ainda não foram carregados.',
-                    { rotulo: 'Veja todos os projetos no GitHub', href: 'https://github.com/ManoelVictorD?tab=repositories' },
-                    ''
-                ]);
-            }
-        } else if (comando === 'sobre') {
-            terminalImprimir([
-                'Manoel Victor Duarte — Fundador da Armadaine.',
-                'IA Aplicada, Dados, Cloud, Cybersecurity e Engenharia de Software.',
-                'Belo Horizonte, MG, Brasil.',
-                ''
-            ]);
-        } else if (comando === 'servicos') {
-            terminalImprimir([
-                'Serviços da Armadaine:',
-                '  • Diagnóstico LGPD + Shadow AI',
-                '  • Adequação LGPD + Governança de IA Aplicada',
-                '  • DPO as a Service + Governança Contínua',
-                ''
-            ]);
-        } else if (comando === 'contato') {
-            terminalImprimir([
-                'Como falar com o Manoel:',
-                { rotulo: '  • E-mail: victorduarterabelo@live.com', href: 'mailto:victorduarterabelo@live.com' },
-                { rotulo: '  • LinkedIn: /in/manoelvictorduarte', href: 'https://www.linkedin.com/in/manoelvictorduarte/' },
-                { rotulo: '  • WhatsApp: (11) 94132-1467', href: 'https://wa.me/5511941321467' },
-                ''
-            ]);
-        } else if (comando === 'github') {
-            terminalImprimir([{ rotulo: 'GitHub: github.com/ManoelVictorD (clique para abrir)', href: 'https://github.com/ManoelVictorD' }, '']);
-        } else if (comando === 'linkedin') {
-            terminalImprimir([{ rotulo: 'LinkedIn: /in/manoelvictorduarte (clique para abrir)', href: 'https://www.linkedin.com/in/manoelvictorduarte/' }, '']);
-        } else if (comando === 'clear') {
-            if (terminalSaida) { terminalSaida.textContent = ''; }
-        } else if (comando === 'sair' || comando === 'exit' || comando === 'fechar') {
-            terminalFecharJanela();
-        } else {
-            terminalImprimir(['Comando não reconhecido: "' + comandoRaw.trim() + '". Digite help para ver os comandos.', '']);
-        }
-    }
-
-    if (terminal && terminalEntrada) {
-        if (terminalAbrir) {
-            terminalAbrir.addEventListener('click', terminalAbrirJanela);
-        }
-        if (terminalFechar) {
-            terminalFechar.addEventListener('click', terminalFecharJanela);
-        }
-        terminal.addEventListener('click', function (e) {
-            if (e.target === terminal) { terminalFecharJanela(); }
-        });
-        terminalEntrada.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter') {
-                terminalExecutar(terminalEntrada.value);
-                terminalEntrada.value = '';
-            } else if (e.key === 'Escape') {
-                terminalFecharJanela();
-            }
-        });
-        /* Armadilha de foco: com role="dialog" aria-modal="true", o
-           Tab não pode escapar para a página atrás do overlay
-           enquanto o terminal estiver aberto. A restauração de
-           foco ao fechar (terminalFecharJanela) não muda. */
-        terminal.addEventListener('keydown', function (e) {
-            if (e.key !== 'Tab') {
-                return;
-            }
-            var candidatos = Array.prototype.slice.call(terminal.querySelectorAll('button, input, a[href]'))
-                .filter(function (el) { return !el.disabled; });
-            var visiveis = candidatos.filter(function (el) { return el.offsetParent !== null; });
-            var focaveis = visiveis.length > 0 ? visiveis : candidatos;
-            if (focaveis.length === 0) {
-                return;
-            }
-            var primeiro = focaveis[0];
-            var ultimo = focaveis[focaveis.length - 1];
-            if (e.shiftKey && document.activeElement === primeiro) {
-                e.preventDefault();
-                ultimo.focus();
-            } else if (!e.shiftKey && document.activeElement === ultimo) {
-                e.preventDefault();
-                primeiro.focus();
-            }
-        });
-        document.addEventListener('keydown', function (e) {
-            var alvo = document.activeElement;
-            var digitando = alvo && (alvo.tagName === 'INPUT' || alvo.tagName === 'TEXTAREA');
-            /* e.code === 'Backquote': em teclados ABNT2 a crase é tecla
-               morta e e.key pode vir como "Dead" em vez de "`". */
-            if ((e.key === '`' || e.code === 'Backquote') && !digitando) {
-                if (terminal.hidden) { terminalAbrirJanela(); } else { terminalFecharJanela(); }
-            } else if (e.key === 'Escape' && !terminal.hidden) {
-                terminalFecharJanela();
-            }
         });
     }
 

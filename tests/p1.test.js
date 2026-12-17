@@ -17,6 +17,9 @@ const RAIZ = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
 const css = fs.readFileSync(path.join(RAIZ, 'style.css'), 'utf8');
 const scriptJs = fs.readFileSync(path.join(RAIZ, 'script.js'), 'utf8');
+const domJs = fs.readFileSync(path.join(RAIZ, 'js', 'dom.js'), 'utf8');
+const interacoesJs = fs.readFileSync(path.join(RAIZ, 'js', 'interacoes.js'), 'utf8');
+const terminalJs = fs.readFileSync(path.join(RAIZ, 'js', 'terminal.js'), 'utf8');
 const tokensCss = fs.readFileSync(path.join(RAIZ, 'css', 'tokens.css'), 'utf8');
 const fontsCss = fs.readFileSync(path.join(RAIZ, 'css', 'fonts.css'), 'utf8');
 const projectsJsonTexto = fs.readFileSync(path.join(RAIZ, 'projects.json'), 'utf8');
@@ -88,9 +91,11 @@ function montar() {
         }
     });
 
-    const scriptEl = dom.window.document.createElement('script');
-    scriptEl.textContent = scriptJs;
-    dom.window.document.body.appendChild(scriptEl);
+    for (const fonte of [domJs, interacoesJs, scriptJs, terminalJs]) {
+        const scriptEl = dom.window.document.createElement('script');
+        scriptEl.textContent = fonte;
+        dom.window.document.body.appendChild(scriptEl);
+    }
 
     return { dom, window: dom.window, document: dom.window.document, erros };
 }
@@ -198,7 +203,7 @@ teste('fontes: nenhuma dependência de fonte em runtime externo', () => {
 
 teste('tokens: css/tokens.css tem :root com os tokens travados', () => {
     afirmar(tokensCss.includes(':root'), 'tokens.css sem :root');
-    for (const token of ['--navy: #0A1628', '--teal: #00D4B8', '--amber: #FFB020', '--font-head', '--font-body', '--radius-lg: 14px']) { // P2: --radius virou escala (md 10px / lg 14px); o valor 14px continua travado
+    for (const token of ['--navy: #0B1D2E', '--teal: #2BD9BE', '--amber: #F5B544', '--font-head', '--font-body', '--radius-lg: 14px']) { // P2: --radius virou escala (md 10px / lg 14px); o valor 14px continua travado
         afirmar(tokensCss.includes(token), `token ausente em tokens.css: ${token}`);
     }
     afirmar(!css.includes(':root'), 'style.css ainda define :root (tokens devem viver em css/tokens.css)');

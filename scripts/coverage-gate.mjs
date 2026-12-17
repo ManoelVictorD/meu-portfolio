@@ -1,6 +1,7 @@
 // Coverage gate sem dependencia nova (V8 coverage do Node).
-// Roda a suite com NODE_V8_COVERAGE e calcula linhas executadas de
-// script.js + js/analytics.js; falha abaixo do limiar (ratchet).
+// Roda a suite com NODE_V8_COVERAGE e calcula linhas executadas dos
+// alvos de scripts/coverage.config.mjs; falha abaixo do threshold
+// (ratchet medido, A82/F61). Uso: node scripts/coverage-gate.mjs --coverage
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -8,11 +9,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const config = (await import('./coverage.config.mjs')).default;
 const minArg = process.argv.indexOf('--min');
-const minimo = minArg >= 0 ? Number(process.argv[minArg + 1]) : 0;
+const minimo = minArg >= 0 ? Number(process.argv[minArg + 1]) : config.thresholds.lines;
 const coverDir = fs.mkdtempSync(path.join(os.tmpdir(), 'v8cov-'));
-const testes = ['tests/dom.test.js', 'tests/p1.test.js', 'tests/p2.test.js',
-  'tests/adversario.test.js', 'tests/fuzz.test.js', 'tests/elevacao.test.js'];
+const testes = config.tests;
 for (const teste of testes) {
   const r = spawnSync(process.execPath, [teste], {
     cwd: raiz, stdio: 'inherit',
@@ -24,7 +25,7 @@ for (const teste of testes) {
 // do processo Node — medido e provado 16/12. O gate cobre
 // js/analytics.js (100% medido); script.js e coberto pelos testes
 // DOM/adversario/fuzz, sem percentual inventado.
-const alvos = ['js/analytics.js'];
+const alvos = config.targets;
 let total = 0, executadas = 0;
 for (const alvo of alvos) {
   const fonte = fs.readFileSync(path.join(raiz, alvo), 'utf8');

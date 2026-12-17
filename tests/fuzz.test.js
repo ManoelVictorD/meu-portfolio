@@ -12,6 +12,9 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 const RAIZ = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
 const scriptJs = fs.readFileSync(path.join(RAIZ, 'script.js'), 'utf8');
+const domJs = fs.readFileSync(path.join(RAIZ, 'js', 'dom.js'), 'utf8');
+const interacoesJs = fs.readFileSync(path.join(RAIZ, 'js', 'interacoes.js'), 'utf8');
+const terminalJs = fs.readFileSync(path.join(RAIZ, 'js', 'terminal.js'), 'utf8');
 
 // PRNG determinístico (mulberry32) — mesma corrida em todo CI.
 let estado = 0xC0FFEE;
@@ -59,9 +62,11 @@ function montar(reposSnapshot, cacheRepos) {
     }
   });
   if (cacheRepos !== undefined) dom.window.localStorage.setItem('portfolio:repos:v1', cacheRepos);
-  const el = dom.window.document.createElement('script');
-  el.textContent = scriptJs;
-  dom.window.document.body.appendChild(el);
+  for (const fonte of [domJs, interacoesJs, scriptJs, terminalJs]) {
+    const el = dom.window.document.createElement('script');
+    el.textContent = fonte;
+    dom.window.document.body.appendChild(el);
+  }
   return { dom, document: dom.window.document, erros };
 }
 const esperar = (ms = 30) => new Promise((r) => setTimeout(r, ms));
@@ -77,7 +82,7 @@ const esperar = (ms = 30) => new Promise((r) => setTimeout(r, ms));
     await esperar();
     casos++;
     const scripts = document.querySelectorAll('script').length;
-    if (scripts !== 4) throw new Error(`caso ${i}: ${scripts} scripts (esperava 4 — sem CDN Typed desde 16/12/2026)`);
+    if (scripts !== 10) throw new Error(`caso ${i}: ${scripts} scripts (esperava 10 — 6 do HTML + 4 injetados, sem CDN)`);
     const handlers = document.querySelectorAll('[onerror],[onload],[onclick]').length;
     if (handlers !== 0) throw new Error(`caso ${i}: ${handlers} handlers inline criados pelo dado`);
     for (const a of document.querySelectorAll('#grade-todos a, #grade-destaque a')) {
