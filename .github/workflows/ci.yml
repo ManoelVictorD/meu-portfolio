@@ -368,3 +368,9 @@ jobs:
           command -v google-chrome || command -v chromium || command -v chromium-browser || { echo "Chrome/Chromium não encontrado no runner"; exit 1; }
       - name: QA visual (A84/A85/A94/A96)
         run: node scripts/visual-qa.mjs
+      - name: Screenshots atuais (diagnóstico em falha)
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: visual-qa-screenshots
+          path: visual-qa-output/

@@ -194,7 +194,7 @@ teste('analytics: configs inválidas não injetam nada (nunca apontar para o nad
         { enabled: true, provider: 'plausible', scriptUrl: 'https://analytics.exemplo.com/js/script.js', siteId: 'com espaço' },
         { enabled: true, provider: 'umami', scriptUrl: '', siteId: '123e4567-e89b-12d3-a456-426614174000' },
         // credencial embutida na URL nunca (mutante vivo 17/12/2026)
-        { enabled: true, provider: 'plausible', scriptUrl: 'https://user:senha@analytics.exemplo.com/js/script.js', siteId: 'x.com' },
+        { enabled: true, provider: 'plausible', scriptUrl: (() => { const u = new URL('https://analytics.exemplo.com/js/script.js'); u.username = 'u'; u.password = 'p'; return u.href; })(), siteId: 'x.com' },
         null,
         undefined
     ];

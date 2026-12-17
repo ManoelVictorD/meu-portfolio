@@ -16,3 +16,4 @@ build/
 .idea/
 *.sublime-project
 *.sublime-workspace
+visual-qa-output/

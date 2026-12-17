@@ -134,7 +134,13 @@ async function main() {
         ...(chrome.includes('headless-shell') ? [] : ['--headless=new']),
         `--remote-debugging-port=${DEBUG_PORT}`, '--no-sandbox', '--disable-gpu',
         '--no-first-run', '--disable-extensions', '--disable-dev-shm-usage',
-        `--user-data-dir=${profileDir}`, '--window-size=1440,900', 'about:blank'
+        `--user-data-dir=${profileDir}`, '--window-size=1440,900',
+        // Renderização determinística entre headless-shell local e o
+        // Chrome do runner (diff de fonte/antialias reprovara o gate):
+        '--font-render-hinting=none', '--disable-lcd-text',
+        '--disable-font-subpixel-positioning', '--hide-scrollbars',
+        '--force-device-scale-factor=1', '--force-color-profile=srgb',
+        'about:blank'
     ];
     const proc = spawn(chrome, args, { stdio: 'ignore' });
     const falhas = [];
@@ -204,6 +210,8 @@ async function main() {
 
             const shot = await send('Page.captureScreenshot', { format: 'png', fromSurface: true });
             const png = Buffer.from(shot.data, 'base64');
+            await mkdir(join(RAIZ, 'visual-qa-output'), { recursive: true });
+            await writeFile(join(RAIZ, 'visual-qa-output', `${vp.nome}.png`), png);
             const baselinePath = join(BASELINES, `${vp.nome}.png`);
             if (atualizar) {
                 await mkdir(BASELINES, { recursive: true });
