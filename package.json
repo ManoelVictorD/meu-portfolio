@@ -22,7 +22,9 @@
     "test:mutation": "node scripts/mutation-check.mjs",
     "test:visual": "node scripts/visual-qa.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "lint": "node --check script.js && node --check js/dom.js && node --check js/interacoes.js && node --check js/terminal.js && node --check js/analytics.js"
+    "lint": "node scripts/lint-real.mjs",
+    "teclado-check": "node scripts/teclado-check.mjs",
+    "format-check": "node scripts/format-check.mjs"
   },
   "version": "1.0.0"
 }

@@ -8,6 +8,9 @@ on:
   workflow_dispatch: # disparo pós-merge do bot (A12, 15/12/2026)
   push:
   pull_request:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 # Permissões mínimas no nível do workflow (2026-12-06): só leitura.
 # O job codeql declara o próprio security-events: write (só ele precisa).
@@ -32,7 +35,7 @@ jobs:
           # undici/lib/interceptor/decompress.js (primeira execução do
           # CI, 2026-12-05). Localmente os testes passam no Node 24.
           node-version: 24.24.0
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
@@ -57,7 +60,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24.24.0
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       # Bloqueante para high/critical (P1, 2026-12-06): falha o CI
       # se qualquer vulnerabilidade high ou critical existir nas
       # dependências. O npm audit NÃO roda no sandbox local (o
@@ -78,7 +81,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24.24.0
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       # .htmlvalidate.cjs desliga `long-title` (P0, 2026-12-05): a
       # regra conta o `&amp;` do título como 5 caracteres (72 no
       # total), mas o título visível tem 68 (limite: 70). Encurtar o
@@ -244,7 +247,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24.24.0
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       # npm sbom gera a lista de materiais das dependências (só
       # devDependencies de teste/validação — o site em si não tem
       # dependência de runtime). Formato CycloneDX, artefato com
@@ -343,7 +346,7 @@ jobs:
       # mensagem no console — log, info, warning ou error — durante o
       # carregamento + a interação básica (filtro de projetos e seta do
       # carrossel de destaques). O script não tem dependência nova
-      # (usa só o Node 24) — por isso não há `npm ci` neste job.
+      # (usa só o Node 24) — por isso não há `npm ci --ignore-scripts` neste job.
       - name: Console silencioso (A39)
         run: node scripts/console-check.mjs --url http://127.0.0.1:8080/
 
@@ -360,7 +363,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24.24.0
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       # Chrome pré-instalado no runner (mesmo padrão do console-check
       # A39, sem Playwright): axe-core real reprova critical/serious,
       # screenshot desktop/tablet/mobile compara com as baselines

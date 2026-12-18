@@ -17,3 +17,13 @@ build/
 *.sublime-project
 *.sublime-workspace
 visual-qa-output/
+
+# higiene elevação ESP-17
+.env
+.env.*
+!.env.example
+coverage/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

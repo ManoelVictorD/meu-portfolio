@@ -128,3 +128,9 @@ MIT — veja [LICENSE](LICENSE).
 
 
 Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).
+
+## Como usar
+
+Abra o `index.html` da demonstração (link no topo) ou sirva a pasta com qualquer servidor estático local.
+
+Testes: rode a suíte do repositório antes de qualquer mudança (comando no `package.json`/CI). Contribuição: veja `CONTRIBUTING.md`.

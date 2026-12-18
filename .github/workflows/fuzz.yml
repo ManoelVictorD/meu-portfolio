@@ -8,6 +8,9 @@ on:
     branches: [main]
   schedule:
     - cron: '0 8 * * 0'
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -23,7 +26,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24.24.0
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - name: Fuzz dedicado (snapshot + localStorage)
         run: node tests/fuzz.test.js
   mutacao:
@@ -39,6 +42,6 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24.24.0
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - name: Mutação dirigida (thresholds.break = 100)
         run: node scripts/mutation-check.mjs
