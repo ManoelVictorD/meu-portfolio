@@ -2,6 +2,10 @@
 
 Portfólio pessoal de **Manoel Victor Duarte** — Software Engineer & AI Specialist, Fundador da [Armadaine](https://armadaine.online). Site estático de uma página, sem build nem dependências de servidor.
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](visual-baselines/desktop.png)
+
 ## Demonstração
 
 Após ativar o GitHub Pages (abaixo), o site fica disponível em:
