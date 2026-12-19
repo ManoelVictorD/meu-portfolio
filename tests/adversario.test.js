@@ -129,7 +129,7 @@ teste('snapshot hostil: payload XSS no nome/descrição/linguagem vira texto lit
     // (JSON-LD, analytics, dom, interacoes, script.js, terminal) e o
     // teste injeta os 4 arquivos reais — 10 no total. Um 11º seria o
     // payload executando.
-    afirmar(document.querySelectorAll('script').length === 10, `scripts no DOM: ${document.querySelectorAll('script').length} (esperava 10)`);
+    afirmar(document.querySelectorAll('script').length === 11, `scripts no DOM: ${document.querySelectorAll('script').length} (esperava 11, com frame-buster)`);
     const scriptsComPayload = Array.from(document.querySelectorAll('script')).filter((s) => s.textContent.includes('alert(1)'));
     afirmar(scriptsComPayload.length === 0, 'o payload aparece dentro de um <script>');
     afirmar(!cards[0].querySelector('img'), 'um <img> foi criado pelo payload');

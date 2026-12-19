@@ -82,7 +82,7 @@ const esperar = (ms = 30) => new Promise((r) => setTimeout(r, ms));
     await esperar();
     casos++;
     const scripts = document.querySelectorAll('script').length;
-    if (scripts !== 10) throw new Error(`caso ${i}: ${scripts} scripts (esperava 10 — 6 do HTML + 4 injetados, sem CDN)`);
+    if (scripts !== 11) throw new Error(`caso ${i}: ${scripts} scripts (esperava 11: 7 do HTML, incluindo frame-buster, + 4 injetados, sem CDN)`);
     const handlers = document.querySelectorAll('[onerror],[onload],[onclick]').length;
     if (handlers !== 0) throw new Error(`caso ${i}: ${handlers} handlers inline criados pelo dado`);
     for (const a of document.querySelectorAll('#grade-todos a, #grade-destaque a')) {
