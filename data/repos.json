@@ -1,5 +1,113 @@
 [
   {
+    "description": "Régua de Chuva: ESP32 mede o nível do córrego e da rua que alaga, classifica seguro, atenção e perigo e avisa antes de fechar a passagem. Simulador sem hardware.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/regua-de-chuva",
+    "language": "TypeScript",
+    "name": "regua-de-chuva",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-20T10:30:39Z"
+  },
+  {
+    "description": "ESP32 que conta os dias de água parada e avisa antes do ciclo do mosquito da dengue, com simulador sem hardware.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/foco-que-avisa",
+    "language": "JavaScript",
+    "name": "foco-que-avisa",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-20T06:11:28Z"
+  },
+  {
+    "description": "Verificação guiada e 100% local do golpe da tarefa e do falso emprego: ganho pequeno de isca, Pix cada vez maior, saldo travado e taxa para trabalhar viram veredito sinal por sinal, com roteiro de saída e o que fazer se já pagou. PWA offline, ferramenta educativa.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/tarefa-sem-pix",
+    "language": "JavaScript",
+    "name": "tarefa-sem-pix",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-20T05:55:34Z"
+  },
+  {
+    "description": "Servidor MCP de arquivos confinado por construção, somente leitura: raiz só na configuração do dono, caminho relativo canonicalizado, symlink resolvido antes da conferência e nunca seguido, auditoria sem conteúdo (CVE-2026-150238).",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/pasta-sem-fuga-mcp",
+    "language": "Python",
+    "name": "pasta-sem-fuga-mcp",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-20T05:41:31Z"
+  },
+  {
+    "description": "API de prazos de Enem, Sisu, Prouni e Fies de 2027 com fonte oficial e data de conferência em cada prazo, sem data inventada.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/sisu-prazo-api",
+    "language": "Python",
+    "name": "sisu-prazo-api",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-20T05:37:19Z"
+  },
+  {
+    "description": "Painel dos 18 documentos fiscais do Ato Conjunto RFB/CGIBS nº 12/2026: data de IBS/CBS por regime (Simples, MEI e regime regular), com fonte e data em cada prazo",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/nota-2027-viva",
+    "language": "JavaScript",
+    "name": "nota-2027-viva",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-20T05:36:15Z"
+  },
+  {
+    "description": "Rodovida em Dados: a Operação Rodovida 2026/2027 da PRF em análise reproduzível DuckDB + Polars, dezembro como mês com mais sinistros e velocidade liderando as infrações",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/rodovida-dados",
+    "language": "Python",
+    "name": "rodovida-dados",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-20T05:34:30Z"
+  },
+  {
+    "description": "SaaS de aferição de idade por nível de risco conforme o Guia da ANPD de 09/12/2026: fluxo proporcional, prova mínima sem guardar documento e relatório de prontidão.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/afericao-pronta",
+    "language": "JavaScript",
+    "name": "afericao-pronta",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-20T05:30:47Z"
+  },
+  {
+    "description": "Jogo de caixa em pt-BR: confira o extrato, não a imagem do comprovante Pix falsificado. Conversas simuladas, liberar ou segurar a entrega, ritual do caixa, placar e treino para a equipe. 100% local.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/comprovante-falso",
+    "language": "TypeScript",
+    "name": "comprovante-falso",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-20T05:27:27Z"
+  },
+  {
+    "description": "Folha e receita de dez/2025 a nov/2026 contra os valores a informar ou complementar no PGDAS-D até 20/12/2026: mês divergente nomeado, fator R com regra declarada, checklist do envio, 100% local, grátis, em pt-BR.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/folha-12-meses",
+    "language": "TypeScript",
+    "name": "folha-12-meses",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-20T05:24:16Z"
+  },
+  {
+    "description": "Expande prompt importado, destaca trecho oculto abaixo da dobra e só libera a cópia após leitura integral registrada",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/prompt-escondido",
+    "language": "JavaScript",
+    "name": "prompt-escondido",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-20T05:19:34Z"
+  },
+  {
+    "description": "API livre que confere NFS-e/DPS em lote nos leiautes 1.01 e 1.02 (NT 009) e aponta o que falta de IBS/CBS, com fonte e data.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/nfse-checa-api",
+    "language": "Python",
+    "name": "nfse-checa-api",
+    "stargazers_count": 1,
+    "updated_at": "2026-12-20T00:16:19Z"
+  },
+  {
     "description": "Servidor MCP local endurecido contra DNS rebinding: stdio e HTTP somente loopback com Host e Origin conferidos, token do dono em tempo constante, CORS negado, teto de corpo e timeout (CVE-2026-95855, CircleCI MCP).",
     "fork": false,
     "html_url": "https://github.com/ManoelVictorD/mcp-sem-rebinding",
@@ -43,15 +151,6 @@
     "name": "calor-e-chuva-vivo",
     "stargazers_count": 0,
     "updated_at": "2026-12-19T05:37:11Z"
-  },
-  {
-    "description": "Régua de Chuva: ESP32 mede o nível do córrego e da rua que alaga, classifica seguro, atenção e perigo e avisa antes de fechar a passagem. Simulador sem hardware.",
-    "fork": false,
-    "html_url": "https://github.com/ManoelVictorD/regua-de-chuva",
-    "language": "C++",
-    "name": "regua-de-chuva",
-    "stargazers_count": 0,
-    "updated_at": "2026-12-19T05:37:02Z"
   },
   {
     "description": "Fechamento de estoques e créditos de PIS/Cofins na virada para a CBS em 01/01/2027: inventário por regime, crédito aproveitável estimado com prova documental, cenários e relatório imprimível. Desktop 100% local, grátis, pt-BR.",
@@ -889,15 +988,6 @@
     "name": "inbox-zero",
     "stargazers_count": 0,
     "updated_at": "2026-12-14T06:34:40Z"
-  },
-  {
-    "description": "API livre que confere NFS-e/DPS em lote nos leiautes 1.01 e 1.02 (NT 009) e aponta o que falta de IBS/CBS, com fonte e data.",
-    "fork": false,
-    "html_url": "https://github.com/ManoelVictorD/nfse-checa-api",
-    "language": "Python",
-    "name": "nfse-checa-api",
-    "stargazers_count": 0,
-    "updated_at": "2026-12-14T06:08:31Z"
   },
   {
     "description": "Simples 2027 em dados: DAS do MEI 2026–2033 por atividade, calendário dez/2026–mar/2027 e simulação do acerto do regime de caixa (art. 144-C), reproduzível com DuckDB e Polars",
