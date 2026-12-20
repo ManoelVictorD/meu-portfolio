@@ -1431,7 +1431,9 @@ button {
 .redes-sociais a { border-radius: 4px; }
 @media (max-width: 640px) {
     .hero { padding: 48px 20px 72px; }
-    .hero-indice a { padding: 10px 14px 10px 0; margin-right: 14px; }
+    .hero-indice { gap: 4px 18px; }
+    .hero-indice li { border-right: none; }
+    .hero-indice a { padding: 10px 0; margin-right: 0; }
 }
 
 /* Pontos do carrossel quebram de linha: com dezenas de projetos a

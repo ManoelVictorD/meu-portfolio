@@ -84,7 +84,7 @@
         link.appendChild(document.createTextNode(rotulo + ' '));
         link.appendChild(criarIcone('arrow-up-right'));
         if (descricaoAcessivel) {
-            var sr = criarEl('span', 'sr-only', ' — ' + descricaoAcessivel);
+            var sr = criarEl('span', 'sr-only', ', ' + descricaoAcessivel);
             link.appendChild(sr);
         }
         return link;

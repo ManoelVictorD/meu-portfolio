@@ -138,14 +138,25 @@
                     observador.unobserve(entrada.target);
                 }
             });
-        }, { threshold: 0.12 });
+        }, { threshold: 0, rootMargin: '0px 0px -5% 0px' });
     }
 
     function prepararRevelacao() {
         var elementos = document.querySelectorAll('.revelar:not(.observado)');
         elementos.forEach(function (el) {
             el.classList.add('observado');
-            if (observadorRevelar) {
+            /* Conteúdo nunca nasce invisível a ponto de sumir: contêiner
+               mais alto que a tela (seção inteira de projetos) jamais
+               atingiria um limiar proporcional e ficava com opacidade
+               zero para sempre, a tela azul ao rolar no celular
+               (20/12/2026). Elemento alto ou já acima da tela aparece
+               de imediato; animação é aprimoramento, nunca porteira. */
+            var retangulo = el.getBoundingClientRect();
+            var altoDemais = retangulo.height > window.innerHeight * 0.9;
+            var jaPassou = retangulo.bottom < 0;
+            if (altoDemais || jaPassou) {
+                el.classList.add('visivel');
+            } else if (observadorRevelar) {
                 observadorRevelar.observe(el);
             } else {
                 el.classList.add('visivel');

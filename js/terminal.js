@@ -1,10 +1,10 @@
 /* Terminal (easter egg) do portfólio (extraído de script.js em
-   17/12/2026 — monolito de UI acima de 800 linhas, A89/F68).
+   17/12/2026, monolito de UI acima de 800 linhas, A89/F68).
    Lê os destaques de window.PortfolioDestaques (publicado pelo
    script.js) e cria nós via window.PortfolioDom.criarEl. */
 (function () {
     'use strict';
-    /* ---------- Terminal (easter egg — tecla ` ou botão no rodapé) ---------- */
+    /* ---------- Terminal (easter egg, tecla ` ou botão no rodapé) ---------- */
     var terminal = document.getElementById('terminal');
     var terminalSaida = document.getElementById('terminal-saida');
     var terminalEntrada = /** @type {HTMLInputElement|null} */ (document.getElementById('terminal-entrada'));
@@ -58,14 +58,14 @@
         if (comando === 'help') {
             terminalImprimir([
                 'Comandos disponíveis:',
-                '  projetos   — lista os projetos em destaque',
-                '  sobre      — quem é o Manoel',
-                '  servicos   — os serviços da Armadaine',
-                '  contato    — como falar com o Manoel',
-                '  github     — abrir o perfil no GitHub',
-                '  linkedin   — abrir o perfil no LinkedIn',
-                '  clear      — limpar o terminal',
-                '  sair       — fechar o terminal',
+                '  projetos: lista os projetos em destaque',
+                '  sobre: quem é o Manoel',
+                '  servicos: os serviços da Armadaine',
+                '  contato: como falar com o Manoel',
+                '  github: abrir o perfil no GitHub',
+                '  linkedin: abrir o perfil no LinkedIn',
+                '  clear: limpar o terminal',
+                '  sair: fechar o terminal',
                 ''
             ]);
         } else if (comando === 'projetos') {
@@ -87,7 +87,7 @@
             }
         } else if (comando === 'sobre') {
             terminalImprimir([
-                'Manoel Victor Duarte — Fundador da Armadaine.',
+                'Manoel Victor Duarte, fundador da Armadaine.',
                 'IA Aplicada, Dados, Cloud, Cybersecurity e Engenharia de Software.',
                 'Belo Horizonte, MG, Brasil.',
                 ''

@@ -52,7 +52,7 @@
        no repositório) para nada ser removido dos destaques. */
     var EBOOK_DESTAQUE = {
         id: 'ebook-ia-futuro-agora',
-        titulo: 'IA — O Futuro é Agora',
+        titulo: 'IA, o Futuro é Agora',
         categoria: 'publicacoes',
         categoriaRotulo: 'Publicações',
         descricao: 'Livro sobre Prompt Engineering e UX aplicada à IA Generativa. E-book · 64 páginas.',
@@ -147,6 +147,13 @@
         return card;
     }
 
+    /* Texto visível nunca leva travessão (regra do Manoel, 20/12/2026):
+       descrição de repositório entra no card com pontuação comum. */
+    function textoVisivel(texto) {
+        if (typeof texto !== 'string') return '';
+        return texto.replace(/\s*\u2014\s*/g, ', ').replace(/(\d)\s*\u2013\s*(\d)/g, '$1 a $2').replace(/\s*\u2013\s*/g, ', ');
+    }
+
     /* ---------- Card de repositório (do snapshot local) ---------- */
     function criarCardRepo(repo, indice) {
         var card = criarEl('article', 'projeto-card revelar');
@@ -158,7 +165,7 @@
 
         card.appendChild(criarEl('p', 'projeto-categoria', 'Repositório GitHub'));
         card.appendChild(criarEl('h3', null, repo.name || 'Repositório'));
-        card.appendChild(criarEl('p', null, repo.description || 'Sem descrição no repositório.'));
+        card.appendChild(criarEl('p', null, textoVisivel(repo.description) || 'Sem descrição no repositório.'));
 
         var meta = criarEl('p', 'projeto-meta');
         if (repo.language) {
@@ -590,7 +597,7 @@
             .then(function (repos) {
                 renderizarRepos(repos);
                 if (cacheExpiradoRepos) {
-                    mostrarEstadoTodos('A lista abaixo é uma cópia em cache de ' + formatarData(new Date(cacheExpiradoRepos.salvoEm).toISOString()) + ' — não foi possível atualizar agora (dados indisponíveis).');
+                    mostrarEstadoTodos('A lista abaixo é uma cópia em cache de ' + formatarData(new Date(cacheExpiradoRepos.salvoEm).toISOString()) + '. Não foi possível atualizar agora, dados indisponíveis.');
                 }
             })
             .catch(function () {

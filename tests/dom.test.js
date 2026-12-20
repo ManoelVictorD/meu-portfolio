@@ -30,7 +30,7 @@ const terminalJs = fs.readFileSync(path.join(RAIZ, 'js', 'terminal.js'), 'utf8')
 /* Títulos esperados nos destaques (mock do snapshot + e-book fixo):
    os destaques são os repos filtrados do snapshot, ordenados por
    updated_at, com o e-book fechando a vitrine. */
-const DESTAQUES_ESPERADOS = ['TalentPulseAI', 'site-lafaiat', 'IA — O Futuro é Agora'];
+const DESTAQUES_ESPERADOS = ['TalentPulseAI', 'site-lafaiat', 'IA, o Futuro é Agora'];
 
 /* Mock do snapshot local data/repos.json (mesmo formato da lista da API).
    Inclui os casos que o script.js deve filtrar: o repositório de
@@ -440,7 +440,7 @@ teste('terminal: sobre e servicos imprimem o conteúdo certo', async () => {
     await esperar();
     abrirTerminal(document);
     digitarNoTerminal(window, document, 'sobre');
-    afirmar(document.getElementById('terminal-saida').textContent.includes('Fundador da Armadaine'), 'sobre não menciona a Armadaine');
+    afirmar(document.getElementById('terminal-saida').textContent.includes('fundador da Armadaine'), 'sobre não menciona a Armadaine');
     digitarNoTerminal(window, document, 'servicos');
     const saida = document.getElementById('terminal-saida').textContent;
     afirmar(saida.includes('Diagnóstico LGPD + Shadow AI'), 'servicos não lista o Diagnóstico LGPD');
