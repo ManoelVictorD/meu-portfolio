@@ -34,7 +34,8 @@ Após ativar o GitHub Pages (abaixo), o site fica disponível em:
 ├── .github/workflows/
 │   └── atualizar-repos.yml # Regenera o snapshot todo dia (07:00 -03) + manual
 ├── projects.json       # Referência antiga de destaques — NÃO é lido em runtime
-├── style.css           # Estilos — identidade navy #0B1D2E, teal #2BD9BE, amber #F5B544
+├── style.css           # Entrada da cascata: importa tokens, fontes e as fatias em css/
+├── css/                # Fatias do CSS por responsabilidade (base, secoes, servicos, projetos, efeitos)
 ├── script.js           # Projetos do snapshot local + filtro/busca + chips (js/dom.js, js/interacoes.js, js/terminal.js completam a UI)
 ├── favicon.svg         # Monograma "M" (navy + teal)
 ├── img/

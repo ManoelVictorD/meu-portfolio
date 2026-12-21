@@ -59,7 +59,7 @@ teste('a11y html', () => {
     if (inp.includes('type="hidden"')) continue;
     assert(inp.includes('id=') || inp.includes('aria-label'), inp);
   }
-  const css = ler('style.css');
+  const css = require('./ler-css').lerCssCascata(RAIZ);
   assert(/@media/.test(css), 'breakpoints responsivos');
   assert(css.includes(':focus'), 'foco visivel');
 });

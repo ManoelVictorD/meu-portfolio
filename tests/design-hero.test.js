@@ -6,7 +6,8 @@ const fs = require('fs');
 const path = require('path');
 const raiz = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
-const css = fs.readFileSync(path.join(raiz, 'style.css'), 'utf8');
+const { lerCssCascata } = require('./ler-css');
+const css = lerCssCascata(raiz);
 let falhas = 0;
 function ok(cond, msg) { if (!cond) { console.error('FALHOU:', msg); falhas++; } }
 ok(!html.includes('hero-orbe') && !html.includes('hero-marca'), 'sem orbes/marca gigante');

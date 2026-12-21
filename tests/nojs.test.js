@@ -16,7 +16,8 @@ const { JSDOM } = require('jsdom');
 
 const RAIZ = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
-const css = fs.readFileSync(path.join(RAIZ, 'style.css'), 'utf8');
+const { lerCssCascata } = require('./ler-css');
+const css = lerCssCascata(RAIZ);
 
 /* jsdom SEM runScripts = scripting desligado, como um navegador
    com JavaScript desativado. */

@@ -1,0 +1,396 @@
+/* ---------- Hero ---------- */
+.hero {
+    position: relative;
+    min-height: calc(100vh - var(--header-height));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 72px 24px 96px;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(43, 217, 190, 0.12) 0, transparent 32%),
+        radial-gradient(circle at 85% 75%, rgba(255, 176, 32, 0.08) 0, transparent 30%),
+        linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+}
+
+.hero-inner {
+    max-width: 820px;
+}
+
+.hero-eyebrow {
+    color: var(--teal);
+    font-family: var(--font-head);
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 5.5vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.15;
+    color: #FFFFFF;
+    margin-bottom: 16px;
+}
+
+.hero h1 .destaque {
+    color: var(--teal);
+}
+
+.hero-role {
+    font-family: var(--font-head);
+    font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+    font-weight: 700;
+    color: var(--amber);
+    min-height: 1.6em;
+    margin-bottom: 20px;
+}
+
+.hero-role .typed-cursor {
+    color: var(--teal);
+}
+
+.hero-desc {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 640px;
+    margin: 0 auto 32px;
+}
+
+.hero-acoes {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.redes-sociais {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.redes-sociais a {
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--teal);
+    font-size: 1.15rem;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.redes-sociais a:hover {
+    background: var(--teal);
+    color: var(--navy);
+    border-color: var(--teal);
+    transform: translateY(-3px);
+    text-decoration: none;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--teal);
+    font-size: 1.1rem;
+    animation: descer 1.8s ease-in-out infinite;
+}
+
+.scroll-indicator:hover {
+    text-decoration: none;
+}
+
+@keyframes descer {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, 8px); }
+}
+
+/* ---------- Sobre ---------- */
+.sobre {
+    background: var(--navy-2);
+}
+
+.sobre-grid {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 56px;
+    align-items: start;
+    margin-top: 32px;
+}
+
+.sobre-foto img {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+.sobre-texto p {
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.sobre-texto p strong {
+    color: var(--text);
+}
+
+.sobre-texto h3 {
+    font-family: var(--font-head);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin: 28px 0 14px;
+}
+
+.sobre-info {
+    display: grid;
+    gap: 10px;
+    margin: 24px 0 8px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.sobre-info > div {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 12px;
+}
+
+.sobre-info dt {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.sobre-info dd {
+    color: var(--text);
+}
+
+.stack-chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.stack-chip {
+    font: inherit;
+    background: var(--navy-3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.stack-chip:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+}
+
+/* ---------- Projetos ---------- */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 32px;
+}
+
+.filtro-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filtro-btn:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+}
+
+.filtro-btn.ativo {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--navy);
+}
+
+.projetos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+/* ---------- Carrossel de destaques ----------
+   Os destaques são todos os repositórios públicos (lista dinâmica
+   da API do GitHub) + o e-book, e rolam sozinhos. O trilho é uma
+   linha flexível com rolagem horizontal e snap por card; as setas,
+   os pontos e o avanço automático vivem no script.js. */
+.carrossel-destaque {
+    margin-top: 8px;
+}
+
+.carrossel-viewport {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-bottom: 12px;
+    scrollbar-width: none;
+}
+
+.carrossel-viewport::-webkit-scrollbar {
+    display: none;
+}
+
+.carrossel-viewport .projeto-card {
+    flex: 0 0 min(320px, 86%);
+    scroll-snap-align: start;
+}
+
+.carrossel-controles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.carrossel-seta {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--navy-2);
+    color: var(--teal);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.25s var(--spring);
+}
+
+.carrossel-seta:hover,
+.carrossel-seta:focus-visible {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--navy);
+    outline: none;
+}
+
+.carrossel-pontos {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.carrossel-ponto {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--border);
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.carrossel-ponto.ativo {
+    background: var(--teal);
+    transform: scale(1.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carrossel-viewport {
+        scroll-behavior: auto;
+    }
+}
+
+.projeto-card {
+    background: var(--navy-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.projeto-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--teal);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+}
+
+.projeto-card.oculto {
+    display: none;
+}
+
+.projeto-categoria {
+    color: var(--amber);
+    font-family: var(--font-head);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.projeto-card h3 {
+    font-family: var(--font-head);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin-bottom: 10px;
+}
+
+.projeto-card > p:not(.projeto-categoria) {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    flex: 1;
+    margin-bottom: 18px;
+}
+
+.projeto-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.projeto-tech li {
+    background: var(--navy-3);
+    color: var(--teal);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.projeto-link {
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.projeto-link:hover {
+    color: var(--teal-dark);
+}
+

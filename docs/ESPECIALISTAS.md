@@ -24,7 +24,7 @@ Cadeia referência → decisão → evidência desta passada: referência (arsen
 | ESP-14 QA/testes todas camadas | PASSA | matriz de camadas + antecipatórios A109 (metamórfico/diferencial/fuso/rollback conforme superfície); critério: gate/ferramenta real executada, reprova se falhar | docs/AUDITORIA-ESPECIALIZADA.md + docs/MATRIZ-TESTES.md + CI do HEAD (workflows pinados, suíte e gates do repo) |
 | ESP-15 Performance | PASSA | budget medido que reprova no CI (A86), nunca estimativa; critério: gate/ferramenta real executada, reprova se falhar | Lighthouse + budget no CI |
 | ESP-16 Acessibilidade | PASSA | WCAG 2.1 AA, axe critical/serious = 0, teclado e label-in-name; critério: gate/ferramenta real executada, reprova se falhar | docs/AUDITORIA-ESPECIALIZADA.md + docs/MATRIZ-TESTES.md + CI do HEAD (workflows pinados, suíte e gates do repo) |
-| ESP-17 Código limpo/higiene | PASSA | lint + type reais que reprovam no CI, sem monolito >800 linhas, TODO com dono/prazo (A107); critério: gate/ferramenta real executada, reprova se falhar | tsc checkJs (typescript 5.9.3) sobre js/ + script.js no CI a partir desta passada, com globals.d.ts dos contratos window.*; lint/testes jsdom existentes |
+| ESP-17 Código limpo/higiene | PASSA | lint + type reais que reprovam no CI, nenhum arquivo acima de 800 linhas, TODO com dono/prazo (A107); critério: gate/ferramenta real executada, reprova se falhar | tsc checkJs (typescript 5.9.3) sobre js/ + script.js no CI, com globals.d.ts dos contratos window.*; CSS fatiado em 2026-12-21 (ver nota abaixo) com teto travado em tests/css-monolito.test.js |
 | ESP-18 Documentação/DX | PASSA | README executável, exemplos e onboarding sem passo escondido; critério: gate/ferramenta real executada, reprova se falhar | docs/AUDITORIA-ESPECIALIZADA.md + docs/MATRIZ-TESTES.md + CI do HEAD (workflows pinados, suíte e gates do repo) |
 | ESP-19 Release/supply chain | PASSA | pinning com hash/SHA, SBOM, proveniência e rollback; critério: gate/ferramenta real executada, reprova se falhar | docs/AUDITORIA-ESPECIALIZADA.md + docs/MATRIZ-TESTES.md + CI do HEAD (workflows pinados, suíte e gates do repo) |
 | ESP-20 Observabilidade/incidente | PASSA | runbook, INCIDENT-RESPONSE e sinal observável de falha; critério: gate/ferramenta real executada, reprova se falhar | docs/AUDITORIA-ESPECIALIZADA.md + docs/MATRIZ-TESTES.md + CI do HEAD (workflows pinados, suíte e gates do repo) |
@@ -77,3 +77,18 @@ CodeQL, no molde da frota: `pipx install semgrep==1.188.0` e
 enviado ao code scanning. Achado de severidade ERROR reprova o job.
 Regras gratuitas do registro público, sem conta paga. Evidência: job
 `semgrep` no workflow e CI verde no HEAD desta atualização.
+
+## Correção ESP-17 (2026-12-21): CSS fatiado, declaração corrigida
+
+A varredura semanal de 2026-12-21 reprovou este repo: o `style.css`
+tinha 1.443 linhas, acima do teto de 800, e a linha ESP-17 acima
+declarava o contrário. Correção aplicada na mesma passada: o CSS foi
+fatiado por responsabilidade em `css/base.css` (294 linhas),
+`css/secoes.css` (396), `css/servicos-e-responsivo.css` (242),
+`css/projetos-vivos.css` (151) e `css/efeitos.css` (358).
+O `style.css` virou a entrada da cascata, com 13 linhas: importa
+tokens e fontes primeiro, como antes, e depois as fatias na ordem
+original. Prova de equivalência: a concatenação das fatias, precedida
+das duas linhas de import de tokens e fontes, reproduz o arquivo
+original byte a byte (diff vazio), e `tests/css-monolito.test.js`
+trava o teto de 800 linhas e a ordem dos imports na suíte do CI.

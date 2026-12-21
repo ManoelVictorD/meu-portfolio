@@ -27,7 +27,7 @@ Tudo o que o visitante vê é arquivo estático servido pelo GitHub Pages. A
 | Arquivo / pasta | Papel |
 |---|---|
 | `index.html` (304 linhas) | Estrutura e conteúdo. Seções: hero (`#home`), Sobre (`#sobre`), Projetos (`#projetos`), Todos os Projetos (`#todos-projetos`), Serviços (`#servicos`), Contato (`#contato`). Grades de projetos vazias no HTML — são preenchidas por JS. |
-| `style.css` (1.321 linhas) | Toda a apresentação. Variáveis CSS, grid responsivo, animações, `prefers-reduced-motion`, menu mobile. |
+| `style.css` (entrada, 13 linhas) + `css/base.css`, `css/secoes.css`, `css/servicos-e-responsivo.css`, `css/projetos-vivos.css`, `css/efeitos.css` | Toda a apresentação, fatiada por responsabilidade (ESP-17, teto de 800 linhas por arquivo). Variáveis CSS em `css/tokens.css`, grid responsivo, animações, `prefers-reduced-motion`, menu mobile. A ordem dos imports da entrada é a ordem da cascata. |
 | `script.js` (~700 linhas) + `js/dom.js` + `js/interacoes.js` + `js/terminal.js` | Projetos/filtro, utilitários de DOM, interações gerais e terminal — divisão do monolito de 1.156 linhas (A89/F68, 17/12/2026). IIFEs, `'use strict'`, sem framework. |
 | `data/repos.json` | Snapshot da lista de repositórios (gerado de `scripts/atualizar-repos.py`). Ver abaixo. |
 | `scripts/atualizar-repos.py` | Gera `data/repos.json` a partir da API pública do GitHub (só stdlib). |

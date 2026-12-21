@@ -6,6 +6,15 @@ Formato simples: o mais recente primeiro, em pt-BR. Datas em
 
 ## [Não lançado]
 
+### Corrigido — 2026-12-21 (ESP-17, código limpo)
+- `style.css` de 1.443 linhas fatiado por responsabilidade em
+  `css/base.css`, `css/secoes.css`, `css/servicos-e-responsivo.css`,
+  `css/projetos-vivos.css` e `css/efeitos.css`, cada fatia abaixo do
+  teto de 800 linhas. A entrada importa as fatias na ordem original
+  da cascata, com concatenação idêntica ao arquivo anterior, e
+  `tests/css-monolito.test.js` trava teto e ordem na suíte.
+
+
 ### Corrigido — 2026-12-17 (auditoria quíntupla, frente B)
 - Coverage com thresholds (ratchet 95, medido 100%) em
   `scripts/coverage.config.mjs`, executado no CI; mutação dirigida

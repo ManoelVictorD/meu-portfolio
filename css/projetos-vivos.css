@@ -1,0 +1,151 @@
+/* ---------- Busca de projetos ---------- */
+.busca-projetos {
+    position: relative;
+    max-width: 520px;
+    margin-bottom: 32px;
+}
+
+.busca-projetos > .icone {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--teal);
+    font-size: 0.95rem;
+    pointer-events: none;
+}
+
+.busca-projetos input {
+    width: 100%;
+    background: var(--navy-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 12px 20px 12px 46px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.busca-projetos input::placeholder {
+    color: var(--text-muted);
+}
+
+.busca-projetos input:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(43, 217, 190, 0.18);
+}
+
+/* ---------- Estados e mensagens ---------- */
+.estado-projetos {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    padding: 8px 0;
+}
+
+.estado-projetos a {
+    font-weight: 700;
+}
+
+/* ---------- Orbes animados do hero (só CSS) ---------- */
+.hero {
+    overflow: hidden;
+}
+
+.hero-orbe {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.scroll-indicator {
+    z-index: 1;
+}
+
+.orbe-teal {
+    width: 420px;
+    height: 420px;
+    left: -120px;
+    top: -80px;
+    background: rgba(43, 217, 190, 0.22);
+    animation: flutuar 16s ease-in-out infinite alternate;
+}
+
+.orbe-amber {
+    width: 360px;
+    height: 360px;
+    right: -100px;
+    bottom: -60px;
+    background: rgba(255, 176, 32, 0.16);
+    animation: flutuar 20s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes flutuar {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(40px, 30px) scale(1.08); }
+    100% { transform: translate(-20px, 50px) scale(0.96); }
+}
+
+/* ---------- Metadados dos cards ao vivo ---------- */
+.projeto-card > p.projeto-meta {
+    flex: none;
+    margin-bottom: 20px;
+}
+
+.projeto-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.projeto-linguagem {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.ponto-linguagem {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    flex: 0 0 12px;
+}
+
+.projeto-estrelas {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--amber);
+    font-weight: 700;
+}
+
+.projeto-atualizado {
+    font-size: 0.82rem;
+}
+
+/* ---------- Todos os projetos ---------- */
+.todos-projetos {
+    background: var(--navy-2);
+}
+
+.todos-link {
+    margin-top: 32px;
+    font-weight: 700;
+}
+
+/* ---------- Movimento reduzido ---------- */

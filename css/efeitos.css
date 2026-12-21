@@ -1,0 +1,358 @@
+/* ============================================================
+   Design elevation (Pass 2) — referências: Brittany Chiang
+   (spotlight, seções numeradas, densidade), Josh Comeau
+   (física de mola, widget interativo, easter egg), Bruno Simon
+   (a interação é o conceito — aqui: terminal), Robby Leonardi
+   (rolagem como controlador — barra de progresso), Lynn Fisher
+   (restrição como conceito — o portfólio vivo), Lee Robinson
+   (prova de atividade recente), Awwwards (tipografia cinética,
+   marquee, movimento que vale a pena).
+   ============================================================ */
+
+/* ---------- Spotlight do cursor ---------- */
+.spotlight {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 40%), rgba(43, 217, 190, 0.07) 0, transparent 65%);
+}
+
+/* ---------- Barra de progresso de rolagem ---------- */
+.progresso-scroll {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 120;
+    pointer-events: none;
+}
+.progresso-scroll span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--teal), var(--amber));
+}
+
+/* ---------- Marca d'água do hero ---------- */
+.hero-marca {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    font-family: var(--font-head);
+    font-size: clamp(6rem, 22vw, 15rem);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(43, 217, 190, 0.10);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* ---------- Revelação cinética do título ---------- */
+.palavra {
+    display: inline-block;
+    animation: subir-palavra 0.7s var(--spring) both;
+}
+.palavra:nth-child(1) { animation-delay: 0.05s; }
+.palavra:nth-child(2) { animation-delay: 0.15s; }
+.palavra:nth-child(3) { animation-delay: 0.25s; }
+.palavra:nth-child(4) { animation-delay: 0.35s; }
+.palavra:nth-child(5) { animation-delay: 0.45s; }
+.palavra:nth-child(6) { animation-delay: 0.55s; }
+@keyframes subir-palavra {
+    from { opacity: 0; transform: translateY(0.6em); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Marquee do ecossistema ---------- */
+.marquee {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--navy-2);
+    padding: 18px 0;
+}
+.marquee-trilha {
+    display: flex;
+    width: max-content;
+    animation: marquee 36s linear infinite;
+    font-family: var(--font-head);
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+.marquee-trilha span { padding: 0 14px; }
+.marquee-sep { color: var(--teal); }
+.marquee:hover .marquee-trilha { animation-play-state: paused; }
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* ---------- Rótulos numerados ---------- */
+.rotulo-numero {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--amber);
+    letter-spacing: 0.08em;
+    margin-right: 10px;
+}
+
+/* ---------- Física de mola nas interações ---------- */
+.btn, .projeto-card, .servico-card, .stack-chip, .redes-sociais a, .contato-lista a, .filtro-btn {
+    transition-timing-function: var(--spring);
+}
+
+/* ---------- Números e acento dos cards ---------- */
+.projeto-card { position: relative; }
+.projeto-numero {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: rgba(43, 217, 190, 0.35);
+    letter-spacing: 0.1em;
+}
+.projeto-card:hover .projeto-numero { color: var(--teal); }
+.projeto-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 28px;
+    right: 28px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--amber));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--spring);
+}
+.projeto-card:hover::before { transform: scaleX(1); }
+
+/* ---------- Chips de stack clicáveis ---------- */
+.stack-chip {
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--spring);
+}
+.stack-chip:hover, .stack-chip:focus-visible {
+    border-color: var(--teal);
+    color: var(--teal);
+    transform: translateY(-2px);
+}
+.stack-chip:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 2px;
+}
+
+/* ---------- Última atividade no GitHub ---------- */
+.ultima-atividade {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 32px;
+}
+
+/* ---------- Terminal ---------- */
+.terminal-abrir {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--teal);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.terminal-abrir:hover {
+    border-color: var(--teal);
+    background: rgba(43, 217, 190, 0.08);
+}
+.terminal {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(4, 10, 20, 0.72);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 12vh 20px 20px;
+}
+.terminal-janela {
+    width: min(680px, 100%);
+    background: #050D18;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    font-family: var(--font-mono);
+    animation: terminal-entrar 0.25s var(--spring) both;
+}
+@keyframes terminal-entrar {
+    from { opacity: 0; transform: translateY(-12px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.terminal-barra {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--navy-2);
+    border-bottom: 1px solid var(--border);
+}
+.terminal-ponto { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.terminal-ponto-vermelho { background: #FF5F57; }
+.terminal-ponto-amarelo { background: #FEBC2E; }
+.terminal-ponto-verde { background: #28C840; }
+.terminal-titulo {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-left: 8px;
+    flex: 1;
+}
+.terminal-fechar {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.3rem;
+    line-height: 1;
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+.terminal-fechar:hover { color: var(--text); background: rgba(255, 255, 255, 0.08); }
+.terminal-saida {
+    padding: 18px;
+    min-height: 180px;
+    max-height: 46vh;
+    overflow-y: auto;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--text);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.terminal-saida a { color: var(--teal); }
+.terminal-entrada-linha {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 18px 16px;
+}
+.terminal-prompt { color: var(--teal); font-weight: 700; }
+.terminal-entrada-linha input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    outline: none;
+    caret-color: var(--teal);
+}
+.terminal-dica {
+    padding: 0 18px 14px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-family: var(--font-body);
+}
+.terminal-dica strong { color: var(--teal); }
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .revelar {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .scroll-indicator {
+        animation: none;
+    }
+
+    * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+
+/* ---------- Hero editorial (onda 1, 16/12/2026) ----------
+   Substitui o clichê de IA (gradiente escuro + orbes + "Olá, eu sou..."
+   + botões pílula + marca gigante vazando no tablet): masthead
+   alinhado à esquerda, nome em bloco, índice numerado e régua. */
+.hero {
+    text-align: left;
+    justify-content: flex-start;
+    background: var(--navy);
+    border-bottom: 4px solid var(--teal);
+    overflow: hidden;
+}
+.hero-inner { max-width: 980px; width: 100%; margin: 0 auto; }
+.hero-eyebrow { letter-spacing: 0.18em; }
+.hero h1 {
+    font-size: clamp(3rem, 9vw, 6.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+.hero-role {
+    color: var(--text);
+    font-size: clamp(1.15rem, 2.6vw, 1.6rem);
+    max-width: 44rem;
+    min-height: 0;
+}
+.hero-indice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    list-style: none;
+    border-top: 1px solid var(--border);
+    margin: 28px 0 32px;
+}
+.hero-indice li { border-right: 1px solid var(--border); }
+.hero-indice a {
+    display: inline-flex;
+    gap: 10px;
+    align-items: baseline;
+    padding: 14px 20px 14px 0;
+    margin-right: 20px;
+    color: var(--text);
+    font-family: var(--font-head);
+    font-weight: 800;
+    text-decoration: none;
+}
+.hero-indice a span { color: var(--amber); font-size: 0.85rem; }
+.hero-indice a:hover { color: var(--teal); }
+.hero-desc { margin: 0 0 32px; }
+.hero-acoes { justify-content: flex-start; }
+.hero-acoes .btn { border-radius: 4px; }
+.redes-sociais { justify-content: flex-start; }
+.redes-sociais a { border-radius: 4px; }
+@media (max-width: 640px) {
+    .hero { padding: 48px 20px 72px; }
+    .hero-indice { gap: 4px 18px; }
+    .hero-indice li { border-right: none; }
+    .hero-indice a { padding: 10px 0; margin-right: 0; }
+}
+
+/* Pontos do carrossel quebram de linha: com dezenas de projetos a
+   fileira única estourava a largura no tablet (+100px, 16/12/2026). */
+.carrossel-controles { max-width: 100%; }
+.carrossel-pontos { flex-wrap: wrap; justify-content: center; max-width: min(560px, 70vw); }
+.carrossel-seta { flex: 0 0 auto; }
