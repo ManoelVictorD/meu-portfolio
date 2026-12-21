@@ -1,5 +1,59 @@
 [
   {
+    "description": "ESP32 + YF-S201 + válvula solenoide NC: detecta vazamento pelo fluxo, corta a água automaticamente e alerta localmente. Simulador sem hardware.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/vazamento-zero",
+    "language": "C++",
+    "name": "vazamento-zero",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-21T19:17:07Z"
+  },
+  {
+    "description": "Régua de Chuva: ESP32 mede o nível do córrego e da rua que alaga, classifica seguro, atenção e perigo e avisa antes de fechar a passagem. Simulador sem hardware.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/regua-de-chuva",
+    "language": "C++",
+    "name": "regua-de-chuva",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-21T19:16:52Z"
+  },
+  {
+    "description": "Guardião do teto gratuito de 80 kWh da Tarifa Social: ESP32 + sensor isolado, alertas em 50/65/75 kWh, projeção de fechamento e simulador web sem hardware (Lei 15.235/2025)",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/oitenta-kwh",
+    "language": "C++",
+    "name": "oitenta-kwh",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-21T19:16:38Z"
+  },
+  {
+    "description": "ESP32 que registra queda e retorno da energia com horário, alerta no celular e dossiê pronto para distribuidora, ANEEL e Procon — com simulador sem hardware, em pt-BR",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/luz-caiu",
+    "language": "C++",
+    "name": "luz-caiu",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-21T19:16:31Z"
+  },
+  {
+    "description": "ESP32 + SHT31: índice de calor (Rothfusz/NWS) e alerta local em níveis para onda de calor — LED, buzzer, MQTT local e simulador sem hardware. Auxílio de percepção de risco, não dispositivo médico/ocupacional certificado.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/calor-seguro",
+    "language": "C++",
+    "name": "calor-seguro",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-21T17:41:09Z"
+  },
+  {
+    "description": "ESP32 com sensor ultrassônico mede o nível da caixa d'água, projeta a autonomia em horas e avisa antes de secar — com simulador sem hardware.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/caixa-que-avisa",
+    "language": "C++",
+    "name": "caixa-que-avisa",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-21T17:41:02Z"
+  },
+  {
     "description": "Verificação guiada e 100% local do abono PIS/Pasep 2026: requisitos, valor pelos meses de 2024 até R$ 1.621, banco pagador e prazo seguro de 28/12 contra a data divergente de 30/12, sem pedir senha. PWA offline, ferramenta educativa.",
     "fork": false,
     "html_url": "https://github.com/ManoelVictorD/abono-sem-perder",
@@ -90,15 +144,6 @@
     "updated_at": "2026-12-21T05:19:18Z"
   },
   {
-    "description": "ESP32 com sensor ultrassônico mede o nível da caixa d'água, projeta a autonomia em horas e avisa antes de secar — com simulador sem hardware.",
-    "fork": false,
-    "html_url": "https://github.com/ManoelVictorD/caixa-que-avisa",
-    "language": "TypeScript",
-    "name": "caixa-que-avisa",
-    "stargazers_count": 0,
-    "updated_at": "2026-12-21T03:03:04Z"
-  },
-  {
     "description": "Detecção de vazamento de GLP e corte automático do gás + alerta — ESP32, MQTT, painel e simulador sem hardware. Auxílio de segurança (não certificado).",
     "fork": false,
     "html_url": "https://github.com/ManoelVictorD/gas-seguro",
@@ -106,15 +151,6 @@
     "name": "gas-seguro",
     "stargazers_count": 0,
     "updated_at": "2026-12-21T02:57:58Z"
-  },
-  {
-    "description": "ESP32 + SHT31: índice de calor (Rothfusz/NWS) e alerta local em níveis para onda de calor — LED, buzzer, MQTT local e simulador sem hardware. Auxílio de percepção de risco, não dispositivo médico/ocupacional certificado.",
-    "fork": false,
-    "html_url": "https://github.com/ManoelVictorD/calor-seguro",
-    "language": "TypeScript",
-    "name": "calor-seguro",
-    "stargazers_count": 0,
-    "updated_at": "2026-12-21T02:56:17Z"
   },
   {
     "description": "Pegue a chave vazada antes do push — escaneia pastas e histórico Git, verifica se a chave está viva e corrige em 1 clique. Desktop (Tauri).",
@@ -133,15 +169,6 @@
     "name": "avaliacao-google",
     "stargazers_count": 0,
     "updated_at": "2026-12-20T16:35:34Z"
-  },
-  {
-    "description": "Régua de Chuva: ESP32 mede o nível do córrego e da rua que alaga, classifica seguro, atenção e perigo e avisa antes de fechar a passagem. Simulador sem hardware.",
-    "fork": false,
-    "html_url": "https://github.com/ManoelVictorD/regua-de-chuva",
-    "language": "TypeScript",
-    "name": "regua-de-chuva",
-    "stargazers_count": 0,
-    "updated_at": "2026-12-20T10:30:39Z"
   },
   {
     "description": "ESP32 que conta os dias de água parada e avisa antes do ciclo do mosquito da dengue, com simulador sem hardware.",
@@ -900,15 +927,6 @@
     "updated_at": "2026-12-16T21:02:11Z"
   },
   {
-    "description": "Guardião do teto gratuito de 80 kWh da Tarifa Social: ESP32 + sensor isolado, alertas em 50/65/75 kWh, projeção de fechamento e simulador web sem hardware (Lei 15.235/2025)",
-    "fork": false,
-    "html_url": "https://github.com/ManoelVictorD/oitenta-kwh",
-    "language": "TypeScript",
-    "name": "oitenta-kwh",
-    "stargazers_count": 0,
-    "updated_at": "2026-12-16T06:48:42Z"
-  },
-  {
     "description": "Servidor MCP do salário mínimo versionado: 2026 R$ 1.621 vigente, 2027 R$ 1.743 projetado pela conta (INPC 4,89% + ganho real) com decreto pendente — fórmula e cadeia de efeitos (INSS/BPC, seguro-desemprego, abono, DAS-MEI 5%, carnê 11%/20%, hora/210) com fonte, data e versão.",
     "fork": false,
     "html_url": "https://github.com/ManoelVictorD/piso-2027-mcp",
@@ -979,15 +997,6 @@
     "name": "mei-virada-2027",
     "stargazers_count": 0,
     "updated_at": "2026-12-16T05:18:39Z"
-  },
-  {
-    "description": "ESP32 que registra queda e retorno da energia com horário, alerta no celular e dossiê pronto para distribuidora, ANEEL e Procon — com simulador sem hardware, em pt-BR",
-    "fork": false,
-    "html_url": "https://github.com/ManoelVictorD/luz-caiu",
-    "language": "TypeScript",
-    "name": "luz-caiu",
-    "stargazers_count": 0,
-    "updated_at": "2026-12-15T07:58:51Z"
   },
   {
     "description": "API livre que devolve a hora recomendada de chegada ao aeroporto por aeroporto/dia, cruzando pico previsto, chuva no trajeto e horário do voo, com fonte e data.",
@@ -1366,15 +1375,6 @@
     "name": "dengue-vivo",
     "stargazers_count": 0,
     "updated_at": "2026-12-13T05:20:10Z"
-  },
-  {
-    "description": "ESP32 + YF-S201 + válvula solenoide NC: detecta vazamento pelo fluxo, corta a água automaticamente e alerta localmente. Simulador sem hardware.",
-    "fork": false,
-    "html_url": "https://github.com/ManoelVictorD/vazamento-zero",
-    "language": "TypeScript",
-    "name": "vazamento-zero",
-    "stargazers_count": 0,
-    "updated_at": "2026-12-13T05:18:38Z"
   },
   {
     "description": "IPVA 2027 em dados: calendários confirmados em fonte oficial, simulação à vista vs parcelado com custo efetivo anualizado e comparação entre estados",
