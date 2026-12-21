@@ -31,11 +31,11 @@ const IGNORAR = new Set(['.git', 'node_modules', 'data', 'visual-baselines', 'fo
 const EXTENSOES = new Set(['.js', '.html', '.css', '.md', '.json', '.yml', '.yaml']);
 const ofensores = [];
 (function varrer(dir) {
-  for (const nome of fs.readdirSync(dir)) {
-    const caminho = path.join(dir, nome);
-    if (fs.statSync(caminho).isDirectory()) {
-      if (!IGNORAR.has(nome)) varrer(caminho);
-    } else if (EXTENSOES.has(path.extname(nome)) && nome !== 'package-lock.json') {
+  for (const entrada of fs.readdirSync(dir, { withFileTypes: true })) {
+    const caminho = path.join(dir, entrada.name);
+    if (entrada.isDirectory()) {
+      if (!IGNORAR.has(entrada.name)) varrer(caminho);
+    } else if (EXTENSOES.has(path.extname(entrada.name)) && entrada.name !== 'package-lock.json') {
       if (URI_USERINFO_LITERAL.test(fs.readFileSync(caminho, 'utf8'))) {
         ofensores.push(path.relative(RAIZ, caminho));
       }
