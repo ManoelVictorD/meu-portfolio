@@ -23,8 +23,24 @@ ok(interacoes.includes('threshold: 0'), 'revelação com threshold zero');
 ok(interacoes.includes('altoDemais'), 'elemento mais alto que a tela aparece de imediato');
 ok(interacoes.includes('jaPassou'), 'elemento já acima da tela aparece de imediato');
 
-/* Texto visível sem travessão nem meia-risca: comentários fora. */
-const semComentarios = html.replace(/<!--[\s\S]*?-->/g, '');
+/* Texto visível sem travessão nem meia-risca: comentários fora.
+   A remoção repete até estabilizar: uma passada só pode remontar
+   um comentário a partir de pedaços aninhados (CodeQL
+   js/incomplete-multi-character-sanitization, alerta 30). */
+function semComentariosHtml(texto) {
+  let atual = texto;
+  let anterior;
+  do {
+    anterior = atual;
+    atual = atual.replace(/<!--[\s\S]*?-->/g, '');
+  } while (atual !== anterior);
+  return atual;
+}
+const semComentarios = semComentariosHtml(html);
+ok(!semComentariosHtml('<!' + '!-- x --' + '>visível').includes('<!--'),
+  'comentário aninhado não remonta após a remoção');
+ok(semComentariosHtml('a<!-- oculto -->b') === 'ab',
+  'comentário simples removido por completo');
 ok(!semComentarios.includes('\u2014'), 'index.html visível sem travessão');
 ok(!semComentarios.includes('\u2013'), 'index.html visível sem meia-risca');
 ok(script.includes('textoVisivel(repo.description)'), 'descrição de repositório sem travessão no card');
