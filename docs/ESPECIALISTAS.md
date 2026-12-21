@@ -68,3 +68,12 @@ Correção das classes `wf-codeql-linguagens` e `gh-workflows-ativos` da auditor
 | AUD-09 Cético | PASSA | Diff conferido arquivo a arquivo contra o HEAD sincronizado; nenhum gate enfraquecido; CI@HEAD e alertas relidos ao vivo após o push |
 
 AUD PASSA — Onda G5, 2026-12-19.
+
+## Atualização ESP-12 (2026-12-21): Semgrep como segunda SAST
+
+O Semgrep entrou no CI como segunda ferramenta de SAST ao lado do
+CodeQL, no molde da frota: `pipx install semgrep==1.188.0` e
+`semgrep scan --config auto --severity ERROR --error` com SARIF
+enviado ao code scanning. Achado de severidade ERROR reprova o job.
+Regras gratuitas do registro público, sem conta paga. Evidência: job
+`semgrep` no workflow e CI verde no HEAD desta atualização.
