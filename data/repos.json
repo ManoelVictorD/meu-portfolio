@@ -1,5 +1,140 @@
 [
   {
+    "description": "Verificação guiada e 100% local do abono PIS/Pasep 2026: requisitos, valor pelos meses de 2024 até R$ 1.621, banco pagador e prazo seguro de 28/12 contra a data divergente de 30/12, sem pedir senha. PWA offline, ferramenta educativa.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/abono-sem-perder",
+    "language": "JavaScript",
+    "name": "abono-sem-perder",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-21T05:51:08Z"
+  },
+  {
+    "description": "Jogo de classificação em pt-BR sobre o substitutivo do Marco Legal da IA: uso proibido, alto risco ou uso comum. Ainda não é lei.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/alto-risco-ou-nao",
+    "language": "TypeScript",
+    "name": "alto-risco-ou-nao",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-21T05:39:48Z"
+  },
+  {
+    "description": "Painel do movimento previsto nos aeroportos nas festas de 2026/2027: por aeroporto, período, pico e métrica, sem somar passageiros com assentos, com fonte e data",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/aeroporto-vivo",
+    "language": "JavaScript",
+    "name": "aeroporto-vivo",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-21T05:39:09Z"
+  },
+  {
+    "description": "API que calcula disponível, retido e liberação do dinheiro recebido à noite, no fim de semana e em feriado, pela Resolução BCB nº 639, de 18/12/2026.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/limite-pix-api",
+    "language": "Python",
+    "name": "limite-pix-api",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-21T05:35:57Z"
+  },
+  {
+    "description": "Servidor MCP de consulta somente leitura por construção: parser que aceita só SELECT, WITH e VALUES e nega INTO, DDL e DML em qualquer posição, banco mode=ro com authorizer, auditoria sem SQL em claro (CVE-2026-154815).",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/somente-leitura-mcp",
+    "language": "Python",
+    "name": "somente-leitura-mcp",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-21T05:29:35Z"
+  },
+  {
+    "description": "ESP32 com anemômetro local que mede a rajada no ponto e avisa quando ela cruza o limiar da estrutura, com simulador sem hardware.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/rajada-que-avisa",
+    "language": "JavaScript",
+    "name": "rajada-que-avisa",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-21T05:29:24Z"
+  },
+  {
+    "description": "Dezembro/2026 tem duas jornadas: 44h e divisor 220 ate 15/12, 42h e divisor 210 desde 16/12, semana mista. Importa ponto e salario, separa os regimes dia a dia e aponta hora extra e repouso faltante. 100% local, gratis, em pt-BR.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/folha-dois-regimes",
+    "language": "TypeScript",
+    "name": "folha-dois-regimes",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-21T05:29:11Z"
+  },
+  {
+    "description": "Excesso de Calor em Dados: 446 municípios em calor severo ou extremo e 147 sob alerta vermelho em análise reproduzível DuckDB e Polars cruzando alerta, população e faixa etária",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/excesso-calor-dados",
+    "language": "Python",
+    "name": "excesso-calor-dados",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-21T05:20:58Z"
+  },
+  {
+    "description": "Auditoria local de pontes MCP e memória de agente sem autenticação, com roteiro de correção e rotação",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/memoria-sem-chave",
+    "language": "JavaScript",
+    "name": "memoria-sem-chave",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-21T05:19:32Z"
+  },
+  {
+    "description": "SaaS multi-tenant que traduz os seis circuitos deliberativos da ANPD e a Agenda Regulatória 2027-2028 em obrigações por perfil, prazo, responsável e trilha de prova.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/pauta-anpd-2027",
+    "language": "JavaScript",
+    "name": "pauta-anpd-2027",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-21T05:19:18Z"
+  },
+  {
+    "description": "ESP32 com sensor ultrassônico mede o nível da caixa d'água, projeta a autonomia em horas e avisa antes de secar — com simulador sem hardware.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/caixa-que-avisa",
+    "language": "TypeScript",
+    "name": "caixa-que-avisa",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-21T03:03:04Z"
+  },
+  {
+    "description": "Detecção de vazamento de GLP e corte automático do gás + alerta — ESP32, MQTT, painel e simulador sem hardware. Auxílio de segurança (não certificado).",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/gas-seguro",
+    "language": "TypeScript",
+    "name": "gas-seguro",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-21T02:57:58Z"
+  },
+  {
+    "description": "ESP32 + SHT31: índice de calor (Rothfusz/NWS) e alerta local em níveis para onda de calor — LED, buzzer, MQTT local e simulador sem hardware. Auxílio de percepção de risco, não dispositivo médico/ocupacional certificado.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/calor-seguro",
+    "language": "TypeScript",
+    "name": "calor-seguro",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-21T02:56:17Z"
+  },
+  {
+    "description": "Pegue a chave vazada antes do push — escaneia pastas e histórico Git, verifica se a chave está viva e corrige em 1 clique. Desktop (Tauri).",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/guarda-segredos",
+    "language": "Rust",
+    "name": "guarda-segredos",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-20T16:35:36Z"
+  },
+  {
+    "description": "Automação de avaliação pós-serviço — cliente feliz vai para o Google, insatisfeito vai para o canal privado",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/avaliacao-google",
+    "language": "TypeScript",
+    "name": "avaliacao-google",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-20T16:35:34Z"
+  },
+  {
     "description": "Régua de Chuva: ESP32 mede o nível do córrego e da rua que alaga, classifica seguro, atenção e perigo e avisa antes de fechar a passagem. Simulador sem hardware.",
     "fork": false,
     "html_url": "https://github.com/ManoelVictorD/regua-de-chuva",
@@ -189,15 +324,6 @@
     "updated_at": "2026-12-19T05:22:19Z"
   },
   {
-    "description": "Detecção de vazamento de GLP e corte automático do gás + alerta — ESP32, MQTT, painel e simulador sem hardware. Auxílio de segurança (não certificado).",
-    "fork": false,
-    "html_url": "https://github.com/ManoelVictorD/gas-seguro",
-    "language": "JavaScript",
-    "name": "gas-seguro",
-    "stargazers_count": 0,
-    "updated_at": "2026-12-19T02:34:17Z"
-  },
-  {
     "description": "Validador offline de XML de NF-e/NFC-e — grupo IBS/CBS, CST e cClassTrib (NT 2025.002)",
     "fork": false,
     "html_url": "https://github.com/ManoelVictorD/nota-certa",
@@ -205,24 +331,6 @@
     "name": "nota-certa",
     "stargazers_count": 0,
     "updated_at": "2026-12-18T21:13:12Z"
-  },
-  {
-    "description": "Pegue a chave vazada antes do push — escaneia pastas e histórico Git, verifica se a chave está viva e corrige em 1 clique. Desktop (Tauri).",
-    "fork": false,
-    "html_url": "https://github.com/ManoelVictorD/guarda-segredos",
-    "language": "Rust",
-    "name": "guarda-segredos",
-    "stargazers_count": 0,
-    "updated_at": "2026-12-18T20:57:07Z"
-  },
-  {
-    "description": "Automação de avaliação pós-serviço — cliente feliz vai para o Google, insatisfeito vai para o canal privado",
-    "fork": false,
-    "html_url": "https://github.com/ManoelVictorD/avaliacao-google",
-    "language": "TypeScript",
-    "name": "avaliacao-google",
-    "stargazers_count": 0,
-    "updated_at": "2026-12-18T20:55:01Z"
   },
   {
     "description": "A carteira como campo 3D de partículas (tamanho = peso, cor = performance) + gráfico de precisão com candles e MM50/200 + simulador de crescimento de R$ 10 mil. Dados de exemplo.",
@@ -612,15 +720,6 @@
     "updated_at": "2026-12-18T11:09:27Z"
   },
   {
-    "description": "ESP32 com sensor ultrassônico mede o nível da caixa d'água, projeta a autonomia em horas e avisa antes de secar — com simulador sem hardware.",
-    "fork": false,
-    "html_url": "https://github.com/ManoelVictorD/caixa-que-avisa",
-    "language": "C++",
-    "name": "caixa-que-avisa",
-    "stargazers_count": 0,
-    "updated_at": "2026-12-18T10:40:24Z"
-  },
-  {
     "description": "Chico Aí — marketplace local de Francisco Dumont/MG: PWA online com catálogo, pedidos por Pix, Mercado Pago ou na entrega. Back-end Supabase (Auth + RLS + Edge Functions).",
     "fork": false,
     "html_url": "https://github.com/ManoelVictorD/chico-ai",
@@ -961,15 +1060,6 @@
     "name": "cprb-ou-folha",
     "stargazers_count": 0,
     "updated_at": "2026-12-15T05:17:26Z"
-  },
-  {
-    "description": "ESP32 + SHT31: índice de calor (Rothfusz/NWS) e alerta local em níveis para onda de calor — LED, buzzer, MQTT local e simulador sem hardware. Auxílio de percepção de risco, não dispositivo médico/ocupacional certificado.",
-    "fork": false,
-    "html_url": "https://github.com/ManoelVictorD/calor-seguro",
-    "language": "C++",
-    "name": "calor-seguro",
-    "stargazers_count": 0,
-    "updated_at": "2026-12-14T12:29:13Z"
   },
   {
     "description": "Vitrine Falsa — jogo de investigação da compra de Natal: inspecione domínio, desconto, cartão que dá erro e recebedor do Pix em 8 casos de dezembro/2026 e aprenda cada sinal da loja falsa em linguagem simples. 100% local, sem conta.",
