@@ -74,3 +74,20 @@ superfície inexistente — probabilidade baixa nunca exclui ameaça.
 
 ## Elevacao 16/12/2026
 Snapshot repos.json com schema/frescor guardados em teste; sinks innerHTML/eval/document.write proibidos por teste estatico; Lighthouse acessibilidade/boas praticas/SEO bloqueantes (error); coverage gate em js/analytics.js.
+
+## TruffleHog / A12 — atualização 21/12/2026 (auditoria quíntupla, frente E3)
+
+O schedule de segunda (run `50792101974`, HEAD `6b2ea40a`) reprovou com
+**verified=0, unverified=1** — placeholder URI com userinfo em fixture
+antigo (`tests/p2.test.js`, literal em `725e5fa`, fora do HEAD desde
+`5799211`; host de exemplo, nenhum segredo ativo). Correção no padrão
+da frota (docs-responde, 20/12): exclusão cirúrgica só desse arquivo
+em `.trufflehog-exclude.txt` (`--exclude-paths`, `verified,unknown`
+segue bloqueante no restante, sem `--exclude-detectors`, sem
+continue-on-error), regressão nomeada
+`tests/sem-uri-userinfo-literal.test.js` barrando o literal no HEAD e
+Gitleaks seguindo cobrindo o repositório inteiro sem allowlist.
+`data/repos.json` (167 projetos) e a sincronia A147 não foram tocados.
+O residual continua sendo o histórico: apagá-lo exige reescrita de
+histórico público, decisão nomeada do Manoel; até lá o estado é a
+exclusão cirúrgica registrada, não conformidade por ressalva.
