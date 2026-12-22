@@ -87,7 +87,10 @@ segue bloqueante no restante, sem `--exclude-detectors`, sem
 continue-on-error), regressão nomeada
 `tests/sem-uri-userinfo-literal.test.js` barrando o literal no HEAD e
 Gitleaks seguindo cobrindo o repositório inteiro sem allowlist.
-`data/repos.json` (167 projetos) e a sincronia A147 não foram tocados.
+`data/repos.json` e a sincronia A147 não foram tocados nesta correção
+(167 projetos na data desta seção; contagem atualizada para 177
+projetos após a sincronia A147 de 22/12/2026, commit `3b05e74`,
+conferida na auditoria quíntupla de 22/12/2026, frente E).
 O residual continua sendo o histórico: apagá-lo exige reescrita de
 histórico público, decisão nomeada do Manoel; até lá o estado é a
 exclusão cirúrgica registrada, não conformidade por ressalva.
