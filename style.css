@@ -11,3 +11,26 @@
 @import url("css/servicos-e-responsivo.css");
 @import url("css/projetos-vivos.css");
 @import url("css/efeitos.css");
+
+/* Cores forcadas (ESP-16): estado e foco nao dependem so da paleta
+   propria nem de sombra; entram cores do sistema, borda e peso. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  button, [role="tab"] { background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled, input:disabled, select:disabled {
+    color: GrayText; border-color: GrayText; }
+  input, select, textarea { background: Field; color: FieldText;
+    border: 1px solid ButtonText; }
+  input[type="checkbox"], input[type="radio"], input[type="range"] {
+    accent-color: Highlight; }
+  [aria-pressed="true"], [aria-selected="true"] {
+    background: Highlight; color: HighlightText;
+    border: 2px solid Highlight; font-weight: bold; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .skip-link { background: Canvas; color: LinkText;
+    border: 1px solid CanvasText; }
+  section, header, footer { background: Canvas; color: CanvasText; box-shadow: none; }
+  ::selection { background: Highlight; color: HighlightText; }
+}

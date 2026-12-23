@@ -47,7 +47,7 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Conformidade LGPD | evidência | THREAT-MODEL + minimização (B7/catálogo linha 29) |
 | Firmware/HIL | N/A | sem firmware/hardware |
 
-GAPs abertos nesta data: Pentest, Mutação, Property-based, Dispositivo, Responsivo, Offline/PWA, Migração/dados, i18n.
+GAPs abertos nesta data: nenhum. A lista de 14/12/2026 (Pentest, Mutação, Property-based, Dispositivo, Responsivo, Offline/PWA, Migração/dados, i18n) foi fechada na elevação de 16/12/2026 e reprova de novo em `tests/gap-fechamento.test.js` a partir de 23/12/2026.
 Elevacao 16/12/2026: GAPs fechados (tests/elevacao.test.js), Lighthouse a11y/best-practices/SEO em error, coverage gate js/analytics.js limiar 90% (script.js via jsdom fora do V8 coverage — sem percentual inventado). Actions ja pinadas por SHA e THREAT-MODEL ja existiam no HEAD remoto 4bcb468 (snapshot local divergia).
 Correção 17/12/2026 (auditoria quíntupla, frente B): coverage com
 thresholds em scripts/coverage.config.mjs (lines 95, ratchet medido
@@ -57,3 +57,7 @@ gate; monolito script.js (1.156 linhas) dividido em js/dom.js,
 js/interacoes.js, script.js e js/terminal.js (todos ≤800);
 identidade própria nos tokens (A92); estados carregando/vazio/erro
 em tests/estados.test.js.
+
+## Resolução ESP-14, 2026-12-23
+
+Linhas GAP fechadas nesta passada: 1 linha histórica superada, com teste novo executando no CI (`tests/gap-fechamento.test.js`, ligado no `npm test`) cobrindo pentest dirigido, mutação, property-based, dispositivo, responsivo, migração de dados e i18n. Sem redesenho: a direção do portfólio segue aguardando veredito do Manoel.
