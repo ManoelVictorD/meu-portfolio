@@ -1,5 +1,14 @@
 [
   {
+    "description": "Servidor MCP do Guia ANPD de Aferição de Idade / ECA Digital: requisitos, checklists, prazos até 17/03/2027, métodos e riscos — fonte e data por item",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/eca-mcp",
+    "language": "Python",
+    "name": "eca-mcp",
+    "stargazers_count": 1,
+    "updated_at": "2026-12-27T04:19:54Z"
+  },
+  {
     "description": "Painel dos incidentes com chaves Pix do registro do Banco Central: órgão, período, campos expostos, pessoas atingidas e dias até o aviso público, com fonte e data em cada número",
     "fork": false,
     "html_url": "https://github.com/ManoelVictorD/pix-exposto-vivo",
@@ -1285,15 +1294,6 @@
     "name": "enchente-avisa",
     "stargazers_count": 0,
     "updated_at": "2026-12-13T15:28:12Z"
-  },
-  {
-    "description": "Servidor MCP do Guia ANPD de Aferição de Idade / ECA Digital: requisitos, checklists, prazos até 17/03/2027, métodos e riscos — fonte e data por item",
-    "fork": false,
-    "html_url": "https://github.com/ManoelVictorD/eca-mcp",
-    "language": "Python",
-    "name": "eca-mcp",
-    "stargazers_count": 0,
-    "updated_at": "2026-12-13T15:28:11Z"
   },
   {
     "description": "Simulador da faixa de multa da LGPD (Res. CD/ANPD 4/2023) com a projeção da minuta CP 02/2026 — PWA 100% local e offline",
