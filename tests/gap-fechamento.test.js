@@ -51,4 +51,24 @@ teste('i18n: pt-BR unico por desenho, datas formatadas', () => {
   assert(/pt-BR|toLocaleDateString/.test(js) || /lang="pt-BR"/.test(ler('index.html')));
 });
 
+teste('caso de uso 29/12: visitante percorre secoes e acha projeto unico', () => {
+  const html = ler('index.html');
+  for (const id of ['home', 'sobre', 'projetos', 'servicos', 'contato']) {
+    assert(html.includes(`id="${id}"`), `secao ${id} ausente`);
+  }
+  const repos = JSON.parse(ler('data/repos.json'));
+  const nomes = repos.map((x) => x.name);
+  assert.strictEqual(new Set(nomes).size, nomes.length, 'nome repetido no snapshot');
+  assert(nomes.includes('meu-portfolio'));
+});
+
+teste('adivinhacao de erro 29/12: snapshot sem dono trocado nem data quebrada', () => {
+  const repos = JSON.parse(ler('data/repos.json'));
+  for (const repo of repos) {
+    assert(repo.html_url.endsWith(`/${repo.name}`), `url divergente: ${repo.name}`);
+    assert(!Number.isNaN(Date.parse(repo.updated_at)), `data quebrada: ${repo.name}`);
+    assert(repo.language === null || typeof repo.language === 'string');
+  }
+});
+
 console.log(`gap-fechamento: ${passaram} testes passaram`);

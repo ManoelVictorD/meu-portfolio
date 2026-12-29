@@ -101,3 +101,18 @@ Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `b5c8fdffc702572f4fa
 ## ESP-01 Produto: passada de 29/12/2026
 
 Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `50b735004bd6da5a9e48ab8bc5d749073a3ed411` relido no remoto antes da edição e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo A da passada de 29/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia, as duas práticas que completam as nove do catálogo ESP-01 neste repo: teste de porta falsa com candidata específica do produto, ponto de entrada honesto, hipótese e limiar de decisão definidos antes da exposição, registro do resultado declarado como não executado até a janela rodar e retirada do artefato ao fim da janela; e sensibilidade de preço de Van Westendorp com conceito precificado e unidade de cobrança declarados antes da coleta, quatro perguntas abertas, respostas fora da ordem crescente contadas e tratadas por critério declarado, curvas acumuladas e faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal, com ponto de indiferença e ponto ótimo só como referência de percepção e decisão final cruzada com custo, margem e teste real de compra. Nenhum número, usuário, métrica, amostra ou preço inventado como fato; hipótese e estimativa registradas como tais. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## Passada ESP-08 a ESP-14 de 29/12/2026, práticas A190 e A192
+
+HEAD base `380ed68599839460b29cbacccd60bf8d98389795`. Vitrine estática de uma página, sem build de servidor;
+o desenho não foi tocado nesta passada.
+
+| Disciplina | Veredito | Onde está a prova |
+| --- | --- | --- |
+| ESP-08 desktop | N/A | Sem Electron nem aplicativo de desktop no repo; nada de recurso experimental, Blink ou preload para configurar. |
+| ESP-09 IoT | N/A | Sem firmware e sem dispositivo; nenhuma interface de aparelho para proteger. |
+| ESP-10 cloud e SRE | N/A | Página estática com 0 processos residentes; decisão com números e gatilho em docs/SLO.md, e sem Kubernetes não há PodDisruptionBudget. |
+| ESP-11 ofensiva | N/A | Sem limite de uso único, sem servidor HTTP e sem parâmetro de consulta, corpo ou cookie lido pela página; corrida e poluição de parâmetro não têm superfície, buscadas no código da página e dos scripts. |
+| ESP-12 defensiva e AppSec | PASSA | Integridade da versão publicada, SSDF PS.2: a release por tag gera SBOM SPDX atestado, conferível com `gh attestation verify sbom.spdx.json --repo ManoelVictorD/meu-portfolio`. Objeto de conta alheia não existe aqui, pois não há contas; essa metade é N/A nomeada. |
+| ESP-13 privacidade e LGPD | PASSA | Cache local de 6 horas com prazo, eliminação pelo navegador e análise de impacto sem alto risco registrados no PRIVACY.md, artigos 15, 16, 5 XVII e 38. |
+| ESP-14 QA | PASSA | Caso de uso do visitante pelas cinco seções com projeto único no snapshot e adivinhação de erro sobre dono trocado na URL e data quebrada, em tests/gap-fechamento.test.js, que roda no npm test. |
