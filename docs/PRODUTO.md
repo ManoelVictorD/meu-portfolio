@@ -116,3 +116,32 @@ Objetivo: visitas que chegam a um projeto real ou a um canal de contato, com a l
 | Manoel, dono do portfólio | publica repositório novo e ele aparece sozinho | snapshot diário da API pública | contagem do site iguala a do GitHub |
 | decisor que procura serviço | chega ao canal certo pelo serviço nomeado | seção de serviços com os três reais | o atalho não promete serviço inexistente |
 | mantenedor | corrige link ou sincronia na mesma passada do alerta | conferência de links e contagem | divergência vira correção, nunca nota esquecida |
+
+## ESP-01 Produto: teste de porta falsa e sensibilidade de preço de Van Westendorp (passada de 29/12/2026)
+
+Registro de produto sem número inventado: hipótese aparece como hipótese, sem exposição feita, sem amostra coletada e sem demanda, clique ou preço afirmado como fato. As duas práticas desta passada completam as nove do catálogo ESP-01 neste repo.
+
+### Teste de porta falsa
+
+Candidata ainda sem demanda provada: conversa inicial agendada a partir da seção de serviços sobre o Diagnóstico LGPD + Shadow AI já apresentado no portfólio, com a lista do que levar para a conversa. Ponto de entrada real na seção de serviços do portfólio, junto às três ofertas da Armadaine e aos canais de contato, sugerindo disponibilidade sem cobrar por algo inexistente. Fonte: Testing Business Ideas, seção 2.5 Fake Door.
+
+- Hipótese declarada antes da exposição: o decisor que leu os projetos e os serviços quer um caminho direto para a primeira conversa sobre o diagnóstico, sem caçar o canal certo entre e-mail, WhatsApp e LinkedIn.
+- Limiar de decisão definido antes da exposição: construir só se, na janela registrada, os pedidos de aviso forem a maioria dos cliques na porta e vierem da seção de serviços, e não da lista de projetos; expostos, cliques e pedidos anotados antes de decidir, sem promessa de agenda que ainda não existe.
+- Clique leva a aviso honesto de que ainda não existe, com pedido de aviso opcional, sem cobrança e sem coleta além do pedido.
+- Registro do resultado: hipótese, limiar, expostos, cliques e pedidos anotados nesta seção ao fim da janela; sem exposição feita até 29/12/2026, nenhum número é afirmado e a decisão fica pendente da janela.
+- Retirada do artefato: a porta sai do ar ao fim da janela do teste, construída ou não a candidata, sem manter promessa no lugar onde a necessidade aparece.
+
+### Sensibilidade de preço de Van Westendorp
+
+Decisão de preço ainda sem faixa provada. Conceito precificado declarado antes da coleta: Diagnóstico LGPD + Shadow AI já apresentado na seção de serviços do portfólio, com levantamento de sistemas, fluxos e uso de inteligência artificial fora do controle da empresa. Unidade de cobrança declarada: reais por diagnóstico, por empresa. Perfil e tamanho da amostra: dono e gestor de pequena e média empresa sem encarregado de dados próprio, que chega ao portfólio pelos projetos; amostra alvo declarada como estimativa de coleta: 20 respondentes desse perfil, sem amostra coletada até 29/12/2026 e sem preço afirmado nesta seção. Fonte: CRAN, pacote pricesensitivitymeter, Van Westendorp Price Sensitivity Meter Analysis.
+
+Quatro perguntas abertas, nesta ordem, sem valor sugerido na pergunta:
+1. Barato demais a ponto de duvidar da qualidade: abaixo de que valor por diagnóstico você duvidaria que sistemas, fluxos e ferramentas de inteligência artificial da empresa foram levantados de verdade?
+2. Barato: a partir de que valor o diagnóstico pareceria barato diante de descobrir o uso escondido de inteligência artificial só num incidente?
+3. Caro: a partir de que valor ele começaria a parecer caro, mas ainda cogitável para saber o que corrigir primeiro na LGPD?
+4. Caro demais para considerar: acima de que valor você nem cogitaria contratar e deixaria a adequação para quando a ANPD ou um cliente grande cobrar?
+
+- Respostas fora da ordem crescente entre as quatro perguntas são contadas como inválidas, registradas com a contagem e excluídas das curvas por critério declarado antes da coleta, sem correção silenciosa do valor respondido.
+- Leitura: curvas acumuladas das quatro respostas sobre a mesma escala de preço; faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal; ponto de indiferença e ponto ótimo lidos só como referência de percepção, nunca como demanda provada.
+- Decisão final cruzada com custo de manter o conceito, margem necessária e teste real de compra antes de qualquer preço virar oferta; percepção de preço sozinha não autoriza cobrar.
+- Registro do resultado: conceito, unidade, perfil, tamanho da amostra, respostas inválidas, curvas, os quatro pontos e a decisão tomada anotados nesta seção quando a coleta rodar; sem coleta feita até 29/12/2026, nenhuma faixa é afirmada.
