@@ -1,5 +1,14 @@
 [
   {
+    "description": "Revisor de contratos com agentes LangGraph: segmenta cláusulas, classifica riscos (CDC/CC), checkpoint humano obrigatório e relatório — demo em pt-BR.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/contrato-revisor",
+    "language": "Python",
+    "name": "contrato-revisor",
+    "stargazers_count": 1,
+    "updated_at": "2026-12-29T17:56:15Z"
+  },
+  {
     "description": "Servidor MCP do Guia ANPD de Aferição de Idade / ECA Digital: requisitos, checklists, prazos até 17/03/2027, métodos e riscos — fonte e data por item",
     "fork": false,
     "html_url": "https://github.com/ManoelVictorD/eca-mcp",
@@ -1321,15 +1330,6 @@
     "name": "das-mei",
     "stargazers_count": 0,
     "updated_at": "2026-12-13T15:28:03Z"
-  },
-  {
-    "description": "Revisor de contratos com agentes LangGraph: segmenta cláusulas, classifica riscos (CDC/CC), checkpoint humano obrigatório e relatório — demo em pt-BR.",
-    "fork": false,
-    "html_url": "https://github.com/ManoelVictorD/contrato-revisor",
-    "language": "Python",
-    "name": "contrato-revisor",
-    "stargazers_count": 0,
-    "updated_at": "2026-12-13T15:28:01Z"
   },
   {
     "description": "Auditoria de consentimentos OAuth em pt-BR — descubra apps esquecidos com acesso à sua conta e revogue em 1 clique, 100% local",
