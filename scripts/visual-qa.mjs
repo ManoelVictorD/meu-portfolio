@@ -249,7 +249,7 @@ async function main() {
     } finally {
         proc.kill('SIGKILL');
         server.close();
-        await rm(profileDir, { recursive: true, force: true }).catch(() => {});
+        await rm(profileDir, { recursive: true, force: true }).catch((e) => console.warn('aviso visual-qa: perfil temporario nao removido:', e.message));
     }
     if (falhas.length) {
         console.error('VISUAL QA REPROVOU:\n- ' + falhas.join('\n- '));

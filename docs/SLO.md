@@ -19,3 +19,14 @@ e a página sem dependência de servidor, não dimensionar instância.
 Sem Kubernetes, não existe orçamento de interrupção de pods. Revisão
 obrigatória se a página ganhar busca em servidor, formulário ou
 qualquer rota própria.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-30)
+
+So vira chamado o que junta pressa, conserto ao alcance e dano a
+vista: a vitrine publicada sem projetos ou com a lista desatualizada
+durante divulgacao ativa, o link de contato quebrado para quem quer
+contratar, ou a foto principal sumida da primeira tela. Quem recebe
+precisa poder republicar, corrigir o snapshot ou trocar o destino do
+link na hora. Oscilacao de hospedagem que se resolve sozinha e
+metrica de visita fora do padrao ficam registradas, sem chamar
+ninguem.

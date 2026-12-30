@@ -116,3 +116,22 @@ o desenho não foi tocado nesta passada.
 | ESP-12 defensiva e AppSec | PASSA | Integridade da versão publicada, SSDF PS.2: a release por tag gera SBOM SPDX atestado, conferível com `gh attestation verify sbom.spdx.json --repo ManoelVictorD/meu-portfolio`. Objeto de conta alheia não existe aqui, pois não há contas; essa metade é N/A nomeada. |
 | ESP-13 privacidade e LGPD | PASSA | Cache local de 6 horas com prazo, eliminação pelo navegador e análise de impacto sem alto risco registrados no PRIVACY.md, artigos 15, 16, 5 XVII e 38. |
 | ESP-14 QA | PASSA | Caso de uso do visitante pelas cinco seções com projeto único no snapshot e adivinhação de erro sobre dono trocado na URL e data quebrada, em tests/gap-fechamento.test.js, que roda no npm test. |
+
+## ESP-15 a ESP-21 (2026-12-30)
+
+A foto principal ja era responsiva de verdade, com srcset de 400w e
+728w e sizes por largura de tela, conferida no index sem redesenhar
+identidade nem mexer na sincronia dos projetos (ESP-15 PASSA). O
+titulo da pagina ja nomeia pessoa, oficio e areas, e as ancoras sao
+secoes da mesma pagina, nao vistas separadas (ESP-16). A limpeza do
+perfil temporario da QA visual deixou de engolir o erro e avisa com
+nome quando nao remove (ESP-17). Nasceu o .env.example com as
+variaveis do navegador de verificacao, do lint e do script que
+atualiza a lista, sem valor algum, e o .gitignore ja protegia as
+variantes com excecao do exemplo (ESP-18). ESP-19 foi corrigido: a
+revisao de dependencia em pull_request ganhou fail-on-severity high,
+mantida a action fixada por SHA completo. O criterio de chamar uma
+pessoa esta no SLO, ligado a projeto sumido da vitrine e contato
+quebrado. ESP-21 e N/A nomeado: busca por treino, inferencia e
+biblioteca de modelo nao achou superficie, a pagina so apresenta
+projetos.
