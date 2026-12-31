@@ -1,5 +1,680 @@
 [
   {
+    "description": "Nó ESP32 com sensor de fumaça, umidade, temperatura e vento que avisa sítio, escola e condomínio de borda de mata antes de a fumaça virar fogo, com simulador sem hardware.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/fumaca-antes-do-fogo",
+    "language": "JavaScript",
+    "name": "fumaca-antes-do-fogo",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T17:38:54Z"
+  },
+  {
+    "description": "SaaS multi-tenant de escala para PME de serviço essencial: troca só vale aprovada em dois toques, com descanso mínimo de 11 horas conferido, alerta de furo e registro de quem confirmou.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/plantao-sem-furo",
+    "language": "JavaScript",
+    "name": "plantao-sem-furo",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T17:35:31Z"
+  },
+  {
+    "description": "API que devolve destaque de CBS e IBS sem recolhimento em janeiro e fevereiro de 2027, com redutor, exceção do Simples puro e erro de caixa.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/destaque-sem-cobranca-api",
+    "language": "Python",
+    "name": "destaque-sem-cobranca-api",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T17:26:20Z"
+  },
+  {
+    "description": "Dashboard completo e análise reproduzível de incidentes hospitalares: parada, restauração, atendimento afetado, comparativos e campo não divulgado marcado.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/ransomware-hospital-dados",
+    "language": "Python",
+    "name": "ransomware-hospital-dados",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T17:15:02Z"
+  },
+  {
+    "description": "PWA local que calcula a data segura da conta na virada: último dia útil bancário em 30/12/2026, consumo sem juros no dia útil seguinte e tributo antecipado.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/ultimo-dia-util-30",
+    "language": "JavaScript",
+    "name": "ultimo-dia-util-30",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T17:13:52Z"
+  },
+  {
+    "description": "Automação local da carteira do Simples na virada do regime de caixa: separa recebido de auferido, aplica a transição de dezembro e lista o que conferir.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/caixa-na-virada",
+    "language": "Python",
+    "name": "caixa-na-virada",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T17:13:46Z"
+  },
+  {
+    "description": "Servidor e cliente MCP de prova de isolamento entre tenants: listar, chamar e ler credencial do outro tenant reprova com a chamada exata.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/gateway-sem-vazamento-mcp",
+    "language": "Python",
+    "name": "gateway-sem-vazamento-mcp",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T16:36:49Z"
+  },
+  {
+    "description": "Dashboard BI completo e análise reproduzível dos 4.030 registros de pacotes maliciosos em 60 dias até 15/12/2026, com 3.601 só no npm.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/pacote-malicioso-dados",
+    "language": "JavaScript",
+    "name": "pacote-malicioso-dados",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T16:33:37Z"
+  },
+  {
+    "description": "PWA gratuita e offline que confere os sinais da mensagem que cobra taxa para liberar encomenda, com caminho oficial de rastreio e roteiro de recuperação. Sem pedir código, CPF ou senha.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/taxa-que-nao-existe",
+    "language": "JavaScript",
+    "name": "taxa-que-nao-existe",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T16:33:32Z"
+  },
+  {
+    "description": "Jogo de decisão da saída do Réveillon: pico, restrição de caminhão e fiscalização da PRF em 18 cenas de sair, esperar ou replanejar.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/estrada-do-reveillon",
+    "language": "TypeScript",
+    "name": "estrada-do-reveillon",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T16:31:37Z"
+  },
+  {
+    "description": "Jogo de treinamento contra o falso aviso de destravar Pix: teto de uso noturno de R$ 7 mil, pressão de tempo e placar por sinal reconhecido.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/limite-da-madrugada",
+    "language": null,
+    "name": "limite-da-madrugada",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T16:31:07Z"
+  },
+  {
+    "description": "Automação local que inventaria as autorizações recorrentes do extrato exportado, aponta valor subindo e teto não revisado e gera o roteiro de revisão no app do banco.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/autorizacao-esquecida",
+    "language": "JavaScript",
+    "name": "autorizacao-esquecida",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T16:29:11Z"
+  },
+  {
+    "description": "ESP32 com sensor de temperatura e umidade no quarto de idoso e criança: limiar por perfil, alerta local e no celular, histórico e simulador sem hardware.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/quarto-fresco",
+    "language": "C++",
+    "name": "quarto-fresco",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T16:24:43Z"
+  },
+  {
+    "description": "Jogo de decisões cuidando de idoso, criança e trabalhador ao sol: confira pessoa, temperatura e sinais e decida continuar com cuidado, pausar na sombra ou pedir socorro.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/sombra-ou-sol",
+    "language": "TypeScript",
+    "name": "sombra-ou-sol",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T16:20:13Z"
+  },
+  {
+    "description": "Desktop local que inventaria a estação do equipamento clínico, confere isolamento e roda ensaio de restauração com tempo medido e relatório.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/estacao-clinica-blindada",
+    "language": "Python",
+    "name": "estacao-clinica-blindada",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T16:19:50Z"
+  },
+  {
+    "description": "API livre que recebe o faturamento de 2026 e devolve a faixa do Simei, o teto novo, os prazos de janeiro de 2027 e o próximo passo, com fonte e vigência.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/simei-janeiro-api",
+    "language": "Python",
+    "name": "simei-janeiro-api",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T15:45:44Z"
+  },
+  {
+    "description": "API livre de obrigação da NFS-e do Simples Nacional em janeiro de 2027: regime, documento, serviço e data entram, sai se precisa informar IBS e CBS, se já há cobrança, a norma, a fonte e o alerta de calendário, separando obrigação acessória de cobrança. CBS adiada para março de 2027 pelo STF, NFS-e do Simples informando IBS e CBS desde.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/nfse-simples-janeiro-api",
+    "language": "Python",
+    "name": "nfse-simples-janeiro-api",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T15:45:04Z"
+  },
+  {
+    "description": "SaaS multi-tenant que traduz o alerta de onda de calor do INMET em plano do dia por equipe: pausas na sombra, água, jornada e registro de cumprimento.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/calor-na-obra",
+    "language": "JavaScript",
+    "name": "calor-na-obra",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T15:41:21Z"
+  },
+  {
+    "description": "Treinamento desktop e demo local contra o modulo falso que vigia a area de transferencia e troca a chave Pix copiada: confira a chave, o recebedor e os sinais da pagina falsa antes de pagar.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/modulo-que-troca-chave",
+    "language": "TypeScript",
+    "name": "modulo-que-troca-chave",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T15:37:52Z"
+  },
+  {
+    "description": "SaaS de escala para frota pequena: descanso de 11 horas, pausas e janelas de restrição de carga da PRF conferidos antes de sair.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/descanso-na-rota",
+    "language": "JavaScript",
+    "name": "descanso-na-rota",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T15:37:06Z"
+  },
+  {
+    "description": "Desktop local que varre SVG e ativos do projeto por tamanho anômalo, conteúdo embutido, entropia, script e assinatura de executável, sem executar nada.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/svg-que-esconde",
+    "language": "TypeScript",
+    "name": "svg-que-esconde",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T15:36:56Z"
+  },
+  {
+    "description": "Dashboard completo da proibição de fogos com estampido por estado e município: lei, multa, exceção, canal de denúncia, fonte e data.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/mapa-do-estampido",
+    "language": "JavaScript",
+    "name": "mapa-do-estampido",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T15:35:53Z"
+  },
+  {
+    "description": "Servidor MCP de execução fechado por padrão: só loopback, token por usuário, sandbox sem rede nem arquivos do operador e tetos provados em teste.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/interpretador-fechado-mcp",
+    "language": "JavaScript",
+    "name": "interpretador-fechado-mcp",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T15:34:39Z"
+  },
+  {
+    "description": "API livre que devolve vencimento, dias restantes, valor de referência e multa do pedágio free flow por rodovia, data da passagem e tag, com webhook assinado de lembrete. Sem placa e sem consulta a base de terceiro.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/pedagio-sem-cabine-api",
+    "language": "Python",
+    "name": "pedagio-sem-cabine-api",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T15:33:42Z"
+  },
+  {
+    "description": "Servidor MCP que recusa credencial global de reserva: toda ferramenta exige token de usuário com escopo, em HTTP, SSE e stdio, com auditoria de cada tentativa negada.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/credencial-do-operador-mcp",
+    "language": "Python",
+    "name": "credencial-do-operador-mcp",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T15:32:29Z"
+  },
+  {
+    "description": "A opção pelo Simples 2027 de empresa já aberta foi de 01/09 a 15/10/2026 e em janeiro só MEI e empresa nova entram: confira a carteira de clientes, o estado de cada um e o prazo que resta, 100% local, grátis, em pt-BR.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/simples-sem-janeiro",
+    "language": "TypeScript",
+    "name": "simples-sem-janeiro",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T15:13:08Z"
+  },
+  {
+    "description": "Protocolo familiar contra o falso familiar com voz simulada por IA Aplicada: palavra-código, perguntas da família e pausa antes do Pix.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/voz-que-nao-e-dele",
+    "language": "JavaScript",
+    "name": "voz-que-nao-e-dele",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T15:02:42Z"
+  },
+  {
+    "description": "Jogo de treino do balcão de trocas do dia 26 em pt-BR: confira etiqueta, nota e promessa e decida trocar, consertar, devolver ou recusar, com a regra do CDC em cada cena. Placar, patente e acessibilidade. Treino didático, 100% local.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/balcao-do-dia-26",
+    "language": "TypeScript",
+    "name": "balcao-do-dia-26",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T14:58:53Z"
+  },
+  {
+    "description": "Auditoria e servidor MCP seguro em stdio, sem porta aberta: detecta HTTP sem autenticação e escuta em todas as interfaces, no padrão da CVE-2026-81735, e exige loopback com credencial quando HTTP for indispensável.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/mcp-sem-porta-aberta",
+    "language": "JavaScript",
+    "name": "mcp-sem-porta-aberta",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T14:56:46Z"
+  },
+  {
+    "description": "Dashboard de análise de LCI e LCA com IR de 5% para emissão de 2027 em diante (Lei 15.588/2026): líquido, série mensal, comparativo com CDB e poupança, ranking, cenários e tabela exportável.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/lci-que-paga-dados",
+    "language": "JavaScript",
+    "name": "lci-que-paga-dados",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T14:56:10Z"
+  },
+  {
+    "description": "Dashboard completo de demanda elétrica e calor: recordes, série temporal, dispersão temperatura e demanda, ranking por região, projeção de janeiro e tabela exportável.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/demanda-no-calor-dados",
+    "language": "JavaScript",
+    "name": "demanda-no-calor-dados",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T14:56:08Z"
+  },
+  {
+    "description": "Automação que detecta servidor MCP com CVE sem correção publicada no npm, como CVE-2026-161558 e CVE-2026-161559, analisa a configuração local e aponta a troca de rota com IA Aplicada explicável.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/atualizacao-que-nao-vem",
+    "language": "JavaScript",
+    "name": "atualizacao-que-nao-vem",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T14:55:32Z"
+  },
+  {
+    "description": "IoT de alerta de alagamento local: sensor de nível ESP32 com firmware, telemetria MQTT, limiar por rua, tempo até o limiar, autonomia de bateria e painel de simulação para morador e comércio.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/agua-na-rua",
+    "language": "JavaScript",
+    "name": "agua-na-rua",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T14:54:56Z"
+  },
+  {
+    "description": "Servidor MCP local com trava de bind: recusa escutar em todas as interfaces sem autenticação e audita a configuração antes de subir.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/porta-so-local-mcp",
+    "language": null,
+    "name": "porta-so-local-mcp",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T14:52:47Z"
+  },
+  {
+    "description": "Desktop local que varre arquivos .base de cofre Obsidian compartilhado ou sincronizado e aponta JavaScript executável com acesso Node da CVE-2026-160654, antes da 0.13.4, sem executar nada.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/cofre-que-executa",
+    "language": "TypeScript",
+    "name": "cofre-que-executa",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T14:50:25Z"
+  },
+  {
+    "description": "Dashboard completo de falta de luz: KPIs com variação, filtros cruzados, série temporal, ranking por distribuidora e região, território, tabela exportável e metodologia declarada.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/luz-que-falta-vivo",
+    "language": "JavaScript",
+    "name": "luz-que-falta-vivo",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T14:49:28Z"
+  },
+  {
+    "description": "Verificação guiada e 100% local do aviso de incidente com chaves Pix: o Banco Central comunicou em 22/12/2026 a exposição de dados de 471.843 chaves da Neon e o aviso oficial só chega pelo aplicativo ou internet banking. Canal, pedido da mensagem e situação entram, sai o veredito com a regra citada e o roteiro seguro, sem pedir CPF, senha nem.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/aviso-so-no-app",
+    "language": "JavaScript",
+    "name": "aviso-so-no-app",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T14:17:30Z"
+  },
+  {
+    "description": "Dashboard completo da temporada de dengue 2026-2027: cenários de 569 mil a 1,6 milhão de casos, série mensal, pico de abril, ranking, tabela exportável, metodologia e plano de preparo municipal.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/dengue-que-volta-vivo",
+    "language": "JavaScript",
+    "name": "dengue-que-volta-vivo",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T14:17:07Z"
+  },
+  {
+    "description": "Jogo de uma noite de festa: decida onde ficar, o que fechar e quando denunciar para proteger pet, idoso e pessoa com TEA do estampido.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/festa-sem-estampido",
+    "language": "JavaScript",
+    "name": "festa-sem-estampido",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T14:16:58Z"
+  },
+  {
+    "description": "PWA com plano de Réveillon para cão e gato contra fuga por fogos: risco calculado, quarto seguro, identificação, horário passo a passo e texto para vizinhos, com orientação do GDF de dezembro de 2026.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/virada-sem-fuga",
+    "language": "JavaScript",
+    "name": "virada-sem-fuga",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T14:16:27Z"
+  },
+  {
+    "description": "Simulador e firmware ESP32 que vigiam corrente e temperatura do quadro elétrico e avisam antes de o disjuntor cair, com plano de alívio de carga.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/quadro-que-esquenta",
+    "language": "JavaScript",
+    "name": "quadro-que-esquenta",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T14:15:53Z"
+  },
+  {
+    "description": "Dashboard completo e análise reproduzível da campanha de skills falsas: origem, hospedagem, repositórios, ranking inflado, qualidade e fontes.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/skill-falsa-dados",
+    "language": "JavaScript",
+    "name": "skill-falsa-dados",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T14:15:44Z"
+  },
+  {
+    "description": "Confira em um minuto se a mensagem do falso Pix MEI e golpe: sem cadastro aberto, sem taxa e sem dado bancario, com fonte e data em cada sinal e texto pronto para alertar a equipe.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/pix-mei-sem-cadastro",
+    "language": "JavaScript",
+    "name": "pix-mei-sem-cadastro",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T14:15:21Z"
+  },
+  {
+    "description": "Dashboard completo do alerta vermelho de calor por municipio e fonte, com KPIs oficiais, filtros cruzados, mapa, tabela exportavel e metodologia.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/calor-nos-municipios",
+    "language": "JavaScript",
+    "name": "calor-nos-municipios",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T14:13:50Z"
+  },
+  {
+    "description": "Guarda de download para agentes de navegador: valida o nome do arquivo, bloqueia fuga da pasta de destino e devolve o caminho final seguro.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/download-sem-fuga",
+    "language": "JavaScript",
+    "name": "download-sem-fuga",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T14:12:34Z"
+  },
+  {
+    "description": "Automacao local que tria a carteira do contador para a NFS-e informar IBS e CBS em 01/01/2027 e gera a mensagem pronta por cliente pendente.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/nota-virada-vigia",
+    "language": "JavaScript",
+    "name": "nota-virada-vigia",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T14:12:21Z"
+  },
+  {
+    "description": "Dashboard completo e analise reproduzivel das CVEs em frameworks de IA e servidores MCP, com KPIs oficiais, filtros cruzados e metodologia.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/cve-de-agente-dados",
+    "language": "JavaScript",
+    "name": "cve-de-agente-dados",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T14:11:46Z"
+  },
+  {
+    "description": "SaaS que confere campanha de cashback do CadÚnico: só vale para compras a partir de março de 2027, com veredito, texto corrigido e preparação por canal.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/cashback-que-espera",
+    "language": "JavaScript",
+    "name": "cashback-que-espera",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T13:43:10Z"
+  },
+  {
+    "description": "Simulador IoT de calor e bem-estar para idoso que mora sozinho, com firmware ESP32, limiar por perfil e escalonamento para a familia.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/idoso-no-calor",
+    "language": "JavaScript",
+    "name": "idoso-no-calor",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T13:41:13Z"
+  },
+  {
+    "description": "Jogo educativo de decisão para família em área de rio: turnos de chuva, nível subindo, ponte que fecha e plano de saída com antecedência calculada, a partir da projeção do INMET para a virada de 2026.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/rio-antes-da-ponte",
+    "language": "JavaScript",
+    "name": "rio-antes-da-ponte",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T13:41:06Z"
+  },
+  {
+    "description": "Rotina de balcão do MEI para emitir documento fiscal em toda venda e serviço a partir de 01/01/2027, com rota por tipo de cliente, teto de R$ 110 mil, consolidada mensal e controle local.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/nota-em-toda-venda",
+    "language": "JavaScript",
+    "name": "nota-em-toda-venda",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T13:40:29Z"
+  },
+  {
+    "description": "Jogo de ligacao simulada contra a falsa central que ja sabe nome, CPF e conta, com placar por sinal e a regra de ouro de desligar e ligar no numero do cartao.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/central-que-nao-e",
+    "language": "JavaScript",
+    "name": "central-que-nao-e",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T13:40:24Z"
+  },
+  {
+    "description": "API e calculadora da licença-paternidade de 10 dias a partir de 01/01/2027 (Lei 15.371/2026 e Decreto 13.213/2026), com aviso de 30 dias, estabilidade, Empresa Cidadã e acréscimo de um terço.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/licenca-pai-api",
+    "language": "JavaScript",
+    "name": "licenca-pai-api",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T13:39:45Z"
+  },
+  {
+    "description": "Servidor MCP de conferencia de lancamento: versao exata fixada ou bloqueio, registro de versao aprovada com publicador e sessao governada.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/versao-fixada-mcp",
+    "language": "Python",
+    "name": "versao-fixada-mcp",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T13:39:29Z"
+  },
+  {
+    "description": "Inspetor local e desktop de SVG que detecta carga escondida em metadados, base64 gigante, script e referência externa, no padrão da campanha CryRaster de dezembro de 2026. Sem executar o arquivo, sem enviar nada.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/svg-que-carrega",
+    "language": "JavaScript",
+    "name": "svg-que-carrega",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T13:39:03Z"
+  },
+  {
+    "description": "Planejamento do afastamento paterno de 10 dias em 2027: aviso de 30 dias, estabilidade, ferias emendadas e codigos do eSocial, com demo SaaS multi-tenant.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/pai-na-escala",
+    "language": "JavaScript",
+    "name": "pai-na-escala",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T13:38:45Z"
+  },
+  {
+    "description": "Desktop local que confere referencias instalaveis de skill de agente, aponta nome sem dono ou sem versao fixada e gera relatorio, sem executar nada.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/skill-sem-dono",
+    "language": "JavaScript",
+    "name": "skill-sem-dono",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T13:37:56Z"
+  },
+  {
+    "description": "API livre que valida CBS e IBS no documento emitido, por regime, documento e data, com fundamento, fonte e demo local.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/cbs-na-nota-api",
+    "language": "Python",
+    "name": "cbs-na-nota-api",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T13:37:24Z"
+  },
+  {
+    "description": "API livre de vigências versionadas de CBS, IBS e Imposto Seletivo: regra vigente, regra anterior, fonte, decisão que mudou e webhook de mudança.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/vigencia-que-mudou-api",
+    "language": "JavaScript",
+    "name": "vigencia-que-mudou-api",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T13:05:36Z"
+  },
+  {
+    "description": "Painel SaaS de prontidao por cliente para a emissao obrigatoria de documento fiscal eletronico de condominios e locacoes a partir de marco de 2027.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/condominio-nota-marco",
+    "language": "JavaScript",
+    "name": "condominio-nota-marco",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T13:05:28Z"
+  },
+  {
+    "description": "Sensor ESP32 de nível e chuva com limiares por ponto, taxa de subida, escalonamento local e simulador completo sem hardware.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/rio-que-sobe",
+    "language": "Python",
+    "name": "rio-que-sobe",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T13:04:59Z"
+  },
+  {
+    "description": "Prontidão multi-tenant para a fiscalização da ANPD: inventário de tratamentos, relógio de incidente de 3 dias úteis e pacote de evidências exportável.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/fiscalizacao-anpd-pronta",
+    "language": "Python",
+    "name": "fiscalizacao-anpd-pronta",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T13:04:11Z"
+  },
+  {
+    "description": "Desktop local que inventaria skills de agente, lê SKILL.md e scripts sem executar nada e entrega quarentena com roteiro de remoção e rotação.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/skill-em-quarentena",
+    "language": "JavaScript",
+    "name": "skill-em-quarentena",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T13:04:10Z"
+  },
+  {
+    "description": "API por competência do salário mínimo de R$ 1.743 em 2027, com valor mensal, diário, hora por divisor e DAS do MEI, sempre com decreto e vigência.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/piso-1743-api",
+    "language": "Python",
+    "name": "piso-1743-api",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T13:03:20Z"
+  },
+  {
+    "description": "ESP32 com sensor de nível e presença de água que avisa antes de o porão encher, com simulador completo sem hardware e histórico da noite.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/agua-no-porao",
+    "language": "JavaScript",
+    "name": "agua-no-porao",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T13:02:52Z"
+  },
+  {
+    "description": "Dashboard BI completo da adocao do Pix Automatico: ancoras oficiais do Banco Central, participacao, simulador de cobranca recorrente e metodo declarado.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/pix-automatico-vivo",
+    "language": "JavaScript",
+    "name": "pix-automatico-vivo",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T13:02:32Z"
+  },
+  {
+    "description": "Dashboard completo que cruza calor, baixa umidade e tempestade por lugar e validade, com filtros, séries, ranking, mapa esquemático e tabela exportável.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/tres-alertas-vivo",
+    "language": "JavaScript",
+    "name": "tres-alertas-vivo",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T13:01:48Z"
+  },
+  {
+    "description": "Conferência guiada para MEI desenquadrado pedir volta ao Simei até 29/01/2027, com faixa de receita de 2026, calendário do DAS e checklist sem pedir senha.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/mei-volta-29",
+    "language": "Python",
+    "name": "mei-volta-29",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T12:30:39Z"
+  },
+  {
+    "description": "Verificador desktop local de nomes de servidor MCP: aponta metacaractere de shell, sugere nome seguro e explica o risco antes do health-check rodar.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/nome-que-executa",
+    "language": "JavaScript",
+    "name": "nome-que-executa",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T12:30:37Z"
+  },
+  {
+    "description": "Conferencia guiada e 100% local do abono salarial 2026: quatro requisitos oficiais, estimativa do valor pelos meses de 2024, banco pagador e roteiro so nos canais oficiais, sem pedir CPF nem senha. PWA offline, ferramenta educativa.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/abono-antes-do-30",
+    "language": "JavaScript",
+    "name": "abono-antes-do-30",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T12:30:03Z"
+  },
+  {
+    "description": "Calculadora PWA que mostra o que muda quando a comissao e fechada antes de marco de 2027 e recebida depois, com clausulas para combinar por escrito.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/comissao-antes-de-marco",
+    "language": "JavaScript",
+    "name": "comissao-antes-de-marco",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T12:29:56Z"
+  },
+  {
+    "description": "API local que devolve vencimento e desconto do IPVA 2027 por estado e final de placa, com fonte, vigencia e null honesto onde a regra nao foi publicada no recorte.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/ipva-por-placa-api",
+    "language": "JavaScript",
+    "name": "ipva-por-placa-api",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T12:29:17Z"
+  },
+  {
+    "description": "Jogo de decisoes para atravessar um apagao em casa com seguranca: geladeira, remedio, escada, vela e celular, com placar e explicacao de cada escolha.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/casa-sem-luz",
+    "language": "JavaScript",
+    "name": "casa-sem-luz",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T12:28:08Z"
+  },
+  {
+    "description": "Dia seguro para pagar conta que vence em feriado, fim de semana ou recesso bancário, por tipo de conta, com regra citada, fonte e data.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/vencimento-sem-juros",
+    "language": "JavaScript",
+    "name": "vencimento-sem-juros",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T12:27:37Z"
+  },
+  {
+    "description": "Confira loja, domínio, preço, CNPJ e recebedor do Pix antes de pagar: veredito local com sinais letra a letra e caminho seguro de compra.",
+    "fork": false,
+    "html_url": "https://github.com/ManoelVictorD/pix-na-loja-certa",
+    "language": "JavaScript",
+    "name": "pix-na-loja-certa",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-31T12:26:28Z"
+  },
+  {
     "description": "Revisor de contratos com agentes LangGraph: segmenta cláusulas, classifica riscos (CDC/CC), checkpoint humano obrigatório e relatório — demo em pt-BR.",
     "fork": false,
     "html_url": "https://github.com/ManoelVictorD/contrato-revisor",
