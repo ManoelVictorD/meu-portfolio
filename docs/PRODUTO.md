@@ -145,3 +145,45 @@ Quatro perguntas abertas, nesta ordem, sem valor sugerido na pergunta:
 - Leitura: curvas acumuladas das quatro respostas sobre a mesma escala de preço; faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal; ponto de indiferença e ponto ótimo lidos só como referência de percepção, nunca como demanda provada.
 - Decisão final cruzada com custo de manter o conceito, margem necessária e teste real de compra antes de qualquer preço virar oferta; percepção de preço sozinha não autoriza cobrar.
 - Registro do resultado: conceito, unidade, perfil, tamanho da amostra, respostas inválidas, curvas, os quatro pontos e a decisão tomada anotados nesta seção quando a coleta rodar; sem coleta feita até 29/12/2026, nenhuma faixa é afirmada.
+
+## ESP-01 Produto: análise conjunta, MoSCoW, RICE, OKR e mapeamento de histórias (passada de 02/01/2027)
+
+### Análise conjunta de escolha
+
+Desenho de análise conjunta (conjoint analysis) deste produto, com atributos e níveis para a escolha do dono de pequena e média empresa que chega pelos projetos: prova apresentada (lista de projetos, projetos com descrição de problema e solução, projetos com prova real de interface e links vivos), caminho até o serviço (só projetos, projetos e seção de serviços com o Diagnóstico LGPD e Shadow AI, projetos, serviços e convite direto para conversa), atualização da vitrine (manual, snapshot local atualizado diariamente da API pública do GitHub, diária com falha de sincronia alertada e corrigida), custo para quem visita (grátis sempre, sem faixa paga para visitante). Tarefas de escolha com três jeitos completos de apresentar o trabalho e a opção de fechar a página sem conversar, que é o comportamento real de quem só estava olhando. Aqui a análise conjunta mede atenção e confiança, não preço de visitante: separa o valor da prova real do valor do convite direto, e onde a lista longa de projetos cansa antes do serviço aparecer. Desenho sem coleta até aqui, registrado antes de mexer na vitrine por gosto. Fonte do método: Green e Srinivasan, Conjoint Analysis in Consumer Research. Nenhum número de preferência é afirmado antes da coleta: atributo, nível e tarefa ficam declarados para a utilidade parcial nascer da escolha, e não de opinião sobre item solto.
+
+### Priorização MoSCoW por prazo fixo
+
+Prazo fixo que manda nesta priorização: vitrine viva com snapshot de projetos atualizado diariamente, sincronia conferida e os projetos do dia entrando automaticamente sem esconder nenhum do arquivo completo. Fonte do método: Clegg e Barker, MoSCoW prioritisation do método DSDM. Com data que não anda, a pergunta deixa de ser o que é bom e passa a ser o que precisa existir quando o prazo chegar.
+
+Must have, sem o que o prazo chega e o produto falha: lista completa de projetos via snapshot local, filtro por categoria, busca e chip de tecnologia funcionando e limpando de volta para a lista inteira.
+Should have, importante e esperado, mas o prazo não quebra sem ele: apresentação de cada projeto com problema, solução, tecnologias, prova e links, coerente com a identidade dele e sem card genérico recolordido.
+Could have, entra se sobrar fôlego depois do Must e do Should provados: experiência imersiva por projeto com imagem real da interface e vídeo curto da demonstração quando gerável da demo real.
+Won't have neste ciclo, fora por decisão registrada e não por esquecimento: prova inventada, projeto escondido por curadoria e preço de serviço afirmado na vitrine sem aprovação, porque portfólio mostra trabalho real e não fabrica confiança.
+
+### Pontuação RICE
+
+Pontuação RICE das iniciativas reais deste produto, na fórmula Reach vezes Impact vezes Confidence dividido por Effort. Reach é alcance estimado por trimestre, Impact segue a escala de 0,25 a 3, Confidence é percentual de confiança na estimativa e Effort é semanas-pessoa. Todos os números são estimativa de planejamento declarada para ordenar o trabalho, nunca métrica de usuário coletada, porque nenhuma telemetria de uso existe hoje neste produto. Fonte do método: Intercom, RICE scoring model.
+
+| Iniciativa | Reach | Impact | Confidence | Effort | RICE | Leitura |
+|---|---|---|---|---|---|---|
+| sincronia diária com alerta e correção na mesma passada | 500 | 2 | 90% | 1 | 900 | projeto do dia fora da vitrine é trabalho feito que ninguém vê |
+| filtro por categoria com contagem e estado vazio explicado | 650 | 1 | 90% | 1 | 585 | lista longa sem filtro cansa antes de o visitante achar o que procura |
+| prova real de interface por projeto com procedência declarada | 700 | 3 | 80% | 3 | 560 | projeto sem prova vira promessa, e promessa é o que a vitrine não vende |
+| seção de serviços amarrada aos projetos que provam cada serviço | 450 | 2 | 70% | 2 | 315 | serviço sem projeto ao lado pede confiança que a prova já daria |
+| terminal de easter egg com comandos dos projetos | 400 | 0,5 | 90% | 1 | 180 | charme para quem já ficou, não decide a conversa de quem chegou |
+
+Ordenação resultante: 1º sincronia diária com alerta e correção na mesma passada (900); 2º filtro por categoria com contagem e estado vazio explicado (585); 3º prova real de interface por projeto com procedência declarada (560); 4º seção de serviços amarrada aos projetos que provam cada serviço (315); 5º terminal de easter egg com comandos dos projetos (180). Limiar de corte deste ciclo: RICE de pelo menos 438; acima dele a iniciativa entra na fila do ciclo, abaixo espera a próxima rodada de pontuação, sem entrar por entusiasmo informal. Recalcular qualquer número pede registro nesta seção com motivo, para a ordenação não mudar em silêncio.
+
+### OKR do ciclo
+
+Objetivo: Visitante entendendo, pela prova real dos projetos, o que Manoel Victor Duarte constrói e qual serviço contratar, sem card genérico nem prova fabricada.
+Resultados-chave: (1) linha de base hoje, lista completa via snapshot diário e filtro entregues, sem prova real de interface por projeto com procedência; meta, prova com projeto, HEAD e data declarados nos projetos apresentados, sem inventar captura. (2) linha de base hoje, nenhuma contagem publicada de projetos na vitrine contra o GitHub; meta, contagem conferida contra a API pública e divergência corrigida na mesma passada. (3) linha de base hoje, zero iniciativas acima do corte RICE entregues; meta, as três primeiras da ordenação entregues com CI verde e nenhum projeto escondido do arquivo completo.
+Sem coleta de visitante hoje, nenhum KR fala em lead ou conversão: mede-se prova apresentada e sincronia conferida. Fonte do método: Doerr, Measure What Matters, sobre objetivos e resultados-chave.
+
+### Mapeamento de histórias do usuário
+
+Mapa de histórias (story mapping) deste produto, lido da esquerda para a direita na ordem em que a pessoa vive a tarefa. Espinha dorsal, as atividades em sequência: chegar pela indicação ou pela busca, entender quem é e o que constrói, filtrar os projetos pelo problema parecido com o seu, abrir a prova de um projeto e decidir conversar sobre o serviço. Fonte do método: Patton, User Story Mapping.
+
+Esqueleto andante, a primeira fatia horizontal que atravessa a espinha inteira e já entrega valor de ponta a ponta: vitrine completa com lista sincronizada, filtro funcionando e identidade própria, porque é o menor caminho que já prova trabalho real.
+Fatias seguintes, em ordem de liberação e sempre cortando a espinha inteira em vez de aprofundar um ponto só: a fatia seguinte aprofunda cada projeto com problema, solução e prova real de interface; depois entra a experiência imersiva com vídeo curto da demo, que só existe sobre prova já coletada. História nova entra no mapa na atividade certa antes de entrar na fila, para nenhuma funcionalidade nascer fora da jornada de quem usa.

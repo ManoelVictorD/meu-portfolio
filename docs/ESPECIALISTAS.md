@@ -135,3 +135,7 @@ pessoa esta no SLO, ligado a projeto sumido da vitrine e contato
 quebrado. ESP-21 e N/A nomeado: busca por treino, inferencia e
 biblioteca de modelo nao achou superficie, a pagina so apresenta
 projetos.
+
+## ESP-01 Produto: passada de 02/01/2027
+
+Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `213947446b9c9a47673c55e9ecdf959c1c8a8b32` relido no remoto antes da edição e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo A da passada de 02/01/2027 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia, o que faltava neste repo para fechar as catorze práticas ESP-01: análise conjunta de escolha com atributos, níveis e tarefas declarados antes de qualquer coleta, priorização MoSCoW amarrada ao prazo fixo do produto, pontuação RICE de iniciativas reais com Reach, Impact, Confidence e Effort declarados como estimativa de planejamento, fórmula, ordenação resultante e limiar de corte, OKR com objetivo qualitativo e resultados-chave mensuráveis com linha de base honesta do estado atual verificável e meta, e mapeamento de histórias do usuário com espinha dorsal, esqueleto andante e fatias seguintes na ordem da jornada. Nenhum cliente, demanda, usuário ou métrica inventado como fato. Vereditos existentes das demais disciplinas preservados sem alteração.
